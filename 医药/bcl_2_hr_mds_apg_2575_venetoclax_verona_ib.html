@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BCL-2 抑制剂在 HR-MDS 的临床证据全景：APG-2575、Venetoclax VERONA 与早期 Ib 期深度对比</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+  Utilitarian / Deep Research · clinical oncology tear-sheet · answer-first hero with compact metric strip ·
+  section order: answer-first verdict → baseline/blasts/mutations (table + stacked bar) → efficacy & safety (table + grouped bar) →
+  subgroups (forest plot + table) → full-bleed band (VERONA vs GLORA-4 cross-trial synthesis) → references ·
+  fonts: IBM Plex Sans + Noto Sans SC + IBM Plex Mono ·
+  palette: Crisp White (#FFFFFF) + Deep Cobalt (#0F5C7E / #0B4661) + Deep Amber (#B45309 / #78350F) + Slate Hairlines (#D8E0EA) ·
+  image radius: 0px · emphasis moment: VERONA HR=0.908 vs M15-531 mOS 26.0m metric strip ·
+  signature element: VERONA ASH 2025 OS subgroup forest plot SVG ·
+  chart types: stacked horizontal baseline bar, grouped efficacy/IWG-criteria bar, clinical forest plot
+*/
+
+:root {
+  --paper: #FFFFFF;
+  --band: #F4F7FA;
+  --ink: #111827;
+  --ink2: #334155;
+  --mute: #4B5563;
+  --hair: #D8E0EA;
+  --accent: #0F5C7E;
+  --accent-text: #0A4560;
+  --accent-2: #B45309;
+  --accent-2-text: #7C2D12;
+  --font-sans: 'IBM Plex Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-color: rgba(10, 69, 96, 0.35);
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  text-decoration-color: var(--accent-text);
+}
+
+.page {
+  padding: 56px clamp(20px, 6.5vw, 96px) 84px;
+  width: 100%;
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.span-12 { grid-column: 1 / -1; }
+.span-8 { grid-column: 1 / span 8; }
+.span-4 { grid-column: span 4; }
+.span-6 { grid-column: span 6; }
+.col-1-4 { grid-column: 1 / span 4; }
+.col-5-12 { grid-column: 5 / span 8; }
+
+.measure {
+  max-width: 68ch;
+}
+
+/* Header & Answer-First Hero */
+header.hero {
+  padding-bottom: 40px;
+  border-bottom: 2px solid var(--ink);
+}
+
+h1 {
+  font-size: clamp(32px, 3.6vw, 48px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+  max-width: 26ch;
+}
+
+.deck {
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink2);
+  max-width: 72ch;
+}
+
+.verdict-row {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.metric-item {
+  border-left: 2px solid var(--accent);
+  padding-left: 14px;
+}
+
+.metric-item.warn {
+  border-left-color: var(--accent-2);
+}
+
+.metric-num {
+  font-family: var(--font-mono);
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.metric-item.warn .metric-num {
+  color: var(--accent-2-text);
+}
+
+.metric-desc {
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink2);
+}
+
+/* Sections */
+.sec {
+  margin-top: 64px;
+}
+
+h2 {
+  font-size: clamp(24px, 2.3vw, 30px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+  margin-bottom: 14px;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-top: 28px;
+  margin-bottom: 10px;
+}
+
+p {
+  margin-bottom: 14px;
+  color: var(--ink2);
+}
+
+p strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+
+/* Open Lists */
+ul.open-list {
+  list-style: none;
+  margin: 12px 0 18px;
+  padding: 0;
+}
+
+ul.open-list li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 9px;
+  color: var(--ink2);
+}
+
+ul.open-list li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+/* Open Multi-Column Strips (0 cards) */
+.strip-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+}
+
+.strip-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+}
+
+.strip-col h3 {
+  margin-top: 0;
+  font-size: 16.5px;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.strip-col p {
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+/* Open Tables (max 3 per report, no zebra stripes, no borders around box) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 24px 0 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+thead th {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: left;
+  color: var(--ink);
+  border-top: 2px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  padding: 10px 10px 10px 0;
+  vertical-align: bottom;
+}
+
+tbody td {
+  border-bottom: 1px solid var(--hair);
+  padding: 9px 10px 9px 0;
+  vertical-align: top;
+  color: var(--ink2);
+}
+
+tbody td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+  min-width: 150px;
+}
+
+tbody tr.group-row td {
+  padding-top: 18px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.num {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.num-accent {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.num-warn {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  color: var(--accent-2-text);
+  font-weight: 600;
+}
+
+.na {
+  color: var(--mute);
+  font-size: 12.5px;
+}
+
+.table-note {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--mute);
+  margin-bottom: 20px;
+}
+
+/* Figures & Inline SVG Charts */
+figure {
+  margin: 34px 0 36px;
+  width: 100%;
+}
+
+.fig-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-top: 10px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--mute);
+}
+
+/* Full-Bleed Band (max 1) */
+.full-bleed {
+  background: var(--band);
+  margin: 64px calc(-1 * clamp(20px, 6.5vw, 96px)) 0;
+  padding: 52px clamp(20px, 6.5vw, 96px);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+/* Pull Quote */
+blockquote.pull {
+  margin: 44px 0 12px;
+  padding: 18px 0 18px 24px;
+  border-left: 3px solid var(--accent);
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink);
+  max-width: 44ch;
+}
+
+blockquote.pull cite {
+  display: block;
+  margin-top: 10px;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--mute);
+}
+
+/* References */
+ol.ref-list {
+  margin-top: 14px;
+  padding-left: 22px;
+  columns: 2;
+  column-gap: 36px;
+}
+
+ol.ref-list li {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink2);
+  margin-bottom: 8px;
+  break-inside: avoid;
+}
+
+@media (max-width: 960px) {
+  .verdict-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip-3, .strip-2 { grid-template-columns: 1fr; }
+  .col-1-4, .col-5-12, .span-8, .span-4, .span-6 { grid-column: 1 / -1; }
+  ol.ref-list { columns: 1; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <h1>BCL-2 抑制剂在 HR-MDS 的临床数据全景：从 Ib 期高缓解到 VERONA 折戟，再到 APG-2575 的关键验证</h1>
+    <p class="deck">截至 2026 年 11 月，本报告基于一手会议海报、摘要与同行评审全文，系统拆解亚盛医药 APG-2575（lisaftoclax）两项 Ib/II 期及 GLORA-4 III 期设计、维奈克拉（Venetoclax）III 期 VERONA 试验与早期 Ib 期 M15-531（附 R/R M15-522）的基线、基因突变、骨髓原始细胞分布、疗效口径（IWG 2006 vs IWG 2023）及全部公开亚组数据。</p>
+
+    <div class="verdict-row">
+      <div class="metric-item warn">
+        <div class="metric-num">HR 0.908</div>
+        <div class="metric-desc"><strong>VERONA（III 期, N=509）</strong>：Ven+Aza 未达主要终点 OS（22.18 vs 21.68 月，p=0.3772），但 mOR 显著提高（76.2% vs 57.7%）。</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-num">26.0 月</div>
+        <div class="metric-desc"><strong>M15-531（Ib 期, N=107）</strong>：Ven+Aza 一线 mOR 80.4%、CR 29.9%，伴 59.8% 原始细胞 &gt;10% 及 43.0% 移植桥接率。</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-num">77.5–80%</div>
+        <div class="metric-desc"><strong>APG-2575（Ib/II 期）</strong>：AC101（n=40 TN）ORR 77.5%、600 mg 组 IWG 2023 cCR 69.6%；AU101（n=15 ND）ORR 80.0%，mOS 均未达到。</div>
+      </div>
+      <div class="metric-item warn">
+        <div class="metric-num">48.6% vs 27.2%</div>
+        <div class="metric-desc"><strong>关键临床机制差异</strong>：VERONA 双盲优先减量 AZA 比例悬殊，且入组 25.8%–27.3% 低原始细胞（≤5%）患者，稀释了生存获益。</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: Baseline, BM Blasts, Mutations -->
+  <section class="sec">
+    <h2>入组人群结构与分子基线：M15-531 更年轻且负荷更重，VERONA 纳入四分之一低原始细胞患者</h2>
+    <p class="measure">跨试验解读 BCL-2 抑制剂联合阿扎胞苷（AZA）的疗效落差，首要前提是核对入组基线与原始细胞负荷。一线 Ib 期 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11923426/" target="_blank" rel="noopener noreferrer">M15-531（Blood 2025）</a> 入组了中位年龄 68 岁、IPSS-R 高/极高危占 86.0%、骨髓原始细胞（BM blasts）&gt;10% 高达 59.8% 的人群；而 III 期 <a href="https://epostersonline-2.s3.amazonaws.com/soho2025/soho2025.00e001b.NORMAL.pdf" target="_blank" rel="noopener noreferrer">VERONA（SOHO 2025 Poster）</a> 中位年龄升至 72 岁，中危患者占 27.3%–28.1%，且有 25.8%–27.3% 的患者基线 BM blasts ≤5%。亚盛 APG-2575 的中国 Ib/II 期 <a href="https://ashpublications.org/blood/article/144/Supplement%201/3202/529924/Lisaftoclax-APG-2575-a-Novel-BCL-2-Inhibitor-in" target="_blank" rel="noopener noreferrer">APG2575AC101（ASH 2024 #3202）</a> 要求 IPSS-R &gt;3.5 且 BM blasts &gt;5%，中位年龄 66 岁；澳美 <a href="https://ashpublications.org/blood/article/146/Supplement%201/1641/554187/Results-of-the-APG2575AU101-Study-of-lisaftoclax" target="_blank" rel="noopener noreferrer">APG2575AU101（ASH 2025 #1641）</a> 则为 AML/MPAL 与 HR-MDS/CMML 混合入组，MDS 单独基线与原始细胞分布尚未完整披露。</p>
+
+    <figure>
+      <div class="fig-title">M15-531 高原始细胞负荷（&gt;10%）占比近六成，显著高于 VERONA 的三成半</div>
+      <svg viewBox="0 0 700 370" width="100%" role="img" aria-label="各试验骨髓原始细胞分层与IPSS-R高危占比对比图">
+        <!-- Legend -->
+        <rect x="210" y="10" width="14" height="14" fill="#94A3B8"/>
+        <text x="230" y="22" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13" fill="#334155">BM blasts ≤5%</text>
+        <rect x="355" y="10" width="14" height="14" fill="#3889AD"/>
+        <text x="375" y="22" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13" fill="#334155">&gt;5% 至 ≤10%</text>
+        <rect x="495" y="10" width="14" height="14" fill="#0F5C7E"/>
+        <text x="515" y="22" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13" fill="#334155">&gt;10% 至 ≤20%</text>
+
+        <!-- Panel 1: BM Blasts -->
+        <text x="0" y="54" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#111827">骨髓原始细胞（BM blasts）分层占比（%）</text>
+
+        <!-- Row 1: M15-531 RP2D -->
+        <text x="0" y="88" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="600" fill="#111827">Ven M15-531 (RP2D, n=107)</text>
+        <rect x="210" y="70" width="46.4" height="26" fill="#94A3B8"/>
+        <rect x="256.4" y="70" width="134.5" height="26" fill="#3889AD"/>
+        <rect x="390.9" y="70" width="269.1" height="26" fill="#0F5C7E"/>
+        <text x="233" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#111827">10.3%</text>
+        <text x="323" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#FFFFFF">29.9%</text>
+        <text x="525" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#FFFFFF">59.8%</text>
+
+        <!-- Row 2: VERONA Ven+Aza -->
+        <text x="0" y="138" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="600" fill="#111827">VERONA Ven+Aza (n=256)</text>
+        <rect x="210" y="120" width="116.1" height="26" fill="#94A3B8"/>
+        <rect x="326.1" y="120" width="163.4" height="26" fill="#3889AD"/>
+        <rect x="489.5" y="120" width="170.5" height="26" fill="#0F5C7E"/>
+        <text x="268" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#111827">25.8%</text>
+        <text x="408" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#FFFFFF">36.3%</text>
+        <text x="575" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#FFFFFF">37.9%</text>
+
+        <!-- Row 3: VERONA Pbo+Aza -->
+        <text x="0" y="188" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="600" fill="#111827">VERONA Pbo+Aza (n=253)*</text>
+        <rect x="210" y="170" width="122.9" height="26" fill="#94A3B8"/>
+        <rect x="332.9" y="170" width="162.0" height="26" fill="#3889AD"/>
+        <rect x="494.9" y="170" width="158.4" height="26" fill="#0F5C7E"/>
+        <rect x="653.3" y="170" width="6.7" height="26" fill="#B45309"/>
+        <text x="271" y="188" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#111827">27.3%</text>
+        <text x="414" y="188" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#FFFFFF">36.0%</text>
+        <text x="574" y="188" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#FFFFFF">35.2%</text>
+
+        <!-- Divider -->
+        <line x1="0" y1="222" x2="680" y2="222" stroke="#D8E0EA" stroke-width="1"/>
+
+        <!-- Panel 2: IPSS-R High + Very High -->
+        <text x="0" y="250" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#111827">IPSS-R 高危 + 极高危合计占比（%）</text>
+
+        <text x="0" y="284" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" fill="#111827">Ven M15-531 (n=107)</text>
+        <rect x="210" y="268" width="387.0" height="22" fill="#0F5C7E"/>
+        <text x="606" y="284" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#0A4560">86.0%</text>
+
+        <text x="0" y="318" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" fill="#111827">APG-2575 AC101 (n=49)</text>
+        <rect x="210" y="302" width="339.8" height="22" fill="#3889AD"/>
+        <text x="559" y="318" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#0A4560">75.5%</text>
+
+        <text x="0" y="352" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" fill="#111827">VERONA Ven+Aza / Pbo+Aza</text>
+        <rect x="210" y="336" width="327.2" height="22" fill="#64748B"/>
+        <text x="546" y="352" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#334155">72.7% / 71.9%</text>
+      </svg>
+      <figcaption>注：*VERONA Pbo+Aza 组另有 1.6%（4 例）基线 BM blasts &gt;20%（橙色末端）。APG-2575 AC101 要求入组 BM blasts &gt;5%，但未公开具体原始细胞分层比例。数据来源：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11923426/" target="_blank" rel="noopener noreferrer">Blood 2025 (M15-531)</a>、<a href="https://epostersonline-2.s3.amazonaws.com/soho2025/soho2025.00e001b.NORMAL.pdf" target="_blank" rel="noopener noreferrer">SOHO 2025 Poster (VERONA)</a>、<a href="https://ashpublications.org/blood/article/144/Supplement%201/3202/529924/Lisaftoclax-APG-2575-a-Novel-BCL-2-Inhibitor-in" target="_blank" rel="noopener noreferrer">ASH 2024 #3202 (APG-2575 AC101)</a>。</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>维度 / 指标</th>
+            <th>APG-2575 AC101<br><span class="na">中国 Ib/II 期 (NCT04501120)</span></th>
+            <th>APG-2575 AU101<br><span class="na">澳美 Ib/II 期 (NCT04964518)</span></th>
+            <th>Ven VERONA (III 期)<br><span class="na">Ven+Aza vs Pbo+Aza (NCT04401748)</span></th>
+            <th>Ven M15-531 (Ib 期)<br><span class="na">一线 RP2D 队列 (NCT02942290)</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group-row"><td colspan="5">试验设计与样本规模</td></tr>
+          <tr>
+            <td>研究设计与队列</td>
+            <td>开放标签 Ib/II 期；HR-MDS（IPSS-R &gt;3.5，blasts &gt;5%），含 TN 与 R/R（<a href="https://ashpublications.org/blood/article/144/Supplement%201/3202/529924/Lisaftoclax-APG-2575-a-Novel-BCL-2-Inhibitor-in" target="_blank" rel="noopener noreferrer">ASH 2024</a>）</td>
+            <td>开放标签 Ib/II 期；AML/MPAL + HR-MDS/CMML 混合入组，允许既往 VEN 暴露（<a href="https://ashpublications.org/blood/article/146/Supplement%201/1641/554187/Results-of-the-APG2575AU101-Study-of-lisaftoclax" target="_blank" rel="noopener noreferrer">ASH 2025</a>）</td>
+            <td>全球多中心 1:1 随机双盲 III 期；新诊断 MDS（WHO 2016，blasts &lt;20%，IPSS-R &gt;3，排除 t-MDS）（<a href="https://epostersonline-2.s3.amazonaws.com/soho2025/soho2025.00e001b.NORMAL.pdf" target="_blank" rel="noopener noreferrer">SOHO 2025</a>）</td>
+            <td>多中心开放标签 Ib 期（BOIN 爬坡 + 扩展）；初治原发 HR-MDS（IPSS ≥1.5 或 IPSS-R &gt;3，blasts &lt;20%）（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11923426/" target="_blank" rel="noopener noreferrer">Blood 2025</a>）</td>
+          </tr>
+          <tr>
+            <td>给药方案与 RP2D</td>
+            <td>APG-2575 <span class="num">400/600/800 mg</span> D1–14（首周期前每日爬坡）+ AZA 75 mg/m² D1–7；<strong>RP2D: 600 mg D1–14</strong></td>
+            <td>200–800 mg D1–14 或 D1–28 + AZA 75 mg/m²×7d；<strong>TN HR-MDS RP2D: 600 mg D1–14</strong>（<a href="https://www.asco.org/abstracts-presentations/253461/" target="_blank" rel="noopener noreferrer">ASCO 2025</a>）</td>
+            <td>Ven <span class="num">400 mg</span> 或安慰剂 D1–14 + AZA 75 mg/m²（前 9 天内 7 天），28 天/周期；出现毒性优先减量 AZA</td>
+            <td>Ven <span class="num">400 mg</span> D1–14（原 28 天方案因 2/10 例致死败血症改为 14 天）+ AZA 75 mg/m²×7d；C1 强制抗感染预防</td>
+          </tr>
+          <tr>
+            <td>入组 / 可评估例数与数据截止</td>
+            <td>总 <span class="num">N=49</span>（TN 41、R/R 8）；疗效可评估 TN <span class="num">n=40</span>（400mg 16 / 600mg 23 / 800mg 1），R/R <span class="num">n=8</span>；截止 <span class="num">2024-07-01</span></td>
+            <td>总 <span class="num">N=103</span>，其中 HR-MDS/CMML <span class="num">N=40</span>（ND 15、R/R 25）；可评估 ND <span class="num">n=15</span>、R/R <span class="num">n=22</span>；截止 <span class="num">2025-07-01</span></td>
+            <td>ITT <span class="num">N=509</span>（Ven+Aza <span class="num">256</span> vs Pbo+Aza <span class="num">253</span>）；安全集 <span class="num">N=501</span>（255 vs 246）；截止 <span class="num">2025-04-10</span>；中位随访 <span class="num">41.2 月</span></td>
+            <td>14 天全剂量 <span class="num">N=124</span>；RP2D <span class="num">N=107</span>（爬坡 8 + 扩展 99）；截止 <span class="num">2023-05-31</span>；中位随访 <span class="num">31.9 月</span></td>
+          </tr>
+
+          <tr class="group-row"><td colspan="5">患者人口学与临床基线特征</td></tr>
+          <tr>
+            <td>中位年龄（范围）与年龄分层</td>
+            <td><span class="num">66 岁</span>（22–83）；≥65 / ≥75 岁占比<span class="na">未披露</span></td>
+            <td>全队列 <span class="num">71.0 岁</span>（23–89，含 AML）；MDS 单独年龄与分层<span class="na">未披露</span></td>
+            <td><span class="num">72 岁</span>（31–86）vs <span class="num">72 岁</span>（25–92）；≥65 岁 <span class="num">79.3%</span> vs <span class="num">74.7%</span>；≥75 岁 <span class="num">34%</span> vs <span class="num">41%</span></td>
+            <td><span class="num">68 岁</span>（26–87）；&lt;65 岁 <span class="num">32.7%</span>；≥65 岁 <span class="num">67.3%</span>；≥75 岁 <span class="num">25.2%</span></td>
+          </tr>
+          <tr>
+            <td>男性比例与 ECOG PS</td>
+            <td>男性 <span class="num">55.1%</span>；ECOG <span class="na">未披露</span></td>
+            <td>全队列男性 <span class="num">58.2%</span>；ASCO 2025（N=97）ECOG ≥1 占 <span class="num">73.2%</span></td>
+            <td>男性 <span class="num">63.3%</span> vs <span class="num">65.6%</span>；ECOG 0–1 <span class="num">92.6%</span> vs <span class="num">92.1%</span>；ECOG 2 <span class="num">7.4%</span> vs <span class="num">7.9%</span></td>
+            <td>男性 <span class="num">69.2%</span>；ECOG 0 <span class="num">52.8%</span>、1 <span class="num">40.6%</span>、2 <span class="num">6.6%</span></td>
+          </tr>
+          <tr>
+            <td>IPSS-R 风险分层</td>
+            <td>中危 <span class="num">24.5%</span>、高危 <span class="num">49.0%</span>、极高危 <span class="num">26.5%</span>（高+极高 <span class="num">75.5%</span>）</td>
+            <td><span class="na">公开资料未披露</span>（入组要求 IPSS-R &gt;3）</td>
+            <td>中危 <span class="num">27.3%</span> vs <span class="num">28.1%</span>；高危 <span class="num">37.5%</span> vs <span class="num">39.1%</span>；极高危 <span class="num">35.2%</span> vs <span class="num">32.8%</span>*</td>
+            <td>低危 <span class="num">0.9%</span>、中危 <span class="num">13.1%</span>、高危 <span class="num">37.4%</span>、极高危 <span class="num">48.6%</span>（高+极高 <span class="num">86.0%</span>）</td>
+          </tr>
+          <tr>
+            <td>IPSS-M / 核型 / 输血与移植资格</td>
+            <td>IPSS-M、核型、TD 比例<span class="na">未披露</span>；基线 ≥3 级贫血 <span class="num">70.8%</span>、粒缺 <span class="num">54.2%</span>、血小板减少 <span class="num">45.8%</span></td>
+            <td>IPSS-M、核型、TD <span class="na">未披露</span>；ASCO 2025 R/R MDS 既往中位 <span class="num">1.0</span> 线（1–2）</td>
+            <td>IPSS-M、核型、基线 TD <span class="na">未披露</span>；基线符合移植资格上限 19%（实际 <span class="num">19.5%</span> vs <span class="num">18.6%</span>）；欧洲 44%、北美 22%、中日 20%</td>
+            <td>IPSS-M <span class="na">未披露</span>；细胞遗传学中/差/极差 <span class="num">63.6%</span>（极差 <span class="num">24.3%</span>）；RBC/PLT TD <span class="num">55.1%</span>；入组适合移植 <span class="num">31.8%</span></td>
+          </tr>
+
+          <tr class="group-row"><td colspan="5">骨髓原始细胞（BM Blasts）分布</td></tr>
+          <tr>
+            <td>中位数与分层比例</td>
+            <td>入组门槛 <span class="num">&gt;5%</span>；具体中位数及分层<span class="na">公开资料未披露</span></td>
+            <td><span class="na">公开资料未披露</span>（注：2026 西安交大真实世界 MDS-IB n=8 中位 13.5%，IB1 37.5% / IB2 62.5%，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13156405/" target="_blank" rel="noopener noreferrer">eJHaem 2026</a>）</td>
+            <td>中位数<span class="na">未披露</span>；≤5%：<span class="num-warn">25.8%</span> vs <span class="num-warn">27.3%</span>；&gt;5–≤10%：<span class="num">36.3%</span> vs <span class="num">36.0%</span>；&gt;10–≤20%：<span class="num">37.9%</span> vs <span class="num">35.2%</span>；&gt;20%：<span class="num">0%</span> vs <span class="num">1.6%</span></td>
+            <td>中位 <span class="num-accent">11.0%</span>（1.0–19.5%）；≤5%：<span class="num">10.3%</span>；&gt;5–≤10%：<span class="num">29.9%</span>；&gt;10–&lt;20%：<span class="num-accent">59.8%</span></td>
+          </tr>
+
+          <tr class="group-row"><td colspan="5">基线高频基因突变谱（按可评估分子检测样本分母）</td></tr>
+          <tr>
+            <td>ASXL1 / TP53</td>
+            <td>n=39：ASXL1 <span class="num">25.6%</span>（10/39）；TP53 <span class="num">23.1%</span>（9/39）</td>
+            <td>混合 NGS（n=18，未拆 MDS）：TP53 <span class="num">55.6%</span>（10/18）；ASXL1 <span class="na">未披露</span></td>
+            <td>可评估 n=200 vs 203：ASXL1 <span class="num">30.0%</span> vs <span class="num">33.5%</span>；TP53 <span class="num-warn">24.5%</span> vs <span class="num">18.7%</span></td>
+            <td>n=84（37 基因组合）：ASXL1 <span class="num">34.5%</span>（29）；TP53 <span class="num">23.8%</span>（20）</td>
+          </tr>
+          <tr>
+            <td>RUNX1 / TET2 / SRSF2 / EZH2</td>
+            <td>RUNX1 <span class="num">25.6%</span>（10）；TET2 <span class="num">28.2%</span>（11）；SRSF2 / EZH2 <span class="na">未披露</span></td>
+            <td>混合 NGS（n=18）：TET2 <span class="num">44.4%</span>、DNMT3A+RUNX1 共突变 <span class="num">38.9%</span>；其余<span class="na">未披露</span></td>
+            <td>RUNX1 <span class="num">14.5%</span> vs <span class="num">24.1%</span>；EZH2 <span class="num">2.5%</span> vs <span class="num">6.4%</span>；SRSF2 / TET2 <span class="na">未披露</span></td>
+            <td>SRSF2 <span class="num">22.6%</span>（19）；RUNX1 <span class="num">21.4%</span>（18）；TET2 <span class="num">17.9%</span>（15）；EZH2 <span class="num">7.1%</span></td>
+          </tr>
+          <tr>
+            <td>SF3B1 / DNMT3A / IDH1/2 / 其他</td>
+            <td><span class="na">公开资料未披露</span>（复杂核型未披露）</td>
+            <td>混合 NGS（n=18）：IDH2 基线 <span class="num">11.1%</span>（EOT 升至 37.5%）；EOT 新发 RTK–RAS–MAPK 通路突变</td>
+            <td>SF3B1、DNMT3A、U2AF1、STAG2、IDH1/2、BCOR、NRAS/KRAS、DDX41 <span class="na">均未披露</span></td>
+            <td>SF3B1 <span class="num">9.5%</span>；DNMT3A <span class="num">8.3%</span>；IDH2 <span class="num">6.0%</span>；IDH1 <span class="num">3.6%</span>；BCORL1 <span class="num">1.2%</span>；未检出 <span class="num">25.3%</span>（早期 n=46 队列 U2AF1 17%）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">*核校注记：SOHO 2025 海报 Table 1 中 VERONA Pbo+Aza 组极高危 IPSS-R 原表误印为 83 (23.8)，按 83/253 及 ASH 2025 摘要（32%）核校实为 32.8%。APG2575AC101 ASH 2024 摘要正文误印 TN 600 mg 为 n=16，经同摘要后文、亚盛官方新闻稿与 OncLive 报道核校确认为 400 mg n=16、600 mg n=23、800 mg n=2（1 例可评估）。复发/难治对照试验 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10100228/" target="_blank" rel="noopener noreferrer">M15-522（Am J Hematol 2023，N=44 联合组）</a> 中位年龄 74 岁、BM blasts 中位 7.3%（&lt;5% 占 25.0%）、ASXL1 38.6% / RUNX1 25.0% / TP53 11.3%。</p>
+  </section>
+
+  <!-- SECTION 2: Overall Efficacy, IWG 2006 vs 2023, Safety -->
+  <section class="sec">
+    <h2>整体临床疗效与安全性：高 mOR 未能在 VERONA 转化为 OS，且必须严格区分 IWG 2006 与 IWG 2023</h2>
+    <p class="measure">将三项研究并列后，最直观的发现是<strong>血液学缓解高度一致，但口径与生存结局显著分化</strong>。按传统 <strong>IWG 2006</strong> 标准，APG-2575（AC101 TN 全剂量 77.5%、AU101 ND 80.0%）、Venetoclax M15-531（80.4%）与 VERONA 试验组（76.2%）的总体骨髓缓解率（ORR / mOR = CR + PR + mCR）几乎处于同一平台；然而在 VERONA 中，试验组的真性 CR 率反而略低于安慰剂组（18.0% vs 20.2%），全部缓解增量几乎完全由 <strong>mCR（57.8% vs 37.5%）</strong> 驱动，其中包括 30.5% 不伴血液学改善（HI）的孤立 mCR。</p>
+    <p class="measure">此外，跨试验比较 APG-2575 与 Venetoclax 时需高度警惕<strong>缓解标准切换</strong>与<strong>开放标签 vs 双盲减量偏倚</strong>：APG-2575 AC101 在 600 mg 组（n=23）额外按 <strong>IWG 2023</strong> 标准重评估后，CR 率从 IWG 2006 的 30.4% 跃升至 52.2%，复合完全缓解率（cCR = CR + CR<sub>L</sub>）达 69.6%（<a href="https://ashpublications.org/blood/article/144/Supplement%201/3202/529924/Lisaftoclax-APG-2575-a-Novel-BCL-2-Inhibitor-in" target="_blank" rel="noopener noreferrer">ASH 2024 #3202</a>）；而 VERONA 与 M15-531 至今均未公布 IWG 2023 重评估数据，二者绝不可直接将 69.6% 与 18.0%/29.9% 横向混比。安全性方面，APG-2575 开放标签小样本（N=49）报告的 0% 60 天死亡率、0% TLS 与较低的 FN（TEAE 18.4% / TRAE 12.2%）虽令人鼓舞，但在未经历全球多中心双盲大样本（N&gt;450）检验前，不能简单排除样本量、支持治疗差异及患者筛选（中位 66 岁 vs 72 岁）带来的跨试验偏倚。</p>
+
+    <figure>
+      <div class="fig-title">各试验 IWG 2006 总体缓解率均集中在 74%–80%，但 IWG 2023 口径显著抬升 CR 读数</div>
+      <svg viewBox="0 0 700 410" width="100%" role="img" aria-label="各试验整体缓解率与IWG 2006/2023口径对比图">
+        <!-- Legend -->
+        <rect x="215" y="8" width="14" height="14" fill="#0F5C7E"/>
+        <text x="235" y="20" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13" fill="#334155">IWG 2006 CR</text>
+        <rect x="345" y="8" width="14" height="14" fill="#67A9C4"/>
+        <text x="365" y="20" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13" fill="#334155">mCR / PR（叠至 ORR）</text>
+        <rect x="530" y="8" width="14" height="14" fill="#B45309"/>
+        <text x="550" y="20" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13" fill="#334155">IWG 2023 cCR</text>
+
+        <!-- Vertical gridlines (0% to 100% mapped to x=215..615, 4px per 1%) -->
+        <line x1="215" y1="36" x2="215" y2="368" stroke="#111827" stroke-width="1"/>
+        <line x1="315" y1="36" x2="315" y2="368" stroke="#D8E0EA" stroke-width="1"/>
+        <line x1="415" y1="36" x2="415" y2="368" stroke="#D8E0EA" stroke-width="1"/>
+        <line x1="515" y1="36" x2="515" y2="368" stroke="#D8E0EA" stroke-width="1"/>
+        <line x1="615" y1="36" x2="615" y2="368" stroke="#D8E0EA" stroke-width="1"/>
+
+        <!-- X-axis ticks -->
+        <text x="215" y="388" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">0%</text>
+        <text x="315" y="388" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">25%</text>
+        <text x="415" y="388" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">50%</text>
+        <text x="515" y="388" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">75%</text>
+        <text x="615" y="388" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">100%</text>
+
+        <!-- Row 1: Ven M15-531 RP2D (CR 29.9%, mCR 50.5%, ORR 80.4%) -->
+        <text x="0" y="68" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="600" fill="#111827">Ven M15-531 RP2D (n=107)</text>
+        <rect x="215" y="50" width="119.6" height="24" fill="#0F5C7E"/>
+        <rect x="334.6" y="50" width="202.0" height="24" fill="#67A9C4"/>
+        <text x="275" y="67" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#FFFFFF">29.9%</text>
+        <text x="546" y="67" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#0A4560">80.4%</text>
+
+        <!-- Row 2: APG-2575 AU101 ND (CR 40.0%, mCR 40.0%, ORR 80.0%) -->
+        <text x="0" y="118" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="600" fill="#111827">APG-2575 AU101 ND (n=15)</text>
+        <rect x="215" y="100" width="160.0" height="24" fill="#0F5C7E"/>
+        <rect x="375.0" y="100" width="160.0" height="24" fill="#67A9C4"/>
+        <text x="295" y="117" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#FFFFFF">40.0%</text>
+        <text x="544" y="117" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#0A4560">80.0%</text>
+
+        <!-- Row 3: APG-2575 AC101 TN All (CR 25.0%, ORR 77.5%) -->
+        <text x="0" y="168" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="600" fill="#111827">APG-2575 AC101 TN (n=40)</text>
+        <rect x="215" y="150" width="100.0" height="24" fill="#0F5C7E"/>
+        <rect x="315.0" y="150" width="210.0" height="24" fill="#67A9C4"/>
+        <text x="265" y="167" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#FFFFFF">25.0%</text>
+        <text x="534" y="167" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#0A4560">77.5%</text>
+
+        <!-- Row 4: APG-2575 AC101 600mg IWG 2006 (CR 30.4%, ORR 73.9%) + IWG 2023 cCR 69.6% -->
+        <text x="0" y="216" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="600" fill="#111827">APG-2575 AC101 600mg (n=23)</text>
+        <rect x="215" y="198" width="121.6" height="16" fill="#0F5C7E"/>
+        <rect x="336.6" y="198" width="174.0" height="16" fill="#67A9C4"/>
+        <text x="519" y="211" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#0A4560">73.9% (CR 30.4%)</text>
+        <rect x="215" y="218" width="208.8" height="14" fill="#B45309"/>
+        <rect x="423.8" y="218" width="69.6" height="14" fill="#E09F5A"/>
+        <text x="502" y="230" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#7C2D12">69.6% cCR (CR 52.2%)</text>
+
+        <!-- Row 5: VERONA Ven+Aza (CR 18.0%, mCR+PR 58.2%, mOR 76.2%) -->
+        <text x="0" y="276" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="600" fill="#111827">VERONA Ven+Aza (n=256)</text>
+        <rect x="215" y="258" width="72.0" height="24" fill="#0F5C7E"/>
+        <rect x="287.0" y="258" width="232.8" height="24" fill="#67A9C4"/>
+        <text x="251" y="275" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#FFFFFF">18.0%</text>
+        <text x="529" y="275" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#0A4560">76.2%</text>
+
+        <!-- Row 6: VERONA Pbo+Aza (CR 20.2%, mCR 37.5%, mOR 57.7%) -->
+        <text x="0" y="326" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="600" fill="#4B5563">VERONA Pbo+Aza (n=253)</text>
+        <rect x="215" y="308" width="80.8" height="24" fill="#475569"/>
+        <rect x="295.8" y="308" width="150.0" height="24" fill="#94A3B8"/>
+        <text x="255" y="325" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#FFFFFF">20.2%</text>
+        <text x="455" y="325" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#334155">57.7%</text>
+      </svg>
+      <figcaption>单位：缓解率（%）。APG-2575 AC101 600 mg 组下排橙色条展示按 IWG 2023 重评估后的 CR（52.2%）与 CR<sub>L</sub>（17.4%），合计 cCR 69.6%；其余条形均为 IWG 2006 口径。来源：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11923426/" target="_blank" rel="noopener noreferrer">Blood 2025</a>、<a href="https://epostersonline-2.s3.amazonaws.com/soho2025/soho2025.00e001b.NORMAL.pdf" target="_blank" rel="noopener noreferrer">SOHO 2025 Poster</a>、<a href="https://ashpublications.org/blood/article/144/Supplement%201/3202/529924/Lisaftoclax-APG-2575-a-Novel-BCL-2-Inhibitor-in" target="_blank" rel="noopener noreferrer">ASH 2024 #3202</a>、<a href="https://ashpublications.org/blood/article/146/Supplement%201/1641/554187/Results-of-the-APG2575AU101-Study-of-lisaftoclax" target="_blank" rel="noopener noreferrer">ASH 2025 #1641</a>。</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>疗效与安全性终点</th>
+            <th>APG-2575 AC101<br><span class="na">TN 全剂量 n=40 / 600mg n=23 / R/R n=8</span></th>
+            <th>APG-2575 AU101<br><span class="na">ND n=15 / R/R n=22 (MDS/CMML)</span></th>
+            <th>Ven VERONA (III 期)<br><span class="na">Ven+Aza (256) vs Pbo+Aza (253)</span></th>
+            <th>Ven M15-531 (Ib 期)<br><span class="na">一线 RP2D (N=107)</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group-row"><td colspan="5">血液学缓解（严格区分 IWG 2006 与 IWG 2023）</td></tr>
+          <tr>
+            <td>ORR / mOR（IWG 2006）</td>
+            <td>TN 全剂量 <span class="num-accent">77.5%</span>（95% CI 61.5–89.2）；600 mg <span class="num">73.9%</span>；R/R <span class="num">75.0%</span></td>
+            <td>ND <span class="num-accent">80.0%</span>（12/15）；R/R <span class="num">50.0%</span>（11/22）</td>
+            <td><span class="num-accent">76.2%</span> vs <span class="num">57.7%</span>（名义 p&lt;0.0001）</td>
+            <td><span class="num-accent">80.4%</span>（86/107，95% CI 71.6–87.4）</td>
+          </tr>
+          <tr>
+            <td>CR（IWG 2006）</td>
+            <td>TN 全剂量 <span class="num">25.0%</span>；600 mg <span class="num">30.4%</span>；R/R <span class="num">12.5%</span>（1/8）</td>
+            <td>ND <span class="num-accent">40.0%</span>（6/15）；R/R <span class="num">27.3%</span>（6/22）</td>
+            <td><span class="num-warn">18.0%</span> vs <span class="num">20.2%</span></td>
+            <td><span class="num-accent">29.9%</span>（32/107，95% CI 21.4–39.5）</td>
+          </tr>
+          <tr>
+            <td>mCR（及 mCR+HI 拆分）</td>
+            <td>TN 全剂量推算 ~52.5%（mCR+HI 未拆）；R/R mCR <span class="num">62.5%</span>（5/8）</td>
+            <td>ND mCR <span class="num">40.0%</span>（6/15）；R/R mCR <span class="num">18.2%</span>（4/22），PR <span class="num">4.5%</span></td>
+            <td>总 mCR <span class="num">57.8%</span> vs <span class="num">37.5%</span>；<strong>mCR+HI <span class="num">27.3%</span> vs <span class="num">18.2%</span></strong>；无 HI mCR <span class="num">30.5%</span> vs <span class="num">19.4%</span></td>
+            <td>总 mCR <span class="num">50.5%</span>（54/107）；<strong>mCR+HI <span class="num">18.7%</span></strong>（20/107，占 mCR 37.0%）；PR 0%</td>
+          </tr>
+          <tr>
+            <td>IWG 2023 缓解率</td>
+            <td>仅 600 mg 组披露：<strong>cCR <span class="num-accent">69.6%</span></strong>（CR <span class="num">52.2%</span> + CR<sub>L</sub> <span class="num">17.4%</span>）</td>
+            <td><span class="na">公开资料未披露</span></td>
+            <td><span class="na">公开资料未披露</span></td>
+            <td><span class="na">公开资料未披露</span></td>
+          </tr>
+          <tr>
+            <td>总体 HI 与输血脱离（TI）</td>
+            <td><span class="na">公开资料未披露</span></td>
+            <td><span class="na">公开资料未披露</span></td>
+            <td>Overall HI <span class="num">49.4%</span> vs <span class="num">41.2%</span>（p=0.0723）；<strong>TI 转化 <span class="num-accent">55.7%</span> vs <span class="num">33.6%</span></strong>（p=0.0003，中位持续 183 vs 294 天）</td>
+            <td>Overall HI <span class="num">49.0%</span>（51/104）；<strong>TI 转化 <span class="num">40.7%</span></strong>（24/59，RBC 46.4% / PLT 38.9%，中位 5.6 月）</td>
+          </tr>
+
+          <tr class="group-row"><td colspan="5">缓解动力学、长期生存、AML 转化与移植桥接</td></tr>
+          <tr>
+            <td>中位 TTR 与 DoR</td>
+            <td>600 mg 至 CR 中位 <span class="num">2.84 月</span>（1.1–8.7）；DoR <span class="na">未披露</span>；中位 DOT 4.5 月（600 mg 6.01 月）</td>
+            <td>ND TTR <span class="num">1.0 月</span>、DoR <span class="num">11.1 月</span>；R/R TTR <span class="num">1.1 月</span>、DoR <span class="num">5.2 月</span>（<a href="https://www.onclive.com/view/glora-4-set-to-evaluate-lisaftoclax-plus-azacitidine-in-higher-risk-mds-in-first-of-its-kind-study" target="_blank" rel="noopener noreferrer">OncLive 2026</a>）</td>
+            <td>TTR、DoR、PFS/EFS <span class="na">公开资料未披露</span>；总体中位治疗 <span class="num">6.4 月</span>（6 周期）</td>
+            <td>至 CR 中位 <span class="num">2.8 月</span>（1.0–16.1）；<strong>DoCR <span class="num">16.6 月</span></strong>（12/24 月维持率 60.2%/42.6%）；TTNT <span class="num">13.4 月</span></td>
+          </tr>
+          <tr>
+            <td>中位 OS 与 1/2 年 OS</td>
+            <td>TN 全剂量与 600 mg 均<strong>未达到（NR）</strong>；mPFS <strong>NR</strong>；1/2 年 OS <span class="na">未披露</span></td>
+            <td>ND <strong>NR</strong>（95% CI 13.0–NE）；R/R <span class="num">11.3 月</span>（95% CI 3.9–13.4）；1/2 年 OS <span class="na">未披露</span></td>
+            <td><strong><span class="num-warn">22.18 月</span> vs <span class="num">21.68 月</span></strong>（<strong>HR 0.908</strong>，95% CI 0.733–1.126，<strong>p=0.3772</strong>）；1/2 年 OS 数值未公布</td>
+            <td><strong><span class="num-accent">26.0 月</span></strong>（95% CI 18.1–51.5）；1 年 <span class="num">71.2%</span>、2 年 <span class="num">51.3%</span>；CR 患者 <strong>NR</strong>；mCR+HI <span class="num">27.2 月</span></td>
+          </tr>
+          <tr>
+            <td>AML 转化与桥接 allo-HSCT</td>
+            <td><span class="na">公开资料未披露</span></td>
+            <td><span class="na">公开资料未披露</span></td>
+            <td>AML 转化 <span class="num">15%</span> vs <span class="num">20%</span>；桥接 HSCT <span class="num">17%</span>（43/256）vs <span class="num">13%</span>（33/253），中位至移植 5.6 vs 6.7 月；<strong>出组后交叉用 Ven：11% vs 21%</strong></td>
+            <td>AML 转化 <span class="num">12.3%</span>（中位 6.0 月）；<strong>桥接 HSCT <span class="num-accent">43.0%</span>（46/107）</strong>（直接桥接 39.3%，中位 4.8 月），移植者 mOS <strong>NR</strong></td>
+          </tr>
+
+          <tr class="group-row"><td colspan="5">关键安全性与剂量调整（跨试验比较需注意开放标签与双盲方案差异）</td></tr>
+          <tr>
+            <td>≥3 级 TEAE / SAE</td>
+            <td>≥3 级 TEAE <span class="num">93.8%</span>（TRAE 87.8%）；SAE <span class="num">35.4%</span>（TRAE SAE 28.6%）</td>
+            <td>全队列（N=103）详见混合安全分析，MDS 单独毒性未拆</td>
+            <td>≥3 级 TEAE <span class="num">96.1%</span> vs <span class="num">93.5%</span>；SAE <span class="num">65.5%</span> vs <span class="num">54.9%</span></td>
+            <td>≥3 级 TEAE <span class="num">94.4%</span>；SAE <span class="num">68.2%</span>（感染 SAE 40.2%）</td>
+          </tr>
+          <tr>
+            <td>≥3 级血液学毒性与 FN</td>
+            <td>TEAE：白细胞减少 <span class="num">75.5%</span>、粒缺 <span class="num">69.4%</span>、血小板 <span class="num">65.3%</span>、贫血 <span class="num">24.5%</span>、<strong>FN <span class="num">18.4%</span></strong>（TRAE 12.2%）</td>
+            <td><span class="na">MDS 单独比例未披露</span></td>
+            <td>粒缺 <span class="num">76.9%</span> vs <span class="num">58.9%</span>；血小板 <span class="num">63.5%</span> vs <span class="num">52.0%</span>；贫血 <span class="num">39.6%</span> vs <span class="num">35.4%</span>；<strong>FN <span class="num">23.1%</span> vs <span class="num">15.9%</span></strong></td>
+            <td>综合 ≥3 级粒缺相关事件 <span class="num">77.6%</span>；血小板 <span class="num">43.0%</span>；贫血 <span class="num">34.6%</span>；<strong>FN <span class="num-warn">42.1%</span></strong>（SAE 36.4%）</td>
+          </tr>
+          <tr>
+            <td>减量 / 中断 / AE 停药</td>
+            <td>APG-2575 减量 <span class="num">8.2%</span>（4/49）；因 AE 周期延迟 <span class="num">22.4%</span>（中位 12 天）</td>
+            <td><span class="na">MDS 单独比例未披露</span></td>
+            <td>因 AE 暂停 <span class="num">78.8%</span> vs <span class="num">67.9%</span>；Ven 减量 12.5% vs 6.9%，<strong>AZA 减量 <span class="num-warn">48.6%</span> vs <span class="num">27.2%</span></strong>；因 AE 停药 <span class="num">20.0%</span> vs <span class="num">15.0%</span></td>
+            <td>任何原因 Ven 减量 <span class="num">52.3%</span>（中位剂量强度 76.9%）；因 TEAE 中断 <span class="num">67.3%</span>；因 AE 停药 <span class="num">9.3%</span>（10/107）</td>
+          </tr>
+          <tr>
+            <td>早期死亡率与 TLS</td>
+            <td><strong>60 天死亡率 <span class="num-accent">0%</span></strong>；<strong>TLS <span class="num-accent">0%</span></strong>（<a href="https://ashpublications.org/blood/article/144/Supplement%201/3202/529924/Lisaftoclax-APG-2575-a-Novel-BCL-2-Inhibitor-in" target="_blank" rel="noopener noreferrer">ASH 2024 #3202</a>）</td>
+            <td><span class="na">未单独披露 MDS 早期死亡率</span></td>
+            <td>首次给药后 30/60 天死亡率<span class="na">未披露数值</span>（PI 称未见增加）；致死性 TEAE <span class="num">7.1%</span> vs <span class="num">8.1%</span>；末次给药 ≤30 天死亡 <span class="num">7.5%</span> vs <span class="num">8.5%</span></td>
+            <td>30 天死亡率 <span class="num">3.7%</span>；60 天死亡率 <span class="num">6.5%</span>；Ven 相关死亡仅 <span class="num">0.9%</span>（1 例粒缺败血症）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">对照补充：复发/难治 MDS Ib 期 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10100228/" target="_blank" rel="noopener noreferrer">M15-522（Am J Hematol 2023，Ven+Aza N=44）</a> 报告 mORR 38.6%（CR 6.8%、mCR 31.8%，mCR+HI 占 mCR 的 42.9%）、mDoR 8.6 月、mOS 12.6 月、mPFS 8.6 月、TI 转换率 31.3%、桥接移植 20.5%、≥3 级 FN 34.1%、30 天死亡率 &lt;5%；Ven 单药组（N=26）仅 1 例 mCR、mOS 6.7 月并提前终止。</p>
+  </section>
+
+  <!-- SECTION 3: Subgroup Analyses -->
+  <section class="sec">
+    <h2>亚组深度拆解：VERONA 获益集中在年轻与原始细胞 ≥5% 群体，TP53 呈现缓解与生存脱钩</h2>
+    <p class="measure"><a href="https://ashpublications.org/blood/article/146/Supplement%201/235/552343/Subgroup-analyses-from-the-randomized-Phase-3" target="_blank" rel="noopener noreferrer">ASH 2025 #235</a> 与 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13675983/" target="_blank" rel="noopener noreferrer">Exp Hematol Oncol（2026-10）</a> 披露的 VERONA 预设亚组分析（非分层 Cox 模型，均属探索性、未达统计学显著）揭示了两条清晰的分水岭：第一，<strong>骨髓原始细胞 &lt;5%（HR=1.313）</strong> 与 <strong>高龄 ≥75 岁（HR=1.160）</strong> 亚组不仅未见获益，点估计值甚至偏向对照组；相反，<strong>原始细胞 ≥5%–&lt;20%（HR=0.858）</strong> 与 <strong>18–&lt;75 岁（HR=0.835）</strong> 均呈现偏向 Ven+Aza 的生存趋势，且 mOR 绝对增量达 +19.6% 至 +29.0%。第二，在 <strong>TP53 突变</strong> 亚组中，尽管 Ven+Aza 带来了 +22.0% 的 mOR 增量（与 M15-531 早期分析中 TP53 突变 CR+mCR 83% 的高缓解信号一致），但 OS 的 HR 仍为 <strong>1.064（95% CI 0.670–1.688）</strong>，印证了 M15-531 最终全文中 TP53 突变患者 mOS 仅 <strong>11.2 个月</strong>（低于全人群 26.0 个月）的临床现实。</p>
+
+    <figure>
+      <div class="fig-title">VERONA 探索性亚组森林图：年龄 &lt;75 岁与原始细胞 ≥5% 偏向 Ven+Aza，&lt;5% 原始细胞与 ≥75 岁反向偏离</div>
+      <svg viewBox="0 0 700 420" width="100%" role="img" aria-label="VERONA III期试验OS亚组分析森林图">
+        <!-- Coordinate mapping: HR on linear scale 0.4 to 2.2 mapped to x=255..535 (155.56 px per 1.0 HR) -->
+        <!-- x(HR) = 255 + (HR - 0.4) * 155.56 ; HR=1.0 => x = 348.3 -->
+        <!-- Header labels -->
+        <text x="0" y="24" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#111827">预设亚组（VERONA）</text>
+        <text x="348" y="24" text-anchor="middle" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" font-weight="600" fill="#4B5563">← 偏向 Ven+Aza | 偏向 Pbo+Aza →</text>
+        <text x="552" y="24" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" fill="#111827">OS HR (95% CI)</text>
+        <line x1="0" y1="34" x2="695" y2="34" stroke="#111827" stroke-width="1.2"/>
+
+        <!-- Vertical reference line HR=1.0 -->
+        <line x1="348.3" y1="36" x2="348.3" y2="376" stroke="#111827" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <!-- Light gridlines HR=0.5 (270.6), 1.5 (426.1), 2.0 (503.9) -->
+        <line x1="270.6" y1="36" x2="270.6" y2="376" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="426.1" y1="36" x2="426.1" y2="376" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="503.9" y1="36" x2="503.9" y2="376" stroke="#E2E8F0" stroke-width="1"/>
+
+        <!-- Row 1: Overall ITT (0.908, 0.733-1.126) -->
+        <text x="0" y="66" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#111827">ITT 全人群 (N=509)*</text>
+        <line x1="306.8" y1="62" x2="367.9" y2="62" stroke="#111827" stroke-width="2.2"/>
+        <rect x="329.5" y="57.5" width="9" height="9" fill="#111827" transform="rotate(45 334 62)"/>
+        <text x="552" y="66" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" fill="#111827">0.908 (0.73–1.13)</text>
+
+        <!-- Row 2: BM Blasts <5% (1.313, 0.795-2.169) -->
+        <text x="0" y="108" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" fill="#7C2D12">BM blasts &lt;5%</text>
+        <line x1="316.4" y1="104" x2="530.2" y2="104" stroke="#B45309" stroke-width="2"/>
+        <circle cx="397.0" cy="104" r="5" fill="#B45309"/>
+        <text x="552" y="108" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#7C2D12">1.313 (0.80–2.17)</text>
+
+        <!-- Row 3: BM Blasts >=5% to <20% (0.858, 0.676-1.090) -->
+        <text x="0" y="150" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="600" fill="#0A4560">BM blasts ≥5% 至 &lt;20%</text>
+        <line x1="297.9" y1="146" x2="362.3" y2="146" stroke="#0F5C7E" stroke-width="2"/>
+        <circle cx="326.2" cy="146" r="5" fill="#0F5C7E"/>
+        <text x="552" y="150" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#0A4560">0.858 (0.68–1.09)</text>
+
+        <!-- Row 4: BM Blasts 5-9% (0.834, 0.577-1.205) -->
+        <text x="14" y="192" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13" fill="#334155">↳ 5% 至 &lt;10%</text>
+        <line x1="282.5" y1="188" x2="380.2" y2="188" stroke="#3889AD" stroke-width="1.8"/>
+        <circle cx="322.5" cy="188" r="4.5" fill="#3889AD"/>
+        <text x="552" y="192" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#334155">0.834 (0.58–1.21)</text>
+
+        <!-- Row 5: BM Blasts 10-19% (0.884, 0.645-1.211) -->
+        <text x="14" y="234" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13" fill="#334155">↳ 10% 至 &lt;20%</text>
+        <line x1="293.1" y1="230" x2="381.2" y2="230" stroke="#3889AD" stroke-width="1.8"/>
+        <circle cx="330.3" cy="230" r="4.5" fill="#3889AD"/>
+        <text x="552" y="234" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#334155">0.884 (0.65–1.21)</text>
+
+        <!-- Row 6: Age 18 to <75 (0.835, 0.630-1.107) -->
+        <text x="0" y="276" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="600" fill="#0A4560">年龄 18 至 &lt;75 岁</text>
+        <line x1="290.8" y1="272" x2="365.0" y2="272" stroke="#0F5C7E" stroke-width="2"/>
+        <circle cx="322.7" cy="272" r="5" fill="#0F5C7E"/>
+        <text x="552" y="276" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#0A4560">0.835 (0.63–1.11)</text>
+
+        <!-- Row 7: Age >=75 (1.160, 0.834-1.613) -->
+        <text x="0" y="318" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" fill="#7C2D12">年龄 ≥75 岁</text>
+        <line x1="322.5" y1="314" x2="443.7" y2="314" stroke="#B45309" stroke-width="2"/>
+        <circle cx="373.2" cy="314" r="5" fill="#B45309"/>
+        <text x="552" y="318" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#7C2D12">1.160 (0.83–1.61)</text>
+
+        <!-- Row 8: TP53 mutated (1.064, 0.670-1.688) -->
+        <text x="0" y="360" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" fill="#7C2D12">TP53 突变</text>
+        <line x1="297.0" y1="356" x2="455.3" y2="356" stroke="#B45309" stroke-width="2"/>
+        <circle cx="358.3" cy="356" r="5" fill="#B45309"/>
+        <text x="552" y="360" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#7C2D12">1.064 (0.67–1.69)</text>
+
+        <!-- X-axis ticks -->
+        <line x1="255" y1="376" x2="535" y2="376" stroke="#111827" stroke-width="1"/>
+        <text x="270.6" y="396" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">0.5</text>
+        <text x="348.3" y="396" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#111827">1.0</text>
+        <text x="426.1" y="396" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">1.5</text>
+        <text x="503.9" y="396" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">2.0</text>
+        <text x="395" y="414" text-anchor="middle" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12" fill="#4B5563">风险比（Hazard Ratio，线性标尺）</text>
+      </svg>
+      <figcaption>注：*ITT 全人群采用分层 Cox 模型（p=0.3772），其余亚组均为非分层 Cox 探索性分析。数据来源：<a href="https://ashpublications.org/blood/article/146/Supplement%201/235/552343/Subgroup-analyses-from-the-randomized-Phase-3" target="_blank" rel="noopener noreferrer">Blood (ASH 2025 #235)</a>、<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13675983/" target="_blank" rel="noopener noreferrer">Exp Hematol Oncol (2026-10)</a>。</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>亚组维度</th>
+            <th>Ven VERONA (III 期, N=509)<br><span class="na">OS HR (95% CI) 与 mOR 风险差 RD</span></th>
+            <th>Ven M15-531 (Ib 期) 与 M15-522 (R/R)<br><span class="na">已公开缓解率与 mOS</span></th>
+            <th>APG-2575 AC101 / AU101<br><span class="na">已公开剂量与队列亚组</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>骨髓原始细胞（BM blasts）</td>
+            <td>&lt;5%：OS <span class="num-warn">HR 1.313</span>（0.795–2.169）；≥5–&lt;20%：OS <span class="num-accent">HR 0.858</span>（0.676–1.090）；其中 5–&lt;10% HR <span class="num">0.834</span>、mOR RD <span class="num-accent">+19.6%</span>；10–&lt;20% HR <span class="num">0.884</span>、mOR RD <span class="num-accent">+29.0%</span></td>
+            <td>M15-531 正文定性提示基线原始细胞较高者 mOS 数值更长（具体分层 CR/mOS 数值<span class="na">未披露</span>）</td>
+            <td><span class="na">公开资料未披露</span>（AC101 仅要求基线 &gt;5%；AU101 2 例既往 VEN 耐药 HR-MDS 中 1/2 达 blasts &lt;5%）</td>
+          </tr>
+          <tr>
+            <td>年龄分层</td>
+            <td>18–&lt;75 岁：OS <span class="num-accent">HR 0.835</span>（0.630–1.107），mOR RD <span class="num-accent">+21.4%</span>；≥75 岁：OS <span class="num-warn">HR 1.160</span>（0.834–1.613）</td>
+            <td><span class="na">公开资料未披露</span></td>
+            <td><span class="na">公开资料未披露</span></td>
+          </tr>
+          <tr>
+            <td>TP53 突变</td>
+            <td>OS <span class="num-warn">HR 1.064</span>（0.670–1.688），但 mOR RD <span class="num">+22.0%</span>（缓解未转化为生存）</td>
+            <td>M15-531（n=20）：CR <span class="num">25%</span>（5/20）、<strong>mOS <span class="num-warn">11.2 月</span></strong>（5.7–18.1）；早期 n=46 队列 CR+mCR 83%；M15-522 R/R（n=5）ORR 20%</td>
+            <td>MDS 单独 TP53 亚组<span class="na">未披露</span>（AU101 7 例缓解的 VEN 耐药 AML/MPAL 中 5/7 携带 TP53 突变及复杂核型）</td>
+          </tr>
+          <tr>
+            <td>ASXL1 / RUNX1 / IDH2 等其他突变</td>
+            <td>ASXL1：mOR RD <span class="num-accent">+23.9%</span>（无显著 OS 获益）；RUNX1：mOR RD <span class="num-accent">+31.7%</span>；其余基因 HR/RD <span class="na">未披露</span></td>
+            <td>M15-531 早期分析：ASXL1 CR+mCR <span class="num">82%</span>、RUNX1 <span class="num">71%</span>，CR 者平均 VAF 从 38.3% 降至 11.8%（<a href="https://ashpublications.org/blood/article/138/Supplement%201/241/478143/Molecular-Responses-Are-Observed-across-Mutational" target="_blank" rel="noopener noreferrer">ASH 2021 #241</a>）；M15-522 R/R：IDH2 ORR 83%（mOS 17.1 月）、DNMT3A 57%、RUNX1 54%</td>
+            <td><span class="na">MDS 单独基因突变亚组疗效公开资料未披露</span></td>
+          </tr>
+          <tr>
+            <td>IPSS-R 风险分层</td>
+            <td>ASH 2025 摘要定性报告极高危（Very High）亚组 mOR 偏向 Ven+Aza；具体各层 HR <span class="na">未披露</span></td>
+            <td>M15-531 正文定性提示基线 IPSS-R 较低者 mOS 数值更长；具体各层数值<span class="na">未披露</span></td>
+            <td><span class="na">公开资料未披露</span></td>
+          </tr>
+          <tr>
+            <td>allo-HSCT 桥接与治疗线数 / 剂量</td>
+            <td>移植前最佳缓解：Ven+Aza 组 CR 25.6% / mCR 60.5% / SD 14.0%，Pbo+Aza 组 CR 27.3% / mCR 33.3% / SD 39.4%；移植前需额外挽救治疗 <span class="num-accent">9%</span> vs <span class="num-warn">30%</span></td>
+            <td>M15-531 全剂量移植者（n=51）：CR 桥接 2 年 OS <span class="num-accent">71%</span>，mCR 桥接 2 年 OS <span class="num-accent">73%</span>，mOS 均 <strong>NR</strong>（<a href="https://ashpublications.org/blood/article/142/Supplement%201/1868/505415/Combination-of-Venetoclax-and-Azacitidine-in" target="_blank" rel="noopener noreferrer">ASH 2023 #1868</a>）；未移植单独 mOS 未披露</td>
+            <td>AC101：TN（n=40）ORR 77.5%、CR 25.0%；600 mg TN（n=23）ORR 73.9%、IWG 2006 CR 30.4% / IWG 2023 cCR 69.6%；R/R（n=8）ORR 75.0%。AU101：ND（n=15）ORR 80.0% / mOS NR；R/R（n=22）ORR 50.0% / mOS 11.3 月</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">注：VERONA 性别、地区、ECOG、细胞遗传学及 IPSS-M 亚组的具体 HR 与 95% CI 在 SOHO 2025 与 ASH 2025 公开摘要/海报中均未公布完整数值；M15-531 最终全文（*Blood* 2025）亦未披露各突变亚组（除 TP53 外）和年龄分层的精确 mOS。</p>
+  </section>
+
+  <!-- SECTION 4: Full-Bleed Analytical Synthesis Band -->
+  <section class="full-bleed">
+    <h2>从 VERONA 折戟到 GLORA-4：跨试验偏差复盘与 APG-2575 胜负手</h2>
+    <p class="measure">VERONA 的阴性结果并不等同于 BCL-2 抑制在 HR-MDS 中的生物学失效，但它清晰暴露了将早期单臂高缓解转化为随机 III 期 OS 获益的四重陷阱。正在全球 155 家中心招募的 <a href="https://clinicaltrials.gov/study/NCT06641414" target="_blank" rel="noopener noreferrer">GLORA-4（NCT06641414）</a> 已于 2026 年 10 月将目标样本量由 464 例扩增至 <strong>490 例</strong>，以 <strong>OS 为单一主要终点</strong>（预计 2029 年 12 月完成，<a href="https://www.targetedonc.com/view/global-phase-3-trial-of-lisaftoclax-cleared-for-higher-risk-mds" target="_blank" rel="noopener noreferrer">TargetedOnc 2025</a>）。以下四个维度决定其能否跨越 VERONA 的前车之鉴：</p>
+
+    <div class="strip-3">
+      <div class="strip-col">
+        <h3>1. 原始细胞与年龄门槛的“稀释效应”</h3>
+        <p>VERONA 按 IPSS-R &gt;3 纳入了 25.8%–27.3% 基线 BM blasts ≤5% 的患者及 34%–41% 的 ≥75 岁高龄患者，这两个亚组 OS HR 均大于 1.15。GLORA-4 虽同样采用 IPSS-R &gt;3 与 WHO 2022（blasts &lt;20%），其最终入组的原始细胞分层、高龄比例及桥接移植率是否能贴近 M15-531，将直接左右 OS 检验效能。</p>
+      </div>
+      <div class="strip-col">
+        <h3>2. AZA 减量策略与药代动力学差异</h3>
+        <p>VERONA 因双盲规则要求出现血细胞减少时优先对 AZA 减量，导致 Ven+Aza 组 <strong>48.6%</strong> 的患者缩减了基石药物 AZA 剂量（对照组仅 27.2%），且出组后对照组有 <strong>21%</strong> 交叉使用了 Venetoclax。研究者指出 APG-2575 具有较短半衰期与更少的 CYP3A 药物相互作用（<a href="https://www.onclive.com/view/glora-4-set-to-evaluate-lisaftoclax-plus-azacitidine-in-higher-risk-mds-in-first-of-its-kind-study" target="_blank" rel="noopener noreferrer">OncLive 2026</a>），但是否能在双盲大样本下维持 AZA 剂量强度，仍须 III 期直接验证。</p>
+      </div>
+      <div class="strip-col">
+        <h3>3. 尚待补齐的 APG-2575 关键数据盲区</h3>
+        <p>截至 2026 年 11 月，APG-2575 在 MDS 的公开数据仍停留在小样本开放标签阶段（AC101 TN n=40、AU101 ND n=15），既缺少成熟 mOS、1/2 年 OS 率、输血脱离率（TI）和移植桥接率，也未披露 BM blasts 分层与 TP53/ASXL1 等突变亚组疗效。2026 年中国多中心真实世界数据虽提供补充（如深圳 EHA 2026 PB3081 中 TP53 占 30%），但仍无法替代前瞻性随机对照证据。</p>
+      </div>
+    </div>
+
+    <blockquote class="pull">
+      “高骨髓缓解率（76%–80%）在三项研究中高度可重复，但真正的分水岭在于：能否在不牺牲 AZA 剂量强度、不过度稀释原始细胞负荷的前提下，将 mCR 转化为真性血细胞恢复、移植桥接与长期生存。”
+      <cite>综合自 SOHO 2025 (VERONA)、ASH 2025 (#235) 与 Blood 2025 (M15-531) 一手临床数据</cite>
+    </blockquote>
+  </section>
+
+  <!-- SECTION 5: References -->
+  <section class="sec">
+    <h2>References</h2>
+    <ol class="ref-list">
+      <li>Garcia-Manero G, et al. Primary analysis of the randomized, Phase 3 VERONA study (NCT04401748). <a href="https://epostersonline-2.s3.amazonaws.com/soho2025/soho2025.00e001b.NORMAL.pdf" target="_blank" rel="noopener noreferrer">SOHO 2025 Poster PDF (Abstract MDS-1497)</a>.</li>
+      <li>Garcia-Manero G, et al. Subgroup analyses from the randomized, Phase 3 VERONA study of Ven+Aza vs Pbo+Aza in treatment-naïve HR-MDS. <a href="https://ashpublications.org/blood/article/146/Supplement%201/235/552343/Subgroup-analyses-from-the-randomized-Phase-3" target="_blank" rel="noopener noreferrer">Blood 2025; 146(Suppl 1): 235</a>.</li>
+      <li>AbbVie Press Release (2025-06-16). <a href="https://www.prnewswire.com/news-releases/abbvie-provides-update-on-verona-trial-for-newly-diagnosed-higher-risk-myelodysplastic-syndromes-302481869.html" target="_blank" rel="noopener noreferrer">AbbVie Provides Update on VERONA Trial for Newly Diagnosed HR-MDS</a>.</li>
+      <li>Genentech Press Release (2025-06-16). <a href="https://www.gene.com/media/press-releases/15068/2025-06-16/genentech-provides-update-on-phase-iii-v" target="_blank" rel="noopener noreferrer">Genentech Provides Update on Phase III VERONA Study</a>.</li>
+      <li>Exp Hematol Oncol (2026-10). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13675983/" target="_blank" rel="noopener noreferrer">Review including VERONA detailed subgroup HR and mOR risk differences (PMC13675983)</a>.</li>
+      <li>The Hematologist (2025). <a href="https://ashpublications.org/thehematologist/article/doi/10.1182/hem.V22.6.2025617/547782/VERONA-and-the-Future-of-High-Risk-Myelodysplastic" target="_blank" rel="noopener noreferrer">VERONA and the Future of High-Risk Myelodysplastic Syndromes</a>.</li>
+      <li>ClinicalTrials.gov. <a href="https://clinicaltrials.gov/study/NCT04401748" target="_blank" rel="noopener noreferrer">NCT04401748 (VERONA Phase 3 Study)</a>.</li>
+      <li>Garcia JS, et al. Venetoclax plus azacitidine for treatment-naïve higher-risk myelodysplastic syndromes (M15-531, NCT02942290). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11923426/" target="_blank" rel="noopener noreferrer">Blood 2025 (PMC11923426)</a>.</li>
+      <li>Thakre N, et al. Population PK/PD modeling of venetoclax + azacitidine in HR-MDS (M15-531). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11919261/" target="_blank" rel="noopener noreferrer">CPT Pharmacometrics Syst Pharmacol 2025 (PMC11919261)</a>.</li>
+      <li>Garcia JS, et al. Molecular responses are observed across mutational subgroups in HR-MDS treated with Ven+Aza. <a href="https://ashpublications.org/blood/article/138/Supplement%201/241/478143/Molecular-Responses-Are-Observed-across-Mutational" target="_blank" rel="noopener noreferrer">Blood 2021; 138(Suppl 1): 241</a>.</li>
+      <li>Garcia JS, et al. Combination of Ven+Aza in treatment-naïve HR-MDS: allo-HSCT outcomes (N=124). <a href="https://ashpublications.org/blood/article/142/Supplement%201/1868/505415/Combination-of-Venetoclax-and-Azacitidine-in" target="_blank" rel="noopener noreferrer">Blood 2023; 142(Suppl 1): 1868</a>.</li>
+      <li>Zeidan AM, et al. Phase 1b study of venetoclax alone or with azacitidine in R/R MDS (M15-522, NCT02966782). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10100228/" target="_blank" rel="noopener noreferrer">Am J Hematol 2023 (PMC10100228)</a>.</li>
+      <li>Wang H, Jin J, et al. Lisaftoclax (APG-2575) in combination with azacitidine in MDS (APG2575AC101, NCT04501120). <a href="https://ashpublications.org/blood/article/144/Supplement%201/3202/529924/Lisaftoclax-APG-2575-a-Novel-BCL-2-Inhibitor-in" target="_blank" rel="noopener noreferrer">Blood 2024; 144(Suppl 1): 3202</a>.</li>
+      <li>Ascentage Pharma Press Release (ASH 2024). <a href="https://www.ascentage.com/live-from-ash-2024-ascentage-pharma-releases-updated-data-of-bcl-2-inhibitor-lisaftoclax-in-mds-that-demonstrates-potential-clinical-benefits-and-favorable-safety/" target="_blank" rel="noopener noreferrer">Updated Data of Lisaftoclax in MDS</a>.</li>
+      <li>Fong CY, et al. Results of the APG2575AU101 Study of lisaftoclax + AZA in ND or prior venetoclax-exposed myeloid malignancies (NCT04964518). <a href="https://ashpublications.org/blood/article/146/Supplement%201/1641/554187/Results-of-the-APG2575AU101-Study-of-lisaftoclax" target="_blank" rel="noopener noreferrer">Blood 2025; 146(Suppl 1): 1641</a> &amp; <a href="https://www.asco.org/abstracts-presentations/253461/" target="_blank" rel="noopener noreferrer">ASCO 2025 #6505</a>.</li>
+      <li>ClinicalTrials.gov &amp; OncLive (2026-01). <a href="https://clinicaltrials.gov/study/NCT06641414" target="_blank" rel="noopener noreferrer">NCT06641414 (GLORA-4 Phase 3 Study)</a> &amp; <a href="https://www.onclive.com/view/glora-4-set-to-evaluate-lisaftoclax-plus-azacitidine-in-higher-risk-mds-in-first-of-its-kind-study" target="_blank" rel="noopener noreferrer">GLORA-4 Trial Overview</a>.</li>
+      <li>Real-world APG-2575 MDS studies (2026): <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13156405/" target="_blank" rel="noopener noreferrer">eJHaem 2026 (PMC13156405)</a> &amp; <a href="https://library.ehaweb.org/eha/2026/eha-2026/4209631/jihao.zhou.efficacy.and.safety.of.lisaftoclax.combined.with.azacitidine.in.html" target="_blank" rel="noopener noreferrer">EHA 2026 PB3081</a>.</li>
+    </ol>
+  </section>
+
+</div>
+</body>
+</html>

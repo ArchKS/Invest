@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASH 2025 #239 与 #606（含 Blood Cancer J 2026 全文）HR-MDS 真实世界亚组深度分析与森林图</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+  Utilitarian / Deep Research · clinical subgroup forest-plot dossier · answer-first hero with compact metric strip ·
+  section order: answer-first verdict → Chart 1 (OS HR Forest Plot for #606 & #239) → Chart 2 (#239 Subgroup Median OS Dumbbell Plot) →
+  Chart 3 (#606 IWG 2023 cCR OR Forest Plot) → open synthesis table & methodological caveats → references ·
+  fonts: IBM Plex Sans + Noto Sans SC + IBM Plex Mono ·
+  palette: Crisp White (#FFFFFF) + Deep Cobalt (#0F5C7E / #0A4560) + Deep Amber (#B45309 / #7C2D12) + Slate Hairlines (#D8E0EA) ·
+  image radius: 0px · emphasis moment: #606 TP53-WT HR 0.47 & #239 ASXL1 +14.3m metric strip ·
+  signature element: publication-grade OS HR forest plot matching user reference style ·
+  chart types: OS HR forest plot, subgroup median OS dumbbell plot, cCR OR forest plot
+*/
+
+:root {
+  --paper: #FFFFFF;
+  --band: #F4F7FA;
+  --ink: #111827;
+  --ink2: #334155;
+  --mute: #4B5563;
+  --hair: #D8E0EA;
+  --accent: #0F5C7E;
+  --accent-text: #0A4560;
+  --accent-2: #B45309;
+  --accent-2-text: #7C2D12;
+  --font-sans: 'IBM Plex Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-color: rgba(10, 69, 96, 0.35);
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  text-decoration-color: var(--accent-text);
+}
+
+.page {
+  padding: 52px clamp(20px, 6.5vw, 96px) 84px;
+  width: 100%;
+}
+
+.measure {
+  max-width: 70ch;
+}
+
+/* Hero */
+header.hero {
+  padding-bottom: 36px;
+  border-bottom: 2px solid var(--ink);
+}
+
+h1 {
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+  max-width: 28ch;
+}
+
+.deck {
+  margin-top: 14px;
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--ink2);
+  max-width: 74ch;
+}
+
+.verdict-row {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--hair);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.metric-item {
+  border-left: 2px solid var(--accent);
+  padding-left: 14px;
+}
+
+.metric-item.warn {
+  border-left-color: var(--accent-2);
+}
+
+.metric-num {
+  font-family: var(--font-mono);
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.metric-item.warn .metric-num {
+  color: var(--accent-2-text);
+}
+
+.metric-desc {
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink2);
+}
+
+/* Sections */
+.sec {
+  margin-top: 60px;
+}
+
+h2 {
+  font-size: clamp(22px, 2.1vw, 28px);
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+  margin-bottom: 12px;
+}
+
+p {
+  margin-bottom: 14px;
+  color: var(--ink2);
+}
+
+p strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Figures */
+figure {
+  margin: 28px 0 32px;
+  width: 100%;
+}
+
+.fig-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-top: 10px;
+  font-size: 12.5px;
+  line-height: 1.58;
+  color: var(--mute);
+}
+
+/* Open Table (1 table total) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 22px 0 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+thead th {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: left;
+  color: var(--ink);
+  border-top: 2px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  padding: 10px 10px 10px 0;
+  vertical-align: bottom;
+}
+
+tbody td {
+  border-bottom: 1px solid var(--hair);
+  padding: 9px 10px 9px 0;
+  vertical-align: top;
+  color: var(--ink2);
+}
+
+tbody td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+  min-width: 155px;
+}
+
+tbody tr.group-row td {
+  padding-top: 18px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.num {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.num-accent {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.num-warn {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  color: var(--accent-2-text);
+  font-weight: 600;
+}
+
+.na {
+  color: var(--mute);
+  font-size: 12.5px;
+}
+
+/* Full-Bleed Band (max 1) */
+.full-bleed {
+  background: var(--band);
+  margin: 56px calc(-1 * clamp(20px, 6.5vw, 96px)) 0;
+  padding: 46px clamp(20px, 6.5vw, 96px);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+.strip-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hair);
+}
+
+.strip-col h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.strip-col p {
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+ol.ref-list {
+  margin-top: 14px;
+  padding-left: 22px;
+}
+
+ol.ref-list li {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink2);
+  margin-bottom: 8px;
+}
+
+@media (max-width: 960px) {
+  .verdict-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip-2 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <h1>ASH 2025 #239 与 #606 亚组深度分析与森林图</h1>
+    <p class="deck">严格依据一手公开来源——<a href="https://ashpublications.org/blood/article/146/Supplement%201/239/552339/Hypomethylating-agent-with-venetoclax-versus" target="_blank" rel="noopener noreferrer">ASH 2025 #239（美国 19 家学术中心，N=1,198）</a>、<a href="https://ashpublications.org/blood/article/146/Supplement%201/606/552684/Outcomes-of-patients-pts-with-higher-risk" target="_blank" rel="noopener noreferrer">ASH 2025 #606（icMDS VALIDATE 国际数据库，N=1,907）</a> 及其 2026 年 6 月正式发表的 <a href="https://pubmed.ncbi.nlm.nih.gov/42373605/" target="_blank" rel="noopener noreferrer">Blood Cancer Journal 全文（16:155）</a>——完整呈现两项真实世界队列全部已公开的 OS 风险比（HR）、亚组中位 OS 绝对增量及 IWG 2023 cCR 优势比（OR），不推算未披露的 HR。</p>
+
+    <div class="verdict-row">
+      <div class="metric-item">
+        <div class="metric-num">HR 0.47</div>
+        <div class="metric-desc"><strong>#606 TP53 野生型 OS</strong>（95% CI 0.29–0.74，p=0.002），同期 cCR OR 高达 4.17（p&lt;0.001）。</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-num">HR 0.73</div>
+        <div class="metric-desc"><strong>#606 原始细胞 ≥10% OS</strong>（95% CI 0.53–1.01，p=0.06，2026 *Blood Cancer J* 终稿新增披露）。</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-num">+14.3 月</div>
+        <div class="metric-desc"><strong>#239 ASXL1 突变 mOS 增量</strong>（35.2 vs 20.9 月，p=0.03），TP53 野生型亦延长 +11.8 月（p=0.004）。</div>
+      </div>
+      <div class="metric-item warn">
+        <div class="metric-num">HR 0.96</div>
+        <div class="metric-desc"><strong>#606 TP53 突变型 OS</strong>（0.66–1.41，cCR OR 1.27，p=0.57），与 #239 中 TP53 突变 OS HR 1.88 互为印证。</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CHART 1: OS HR Forest Plot (#606 + #239) -->
+  <section class="sec">
+    <h2>总生存（OS）与多变量模型森林图：#606 与 #239 全部已公开精确 HR</h2>
+    <p class="measure">下图严格沿用标准临床森林图布局，汇集了两项研究所有已公开发布精确点估计与 95% 置信区间的风险比（HR）。上方为 <strong>HMA+VEN 对比 HMA 单药</strong>的疗效比较（虚线左侧代表 HMA+VEN 降低死亡/事件风险），下方单列两项研究多变量模型中<strong>移植（allo-HSCT）、t-MDS 与 TP53 突变</strong>本身的独立预后效应，避免将“治疗组对比 HR”与“疾病/移植预后 HR”混为一谈。</p>
+
+    <figure>
+      <div class="fig-title">TP53 野生型（HR 0.47）、原始细胞 ≥10%（HR 0.73）与 #239 全人群（HR 0.79）均偏向 HMA+Ven，TP53 突变无获益</div>
+      <svg viewBox="0 0 720 555" width="100%" role="img" aria-label="ASH 2025 #606与#239总生存与多变量模型森林图">
+        <!-- Coordinate mapping: linear HR scale 0.2 to 2.4 => x=265..529 (120 px per 1.0 HR) -->
+        <!-- x(HR) = 265 + (HR - 0.2) * 120 ; HR=0.5 -> 301, HR=1.0 -> 361, HR=1.5 -> 421, HR=2.0 -> 481 -->
+
+        <!-- Column Headers -->
+        <text x="0" y="22" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#111827">研究与亚组 / 变量</text>
+        <text x="361" y="22" text-anchor="middle" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" font-weight="600" fill="#4B5563">← 偏向 HMA+Ven / 风险降低 | 偏向 HMA 单药 / 风险升高 →</text>
+        <text x="546" y="22" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" fill="#111827">HR (95% CI) / p 值</text>
+        <line x1="0" y1="32" x2="716" y2="32" stroke="#111827" stroke-width="1.3"/>
+
+        <!-- Vertical Gridlines & Reference Line at HR=1.0 (x=361) -->
+        <line x1="361" y1="34" x2="361" y2="512" stroke="#111827" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <line x1="301" y1="34" x2="301" y2="512" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="421" y1="34" x2="421" y2="512" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="481" y1="34" x2="481" y2="512" stroke="#E2E8F0" stroke-width="1"/>
+
+        <!-- SECTION A: ASH #606 / Blood Cancer J 2026 (HMA+VEN vs HMAm) -->
+        <text x="0" y="54" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" font-weight="700" fill="#4B5563">ASH 2025 #606 / Blood Cancer J 2026 — icMDS VALIDATE（N=1,907，HMA+VEN vs HMAm）</text>
+
+        <!-- Row 1: #606 Overall (ASH abstract): 0.89 (0.69-1.13) => 347.8 (323.8 - 376.6) -->
+        <text x="0" y="84" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="600" fill="#111827">全人群 OS（ASH 2025 摘要）</text>
+        <line x1="323.8" y1="80" x2="376.6" y2="80" stroke="#334155" stroke-width="2.1"/>
+        <rect x="343.3" y="75.5" width="9" height="9" fill="#334155" transform="rotate(45 347.8 80)"/>
+        <text x="546" y="84" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#111827">0.89 (0.69–1.13) p=0.33</text>
+
+        <!-- Row 2: #606 Overall (BCJ 2026 full paper): 0.83 (0.64-1.07) => 340.6 (317.8 - 369.4) -->
+        <text x="0" y="118" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#111827">全人群 OS（BCJ 2026 终稿）</text>
+        <line x1="317.8" y1="114" x2="369.4" y2="114" stroke="#111827" stroke-width="2.2"/>
+        <rect x="336.1" y="109.5" width="9" height="9" fill="#111827" transform="rotate(45 340.6 114)"/>
+        <text x="546" y="118" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" fill="#111827">0.83 (0.64–1.07) p=0.15</text>
+
+        <!-- Row 3: #606 TP53 WT: 0.47 (0.29-0.74) => 297.4 (275.8 - 329.8) -->
+        <text x="0" y="152" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#0A4560">TP53 野生型（WT）</text>
+        <line x1="275.8" y1="148" x2="329.8" y2="148" stroke="#0F5C7E" stroke-width="2.5"/>
+        <circle cx="297.4" cy="148" r="5.2" fill="#0F5C7E"/>
+        <text x="546" y="152" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" fill="#0A4560">0.47 (0.29–0.74) p=0.002</text>
+
+        <!-- Row 4: #606 BM blasts >=10%: 0.73 (0.53-1.01) => 328.6 (304.6 - 362.2) -->
+        <text x="0" y="186" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="600" fill="#0A4560">骨髓原始细胞 ≥10%（BCJ 2026）</text>
+        <line x1="304.6" y1="182" x2="362.2" y2="182" stroke="#0F5C7E" stroke-width="2.1"/>
+        <circle cx="328.6" cy="182" r="4.8" fill="#0F5C7E"/>
+        <text x="546" y="186" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#0A4560">0.73 (0.53–1.01) p=0.06</text>
+
+        <!-- Row 5: #606 TP53 Mut: 0.96 (0.66-1.41) => 356.2 (320.2 - 410.2) -->
+        <text x="0" y="220" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" fill="#7C2D12">TP53 突变型（Mut）</text>
+        <line x1="320.2" y1="216" x2="410.2" y2="216" stroke="#B45309" stroke-width="2.1"/>
+        <circle cx="356.2" cy="216" r="4.8" fill="#B45309"/>
+        <text x="546" y="220" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#7C2D12">0.96 (0.66–1.41) NS</text>
+
+        <!-- Divider -->
+        <line x1="0" y1="240" x2="716" y2="240" stroke="#D8E0EA" stroke-width="1"/>
+
+        <!-- SECTION B: ASH #239 (HMA-VEN vs HMAm) -->
+        <text x="0" y="262" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" font-weight="700" fill="#4B5563">ASH 2025 #239 — 美国 19 家学术中心（N=1,198，多变量校正 HMA-VEN vs HMAm）</text>
+
+        <!-- Row 6: #239 Overall OS: 0.79 (0.64-0.97) => 335.8 (317.8 - 357.4) -->
+        <text x="0" y="292" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#0A4560">全人群 OS（22.4 vs 18.1 月）</text>
+        <line x1="317.8" y1="288" x2="357.4" y2="288" stroke="#0F5C7E" stroke-width="2.5"/>
+        <rect x="331.3" y="283.5" width="9" height="9" fill="#0F5C7E" transform="rotate(45 335.8 288)"/>
+        <text x="546" y="292" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" fill="#0A4560">0.79 (0.64–0.97) p=0.02</text>
+
+        <!-- Row 7: #239 Overall EFS: 0.83 (0.72-0.96) => 340.6 (327.4 - 356.2) -->
+        <text x="0" y="326" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="600" fill="#0A4560">全人群 EFS（10.7 vs 7.8 月）</text>
+        <line x1="327.4" y1="322" x2="356.2" y2="322" stroke="#3889AD" stroke-width="2.2"/>
+        <circle cx="340.6" cy="322" r="4.8" fill="#3889AD"/>
+        <text x="546" y="326" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#0A4560">0.83 (0.72–0.96) p=0.01</text>
+
+        <!-- Divider -->
+        <line x1="0" y1="346" x2="716" y2="346" stroke="#D8E0EA" stroke-width="1"/>
+
+        <!-- SECTION C: Independent Prognostic Factors (allo-HSCT, t-MDS, TP53) -->
+        <text x="0" y="368" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" font-weight="700" fill="#4B5563">多变量模型中的独立预后协变量（移植、t-MDS 与 TP53 突变对 OS 的独立效应）</text>
+
+        <!-- Row 8: #606 allo-HSCT in TP53 WT: 0.65 (0.49-0.85) => 319.0 (299.8 - 343.0) -->
+        <text x="0" y="396" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13" fill="#0A4560">#606 allo-HSCT（TP53 野生型）</text>
+        <line x1="299.8" y1="392" x2="343.0" y2="392" stroke="#0F5C7E" stroke-width="2"/>
+        <circle cx="319.0" cy="392" r="4.5" fill="#0F5C7E"/>
+        <text x="546" y="396" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#0A4560">0.65 (0.49–0.85)</text>
+
+        <!-- Row 9: #606 allo-HSCT in TP53 Mut: 0.36 (0.24-0.53) => 284.2 (269.8 - 304.6) -->
+        <text x="0" y="426" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13" fill="#0A4560">#606 allo-HSCT（TP53 突变型）</text>
+        <line x1="269.8" y1="422" x2="304.6" y2="422" stroke="#0F5C7E" stroke-width="2"/>
+        <circle cx="284.2" cy="422" r="4.5" fill="#0F5C7E"/>
+        <text x="546" y="426" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#0A4560">0.36 (0.24–0.53)</text>
+
+        <!-- Row 10: #239 allo-HSCT: 0.34 (0.27-0.41) => 281.8 (273.4 - 290.2) -->
+        <text x="0" y="456" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13" fill="#0A4560">#239 后续 allo-HSCT（是 vs 否）</text>
+        <line x1="273.4" y1="452" x2="290.2" y2="452" stroke="#0F5C7E" stroke-width="2"/>
+        <circle cx="281.8" cy="452" r="4.5" fill="#0F5C7E"/>
+        <text x="546" y="456" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#0A4560">0.34 (0.27–0.41) p&lt;0.001</text>
+
+        <!-- Row 11: #239 t-MDS: 1.20 (1.00-1.44) => 385.0 (361.0 - 413.8) -->
+        <text x="0" y="484" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13" fill="#7C2D12">#239 t-MDS（继发 vs 原发）</text>
+        <line x1="361.0" y1="480" x2="413.8" y2="480" stroke="#B45309" stroke-width="2"/>
+        <circle cx="385.0" cy="480" r="4.5" fill="#B45309"/>
+        <text x="546" y="484" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#7C2D12">1.20 (1.00–1.44) p=0.04</text>
+
+        <!-- Row 12: #239 TP53 mut: 1.88 (1.57-2.26) => 466.6 (429.4 - 512.2) -->
+        <text x="0" y="510" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13" font-weight="600" fill="#7C2D12">#239 TP53 突变（突变 vs 野生）</text>
+        <line x1="429.4" y1="506" x2="512.2" y2="506" stroke="#B45309" stroke-width="2.2"/>
+        <circle cx="466.6" cy="506" r="4.8" fill="#B45309"/>
+        <text x="546" y="510" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#7C2D12">1.88 (1.57–2.26) p&lt;0.001</text>
+
+        <!-- X-Axis -->
+        <line x1="265" y1="522" x2="529" y2="522" stroke="#111827" stroke-width="1"/>
+        <text x="301" y="540" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">0.5</text>
+        <text x="361" y="540" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" fill="#111827">1.0</text>
+        <text x="421" y="540" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">1.5</text>
+        <text x="481" y="540" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">2.0</text>
+        <text x="397" y="553" text-anchor="middle" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12" fill="#4B5563">风险比 Hazard Ratio（线性标尺）</text>
+      </svg>
+      <figcaption>来源：<a href="https://ashpublications.org/blood/article/146/Supplement%201/606/552684/Outcomes-of-patients-pts-with-higher-risk" target="_blank" rel="noopener noreferrer">ASH 2025 #606</a>、<a href="https://pubmed.ncbi.nlm.nih.gov/42373605/" target="_blank" rel="noopener noreferrer">Blood Cancer J 2026; 16:155</a>、<a href="https://ashpublications.org/blood/article/146/Supplement%201/239/552339/Hypomethylating-agent-with-venetoclax-versus" target="_blank" rel="noopener noreferrer">ASH 2025 #239</a>。注：#606 多变量模型校正了年龄、性别、外周血原始细胞、IPSS-M 及作为时变协变量的 allo-HSCT；#239 多变量模型校正了一线方案、allo-HSCT、基因突变、基线原始细胞及 t-MDS。</figcaption>
+    </figure>
+  </section>
+
+  <!-- CHART 2: ASH #239 Subgroup Median OS Dumbbell Plot -->
+  <section class="sec">
+    <h2>ASH 2025 #239 各亚组中位 OS 对比图：五类人群均获得 7.7 至 14.3 个月的显著生存延长</h2>
+    <p class="measure">在 <a href="https://ashpublications.org/blood/article/146/Supplement%201/239/552339/Hypomethylating-agent-with-venetoclax-versus" target="_blank" rel="noopener noreferrer">ASH 2025 #239</a> 公开摘要中，研究者对各具体亚组披露了 <strong>HMA-VEN vs HMA 单药的精确中位 OS（月）及 log-rank p 值</strong>，但未逐一公布各亚组的独立 HR 与 95% CI。为坚持零推算原则，下图以与森林图一致的排版风格，用<strong>双点哑铃图</strong>直观对比每个亚组的生存绝对增量（Δ 月）。</p>
+
+    <figure>
+      <div class="fig-title">ASXL1 突变（+14.3 月）、TP53 野生型（+11.8 月）与桥接移植（+10.6 月）在 #239 中获益幅度最大</div>
+      <svg viewBox="0 0 720 355" width="100%" role="img" aria-label="ASH 2025 #239各亚组中位OS哑铃对比图">
+        <!-- Scale: 0 to 45 months mapped to x=230..518 (6.4 px per month) -->
+        <!-- x(m) = 230 + m * 6.4 -->
+        <text x="0" y="22" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#111827">ASH 2025 #239 亚组（N=1,198）</text>
+        <!-- Legend in center header -->
+        <circle cx="275" cy="18" r="5" fill="#94A3B8"/>
+        <text x="286" y="22" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" fill="#4B5563">HMA 单药</text>
+        <circle cx="378" cy="18" r="5.5" fill="#0F5C7E"/>
+        <text x="389" y="22" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" font-weight="600" fill="#0A4560">HMA-VEN 联合</text>
+        <text x="536" y="22" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" fill="#111827">mOS 对比 / Δ 月 / p 值</text>
+        <line x1="0" y1="32" x2="716" y2="32" stroke="#111827" stroke-width="1.3"/>
+
+        <!-- Vertical gridlines: 10m (294), 20m (358), 30m (422), 40m (486) -->
+        <line x1="230" y1="34" x2="230" y2="310" stroke="#111827" stroke-width="1"/>
+        <line x1="294" y1="34" x2="294" y2="310" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="358" y1="34" x2="358" y2="310" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="422" y1="34" x2="422" y2="310" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="486" y1="34" x2="486" y2="310" stroke="#E2E8F0" stroke-width="1"/>
+
+        <!-- Row 1: Overall (18.1 vs 22.4) => 345.8 to 373.4 -->
+        <text x="0" y="68" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#111827">全人群（N=1,198）</text>
+        <line x1="345.8" y1="64" x2="373.4" y2="64" stroke="#0F5C7E" stroke-width="3"/>
+        <circle cx="345.8" cy="64" r="5" fill="#94A3B8"/>
+        <circle cx="373.4" cy="64" r="5.5" fill="#0F5C7E"/>
+        <text x="536" y="68" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" fill="#111827">22.4 vs 18.1 (+4.3) p=0.02</text>
+
+        <!-- Row 2: ASXL1 mut (20.9 vs 35.2) => 363.8 to 455.3 -->
+        <text x="0" y="114" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#0A4560">ASXL1 突变</text>
+        <line x1="363.8" y1="110" x2="455.3" y2="110" stroke="#0F5C7E" stroke-width="3"/>
+        <circle cx="363.8" cy="110" r="5" fill="#94A3B8"/>
+        <circle cx="455.3" cy="110" r="5.5" fill="#0F5C7E"/>
+        <text x="536" y="114" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" fill="#0A4560">35.2 vs 20.9 (+14.3) p=0.03</text>
+
+        <!-- Row 3: TP53 WT (23.1 vs 34.9) => 377.8 to 453.4 -->
+        <text x="0" y="160" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#0A4560">TP53 野生型（无突变）</text>
+        <line x1="377.8" y1="156" x2="453.4" y2="156" stroke="#0F5C7E" stroke-width="3"/>
+        <circle cx="377.8" cy="156" r="5" fill="#94A3B8"/>
+        <circle cx="453.4" cy="156" r="5.5" fill="#0F5C7E"/>
+        <text x="536" y="160" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" fill="#0A4560">34.9 vs 23.1 (+11.8) p=0.004</text>
+
+        <!-- Row 4: allo-HSCT (30.0 vs 40.6) => 422.0 to 489.8 -->
+        <text x="0" y="206" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="600" fill="#0A4560">后续接受 allo-HSCT</text>
+        <line x1="422.0" y1="202" x2="489.8" y2="202" stroke="#0F5C7E" stroke-width="3"/>
+        <circle cx="422.0" cy="202" r="5" fill="#94A3B8"/>
+        <circle cx="489.8" cy="202" r="5.5" fill="#0F5C7E"/>
+        <text x="536" y="206" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#0A4560">40.6 vs 30.0 (+10.6) p=0.05</text>
+
+        <!-- Row 5: De novo MDS (20.1 vs 30.0) => 358.6 to 422.0 -->
+        <text x="0" y="252" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="600" fill="#0A4560">原发（de novo）MDS</text>
+        <line x1="358.6" y1="248" x2="422.0" y2="248" stroke="#0F5C7E" stroke-width="3"/>
+        <circle cx="358.6" cy="248" r="5" fill="#94A3B8"/>
+        <circle cx="422.0" cy="248" r="5.5" fill="#0F5C7E"/>
+        <text x="536" y="252" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#0A4560">30.0 vs 20.1 (+9.9) p=0.003</text>
+
+        <!-- Row 6: BM blasts 10-19% (17.4 vs 25.1) => 341.4 to 390.6 -->
+        <text x="0" y="298" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="600" fill="#0A4560">骨髓原始细胞 10–19%</text>
+        <line x1="341.4" y1="294" x2="390.6" y2="294" stroke="#0F5C7E" stroke-width="3"/>
+        <circle cx="341.4" cy="294" r="5" fill="#94A3B8"/>
+        <circle cx="390.6" cy="294" r="5.5" fill="#0F5C7E"/>
+        <text x="536" y="298" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#0A4560">25.1 vs 17.4 (+7.7) p=0.01</text>
+
+        <!-- X-axis -->
+        <line x1="230" y1="312" x2="518" y2="312" stroke="#111827" stroke-width="1"/>
+        <text x="230" y="330" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">0</text>
+        <text x="294" y="330" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">10</text>
+        <text x="358" y="330" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">20</text>
+        <text x="422" y="330" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">30</text>
+        <text x="486" y="330" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">40</text>
+        <text x="374" y="348" text-anchor="middle" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12" fill="#4B5563">中位总生存期（月）</text>
+      </svg>
+      <figcaption>来源：<a href="https://ashpublications.org/blood/article/146/Supplement%201/239/552339/Hypomethylating-agent-with-venetoclax-versus" target="_blank" rel="noopener noreferrer">Blood 2025; 146(Suppl 1): 239</a>。注：按 Δ 月从大到小排序（全人群置顶）；摘要未公布未移植、t-MDS、TP53 突变及原始细胞 &lt;10% 亚组的单独中位 OS 数值。</figcaption>
+    </figure>
+  </section>
+
+  <!-- CHART 3: ASH #606 IWG 2023 cCR Odds Ratio Forest Plot -->
+  <section class="sec">
+    <h2>ASH 2025 #606 缓解率森林图（IWG 2023 cCR 优势比）：TP53 野生型缓解优势达 4.17 倍</h2>
+    <p class="measure">与 OS 高度呼应，icMDS VALIDATE（#606）在 <strong>IWG 2023 复合完全缓解（cCR = CR + CR<sub>bi</sub> + CR<sub>uni</sub> + CR<sub>h</sub> + CR<sub>eq</sub>）</strong> 的多变量逻辑回归中同样呈现剧烈的分子分化：TP53 野生型患者加用 Venetoclax 的 cCR 优势比高达 <strong>4.17</strong>，而 TP53 突变型患者即便在缓解层面也未达统计学显著（OR 1.27，p=0.57）。</p>
+
+    <figure>
+      <div class="fig-title">icMDS VALIDATE（#606）多变量 cCR 优势比森林图：缓解提升几乎完全集中于 TP53 野生型</div>
+      <svg viewBox="0 0 720 225" width="100%" role="img" aria-label="ASH 2025 #606 IWG 2023 cCR优势比森林图">
+        <!-- Log2 scale for OR from 0.25 to 10.0 mapped to x=255..525 -->
+        <!-- x(OR) = 255 + (log2(OR) - (-2)) / (log2(10) - (-2)) * 270 ; range = 5.3219 ; 50.734 px per log2 unit -->
+        <!-- OR=0.5 (-1): 305.7 ; OR=1.0 (0): 356.5 ; OR=2.0 (1): 407.2 ; OR=4.0 (2): 457.9 ; OR=8.0 (3): 508.7 -->
+        <text x="0" y="22" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#111827">ASH 2025 #606（IWG 2023 cCR）</text>
+        <text x="390" y="22" text-anchor="middle" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" font-weight="600" fill="#4B5563">← 偏向 HMA 单药 | 偏向 HMA+VEN →</text>
+        <text x="546" y="22" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" fill="#111827">cCR OR (95% CI) / p 值</text>
+        <line x1="0" y1="32" x2="716" y2="32" stroke="#111827" stroke-width="1.3"/>
+
+        <!-- Vertical reference line at OR=1.0 (356.5) and gridlines 0.5 (305.7), 2 (407.2), 4 (457.9), 8 (508.7) -->
+        <line x1="356.5" y1="34" x2="356.5" y2="178" stroke="#111827" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <line x1="305.7" y1="34" x2="305.7" y2="178" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="407.2" y1="34" x2="407.2" y2="178" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="457.9" y1="34" x2="457.9" y2="178" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="508.7" y1="34" x2="508.7" y2="178" stroke="#E2E8F0" stroke-width="1"/>
+
+        <!-- Row 1: Overall cCR: 2.49 (1.56-3.96) => log2(2.49)=1.316 -> 423.3 ; 1.56 (0.642)->389.0 ; 3.96 (1.986)->457.2 -->
+        <text x="0" y="68" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#111827">全人群 cCR（48.8% vs 27.7%）</text>
+        <line x1="389.0" y1="64" x2="457.2" y2="64" stroke="#111827" stroke-width="2.2"/>
+        <rect x="418.8" y="59.5" width="9" height="9" fill="#111827" transform="rotate(45 423.3 64)"/>
+        <text x="546" y="68" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" fill="#111827">2.49 (1.56–3.96) p&lt;0.001</text>
+
+        <!-- Row 2: TP53 WT: 4.17 (2.14-8.31) => log2(4.17)=2.060 -> 461.0 ; 2.14 (1.098)->412.2 ; 8.31 (3.055)->511.5 -->
+        <text x="0" y="114" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#0A4560">TP53 野生型（WT）</text>
+        <line x1="412.2" y1="110" x2="511.5" y2="110" stroke="#0F5C7E" stroke-width="2.5"/>
+        <circle cx="461.0" cy="110" r="5.2" fill="#0F5C7E"/>
+        <text x="546" y="114" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" fill="#0A4560">4.17 (2.14–8.31) p&lt;0.001</text>
+
+        <!-- Row 3: TP53 Mut: 1.27 (0.54-2.86) => log2(1.27)=0.345 -> 374.0 ; 0.54 (-0.889)->311.4 ; 2.86 (1.516)->433.4 -->
+        <text x="0" y="160" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13.5" fill="#7C2D12">TP53 突变型（Mut）</text>
+        <line x1="311.4" y1="156" x2="433.4" y2="156" stroke="#B45309" stroke-width="2.1"/>
+        <circle cx="374.0" cy="156" r="4.8" fill="#B45309"/>
+        <text x="546" y="160" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#7C2D12">1.27 (0.54–2.86) p=0.57</text>
+
+        <!-- X-axis -->
+        <line x1="255" y1="180" x2="525" y2="180" stroke="#111827" stroke-width="1"/>
+        <text x="305.7" y="198" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">0.5</text>
+        <text x="356.5" y="198" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" fill="#111827">1.0</text>
+        <text x="407.2" y="198" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">2.0</text>
+        <text x="457.9" y="198" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">4.0</text>
+        <text x="508.7" y="198" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#4B5563">8.0</text>
+        <text x="390" y="216" text-anchor="middle" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12" fill="#4B5563">优势比 Odds Ratio（对数标尺；OR &gt; 1.0 代表 HMA+VEN 缓解率更高）</text>
+      </svg>
+      <figcaption>来源：<a href="https://ashpublications.org/blood/article/146/Supplement%201/606/552684/Outcomes-of-patients-pts-with-higher-risk" target="_blank" rel="noopener noreferrer">ASH 2025 #606</a>、<a href="https://pubmed.ncbi.nlm.nih.gov/42373605/" target="_blank" rel="noopener noreferrer">Blood Cancer J 2026; 16:155</a>。注：校正年龄、性别与 IPSS-M；真性 CR 率在全人群中为 17.1% vs 11.7%（ASH 摘要 p=0.22 / 终稿 p=0.16，无统计学差异）。</figcaption>
+    </figure>
+  </section>
+
+  <!-- SUMMARY TABLE -->
+  <section class="sec">
+    <h2>ASH 2025 #239 与 #606 亚组指标逐项核对表</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>亚组 / 分析维度</th>
+            <th>ASH 2025 #239（美国 19 中心，N=1,198）<br><span class="na">HMA-VEN (313) vs HMA 单药 (885)</span></th>
+            <th>ASH 2025 #606 / BCJ 2026（icMDS VALIDATE，N=1,907）<br><span class="na">HMA+VEN (134) vs HMA 单药 (1,773)</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group-row"><td colspan="3">全人群主终点</td></tr>
+          <tr>
+            <td>整体 OS 与 EFS</td>
+            <td>mOS <span class="num-accent">22.4 vs 18.1 月</span>（多变量 <strong>HR 0.79</strong>，0.64–0.97，p=0.02）；mEFS <span class="num-accent">10.7 vs 7.8 月</span>（<strong>HR 0.83</strong>，0.72–0.96，p=0.01）</td>
+            <td>未校正 mOS <span class="num">19.6 vs 17.4 月</span>（p=0.33）；多变量 OS <strong>HR 0.89</strong>（ASH 摘要，p=0.33）/ <strong>0.83</strong>（BCJ 2026，0.64–1.07，p=0.15）；24 月 RMST 差 +0.06 月（p=0.94）</td>
+          </tr>
+          <tr>
+            <td>整体缓解率（口径区分）</td>
+            <td><strong>IWG 2006</strong>：ORR <span class="num-accent">81% vs 39%</span>（CR 17% vs 9.6%，mCR 56% vs 14%，p&lt;0.001）</td>
+            <td><strong>IWG 2023</strong>：cCR <span class="num-accent">48.8% vs 27.7%</span>（校正 OR <strong>2.49</strong>，1.56–3.96，p&lt;0.001）；CR 17.1% vs 11.7%（p=0.16–0.22）</td>
+          </tr>
+
+          <tr class="group-row"><td colspan="3">关键分子与临床亚组</td></tr>
+          <tr>
+            <td>TP53 野生型（WT）</td>
+            <td>mOS <span class="num-accent">34.9 vs 23.1 月</span>（Δ +11.8 月，<strong>p=0.004</strong>）；亚组独立 HR 未披露</td>
+            <td>OS <strong><span class="num-accent">HR 0.47</span></strong>（0.29–0.74，<strong>p=0.002</strong>）；cCR <strong><span class="num-accent">OR 4.17</span></strong>（2.14–8.31，p&lt;0.001）</td>
+          </tr>
+          <tr>
+            <td>TP53 突变型（Mut）</td>
+            <td>多变量模型中 TP53 突变独立预测更差 OS（<span class="num-warn">HR 1.88</span>，1.57–2.26，p&lt;0.001）与 EFS（HR 1.43，p&lt;0.001）；组间 mOS 未单列</td>
+            <td>OS <span class="num-warn">HR 0.96</span>（0.66–1.41，无获益）；cCR <span class="num-warn">OR 1.27</span>（0.54–2.86，p=0.57）</td>
+          </tr>
+          <tr>
+            <td>骨髓原始细胞 ≥10%（10–19%）</td>
+            <td>mOS <span class="num-accent">25.1 vs 17.4 月</span>（Δ +7.7 月，<strong>p=0.01</strong>）；HMA-VEN 组 EB2 占比 60% vs 34%</td>
+            <td>OS <strong><span class="num-accent">HR 0.73</span></strong>（0.53–1.01，<strong>p=0.06</strong>，BCJ 2026 终稿披露，呈显著获益趋势）</td>
+          </tr>
+          <tr>
+            <td>ASXL1 突变</td>
+            <td>mOS <span class="num-accent">35.2 vs 20.9 月</span>（Δ +14.3 月，<strong>p=0.03</strong>）</td>
+            <td><span class="na">公开摘要未披露单基因 ASXL1 亚组</span></td>
+          </tr>
+          <tr>
+            <td>原发（de novo）vs 继发（t-MDS）</td>
+            <td>原发 MDS mOS <span class="num-accent">30.0 vs 20.1 月</span>（Δ +9.9 月，<strong>p=0.003</strong>）；t-MDS 为独立不良预后因子（OS <span class="num-warn">HR 1.20</span>，p=0.04）</td>
+            <td><span class="na">公开摘要未单独拆分 de novo vs t-MDS</span></td>
+          </tr>
+          <tr>
+            <td>桥接 allo-HSCT</td>
+            <td>移植率 42% vs 30%（p&lt;0.001）；移植患者 mOS <span class="num-accent">40.6 vs 30.0 月</span>（Δ +10.6 月，<strong>p=0.05</strong>）；移植独立效应 OS <span class="num-accent">HR 0.34</span>（p&lt;0.001）</td>
+            <td>移植率 37.1% vs 32.6%；时变移植在 TP53 WT（<span class="num-accent">HR 0.65</span>，0.49–0.85）与 TP53 突变（<span class="num-accent">HR 0.36</span>，0.24–0.53）中均显著改善 OS；非移植者无组间差异</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- METHODOLOGICAL NOTE BAND -->
+  <section class="full-bleed">
+    <h2>解读两项真实世界亚组数据的方法学边界</h2>
+    <div class="strip-2">
+      <div class="strip-col">
+        <h3>1. 为何 #239 全人群阳性而 #606 全人群阴性？</h3>
+        <p>#239 的 HMA-VEN 组有 <strong>60%</strong> 为原始细胞 10–19% 且 <strong>42%</strong> 接受了 allo-HSCT，显著放大了快速降负荷与桥接移植的生存红利；而 #606 在 31–32 家国际中心中 HMA+VEN 仅 134 例（且显著富集 TP53 突变与 IPSS-M 极高危），混杂了更多对 Venetoclax 耐药的极高危人群，因而只有在剔除 TP53 突变后（TP53 WT，HR 0.47）才显现出强阳性信号。</p>
+      </div>
+      <div class="strip-col">
+        <h3>2. 回顾性队列的固有偏倚提示</h3>
+        <p>两项研究均非随机对照试验：虽然 #606 通过时变协变量控制了移植带来的<strong>不朽时间偏倚（immortal-time bias）</strong>，但真实世界中医生倾向给体能更好、计划移植的患者处方 HMA-VEN 的<strong>适应症混杂</strong>难以完全消除；且 #239 各具体亚组仅公布了未校正的 log-rank mOS，解读时应与 VERONA（HR 0.908）及未来生物标志物富集前瞻性试验互为参照。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>References</h2>
+    <ol class="ref-list">
+      <li>Murthy GSG, Abaza Y, Ball S, Komrokji R, et al. Hypomethylating agent with venetoclax versus hypomethylating agent alone in frontline management of myelodysplastic syndrome - impact of subgroups on clinical outcomes. <a href="https://ashpublications.org/blood/article/146/Supplement%201/239/552339/Hypomethylating-agent-with-venetoclax-versus" target="_blank" rel="noopener noreferrer">Blood 2025; 146(Suppl 1): 239</a>.</li>
+      <li>Bewersdorf JP, Kewan T, Lanino L, Komrokji R, Zeidan A, et al. Outcomes of patients (pts) with higher-risk myelodysplastic syndromes (HR-MDS) treated with hypomethylating agents (HMA) + venetoclax (VEN) – a large analysis from the international consortium for MDS (icMDS) validate database. <a href="https://ashpublications.org/blood/article/146/Supplement%201/606/552684/Outcomes-of-patients-pts-with-higher-risk" target="_blank" rel="noopener noreferrer">Blood 2025; 146(Suppl 1): 606</a>.</li>
+      <li>Bewersdorf JP, Kewan T, Lanino L, et al. Outcomes of patients with higher-risk myelodysplastic syndromes/neoplasms treated with hypomethylating agents + venetoclax—an analysis from the International Consortium for MDS (icMDS) VALIDATE database. <a href="https://pubmed.ncbi.nlm.nih.gov/42373605/" target="_blank" rel="noopener noreferrer">Blood Cancer J. 2026 Jun 29; 16(1): 155 (PMID: 42373605)</a> &amp; <a href="https://www.aamds.org/research-article/outcomes-patients-higher-risk-myelodysplastic-syndromesneoplasms-treated" target="_blank" rel="noopener noreferrer">AAMDSIF Abstract</a>.</li>
+    </ol>
+  </section>
+
+</div>
+</body>
+</html>
