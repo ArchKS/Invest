@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ai coding: 合并两张森林图并添加研究标题 2026/11/30: 16:01 -->
+<svg width="724" height="684" viewBox="0 0 724 684" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="combined-title combined-description">
+  <title id="combined-title">VERONA III期临床与 ASH 2025#606 森林图</title>
+  <desc id="combined-description">上方为 VERONA III期临床，下方为 ASH 2025#606。两个图各自显示总生存风险比及其 95% 置信区间。</desc>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --lumi-ink: #000000;
+      --lumi-muted: #5f6368;
+      --lumi-grid: #e3e3e3;
+      --lumi-outline: #727676;
+      --lumi-primary: #2575fc;
+      --lumi-warn: #b35900;
+      --lumi-sans: 'Google Sans Flex', var(--font-family, 'Google Sans', 'PingFang SC', 'Noto Sans CJK SC', sans-serif);
+      --lumi-mono: 'Google Sans Code', ui-monospace, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --lumi-ink: #e0e0e0;
+        --lumi-muted: #9aa0a6;
+        --lumi-grid: #2d2f38;
+        --lumi-outline: #9a9b9c;
+        --lumi-primary: #9dd2ff;
+        --lumi-warn: #f5b97f;
+      }
+    }
+    text { font-weight: 400; stroke: none; }
+    .t-l1 { font-family: var(--lumi-sans); font-size: 13px; fill: var(--lumi-ink); }
+    .t-l2 { font-family: var(--lumi-mono); font-size: 12px; fill: var(--lumi-ink); }
+    .t-l4 { font-family: var(--lumi-sans); font-size: 12px; fill: var(--lumi-muted); }
+    .grid { fill: none; stroke: var(--lumi-grid); stroke-width: 1; stroke-dasharray: 2 4; }
+    .axis { fill: none; stroke: var(--lumi-outline); stroke-width: 1.25; }
+    .ref { fill: none; stroke: var(--lumi-outline); stroke-width: 1.25; stroke-dasharray: 4 4; }
+    .ci-std { fill: none; stroke: var(--lumi-ink); stroke-width: 1.75; stroke-linecap: round; }
+    .ci-fav { fill: none; stroke: var(--lumi-primary); stroke-width: 2; stroke-linecap: round; }
+    .ci-unfav { fill: none; stroke: var(--lumi-warn); stroke-width: 2; stroke-linecap: round; }
+    .pt-std { fill: var(--lumi-ink); stroke: none; }
+    .pt-fav { fill: var(--lumi-primary); stroke: none; }
+    .pt-unfav { fill: var(--lumi-warn); stroke: none; }
+    .panel-title { font-family: var(--lumi-sans); font-size: 17px; font-weight: 600; fill: var(--lumi-ink); }
+  </style>
+
+  <g id="verona-panel" role="group" aria-labelledby="verona-heading">
+    <text id="verona-heading" class="panel-title" x="16" y="24">VERONA III期临床</text>
+    <g transform="translate(0 32)">
+      <text class="t-l4" x="16" y="26" text-anchor="start">亚组（Subgroup）</text>
+      <text class="t-l4" x="351" y="26" text-anchor="middle">OS 风险比（HR, 95% CI, 对数刻度）</text>
+      <text class="t-l4" x="516" y="26" text-anchor="start">HR (95% CI)</text>
+
+
+      <line class="grid" x1="220" y1="54" x2="500" y2="54" />
+      <line class="grid" x1="220" y1="84" x2="500" y2="84" />
+      <line class="grid" x1="220" y1="114" x2="500" y2="114" />
+      <line class="grid" x1="220" y1="144" x2="500" y2="144" />
+      <line class="grid" x1="220" y1="174" x2="500" y2="174" />
+      <line class="grid" x1="220" y1="204" x2="500" y2="204" />
+      <line class="grid" x1="220" y1="234" x2="500" y2="234" />
+      <line class="grid" x1="220" y1="264" x2="500" y2="264" />
+
+
+      <line class="ref" x1="351" y1="38" x2="351" y2="286" />
+
+
+      <text class="t-l1" x="16" y="54" dominant-baseline="central">ITT 总体 (N=509)</text>
+      <line class="ci-std" x1="292" y1="54" x2="373" y2="54" />
+      <rect class="pt-std" x="329" y="50" width="8" height="8" rx="1" />
+      <text class="t-l2" x="516" y="54" dominant-baseline="central">0.908 (0.733–1.126)</text>
+
+
+      <text class="t-l1" x="16" y="84" dominant-baseline="central">骨髓原始细胞 &lt;5%</text>
+      <line class="ci-unfav" x1="308" y1="84" x2="497" y2="84" />
+      <circle class="pt-unfav" cx="402" cy="84" r="4.5" />
+      <text class="t-l2" x="516" y="84" dominant-baseline="central">1.313 (0.795–2.169)</text>
+
+
+      <text class="t-l1" x="16" y="114" dominant-baseline="central">骨髓原始细胞 ≥5%–&lt;20%</text>
+      <line class="ci-fav" x1="277" y1="114" x2="367" y2="114" />
+      <circle class="pt-fav" cx="322" cy="114" r="4.5" />
+      <text class="t-l2" x="516" y="114" dominant-baseline="central">0.858 (0.676–1.090)</text>
+
+
+      <text class="t-l4" x="28" y="144" dominant-baseline="central">↳ 5% 至 &lt;10%</text>
+      <line class="ci-fav" x1="247" y1="144" x2="386" y2="144" />
+      <circle class="pt-fav" cx="317" cy="144" r="3.8" />
+      <text class="t-l2" x="516" y="144" dominant-baseline="central">0.834 (0.577–1.205)</text>
+
+
+      <text class="t-l4" x="28" y="174" dominant-baseline="central">↳ 10% 至 &lt;20%</text>
+      <line class="ci-fav" x1="268" y1="174" x2="387" y2="174" />
+      <circle class="pt-fav" cx="328" cy="174" r="3.8" />
+      <text class="t-l2" x="516" y="174" dominant-baseline="central">0.884 (0.645–1.211)</text>
+
+
+      <text class="t-l1" x="16" y="204" dominant-baseline="central">年龄 18–&lt;75 岁</text>
+      <line class="ci-fav" x1="264" y1="204" x2="370" y2="204" />
+      <circle class="pt-fav" cx="317" cy="204" r="4.5" />
+      <text class="t-l2" x="516" y="204" dominant-baseline="central">0.835 (0.630–1.107)</text>
+
+
+      <text class="t-l1" x="16" y="234" dominant-baseline="central">年龄 ≥75 岁</text>
+      <line class="ci-unfav" x1="317" y1="234" x2="441" y2="234" />
+      <circle class="pt-unfav" cx="379" cy="234" r="4.5" />
+      <text class="t-l2" x="516" y="234" dominant-baseline="central">1.160 (0.834–1.613)</text>
+
+
+      <text class="t-l1" x="16" y="264" dominant-baseline="central">TP53 突变</text>
+      <line class="ci-std" x1="275" y1="264" x2="450" y2="264" />
+      <circle class="pt-std" cx="363" cy="264" r="4.5" />
+      <text class="t-l2" x="516" y="264" dominant-baseline="central">1.064 (0.670–1.688)</text>
+
+
+      <line class="axis" x1="220" y1="286" x2="500" y2="286" />
+      <line class="axis" x1="220" y1="286" x2="220" y2="291" />
+      <line class="axis" x1="297" y1="286" x2="297" y2="291" />
+      <line class="axis" x1="351" y1="286" x2="351" y2="291" />
+      <line class="axis" x1="428" y1="286" x2="428" y2="291" />
+      <line class="axis" x1="482" y1="286" x2="482" y2="291" />
+
+      <text class="t-l4" x="220" y="305" text-anchor="middle">0.5</text>
+      <text class="t-l4" x="297" y="305" text-anchor="middle">0.75</text>
+      <text class="t-l4" x="351" y="305" text-anchor="middle">1.0</text>
+      <text class="t-l4" x="428" y="305" text-anchor="middle">1.5</text>
+      <text class="t-l4" x="482" y="305" text-anchor="middle">2.0</text>
+
+      <text class="t-l4" x="285" y="326" text-anchor="middle">← 偏向 Ven+Aza</text>
+      <text class="t-l4" x="422" y="326" text-anchor="middle">偏向 Pbo+Aza →</text>
+    </g>
+  </g>
+
+  <g id="ash-panel" role="group" aria-labelledby="ash-heading">
+    <text id="ash-heading" class="panel-title" x="16" y="395">ASH 2025#606</text>
+    <g transform="translate(0 403)">
+      <text class="t-l4" x="16" y="26">研究与亚组 / 变量</text>
+      <text class="t-l4" x="360" y="26" text-anchor="middle">OS 风险比（HR, 95% CI, 对数刻度）</text>
+      <text class="t-l4" x="516" y="26">HR (95% CI) / p 值</text>
+      <text class="t-l4" x="16" y="54" dominant-baseline="central">Blood Cancer J 2026 — icMDS VALIDATE（N=1,907，HMA+VEN vs HMAm）</text>
+
+      <line class="grid" x1="220" y1="84" x2="500" y2="84" />
+      <line class="grid" x1="220" y1="114" x2="500" y2="114" />
+      <line class="grid" x1="220" y1="144" x2="500" y2="144" />
+      <line class="grid" x1="220" y1="174" x2="500" y2="174" />
+      <line class="grid" x1="220" y1="204" x2="500" y2="204" />
+      <line class="ref" x1="406.67" y1="68" x2="406.67" y2="226" />
+
+      <text class="t-l1" x="16" y="84" dominant-baseline="central">全人群 OS（ASH 2025 摘要）</text>
+      <line class="ci-std" x1="356.70" y1="84" x2="423.12" y2="84" />
+      <rect class="pt-std" x="386.98" y="80" width="8" height="8" rx="1" />
+      <text class="t-l2" x="516" y="84" dominant-baseline="central">0.89 (0.69–1.13) p=0.33</text>
+
+      <text class="t-l1" x="16" y="114" dominant-baseline="central">全人群 OS（BCJ 2026 终稿）</text>
+      <line class="ci-std" x1="346.57" y1="114" x2="415.78" y2="114" />
+      <rect class="pt-std" x="377.58" y="110" width="8" height="8" rx="1" />
+      <text class="t-l2" x="516" y="114" dominant-baseline="central">0.83 (0.64–1.07) p=0.15</text>
+
+      <text class="t-l1" x="16" y="144" dominant-baseline="central">TP53 野生型（WT）</text>
+      <line class="ci-fav" x1="239.98" y1="144" x2="366.12" y2="144" />
+      <circle class="pt-fav" cx="305.00" cy="144" r="4.5" />
+      <text class="t-l2" x="516" y="144" dominant-baseline="central">0.47 (0.29–0.74) p=0.002</text>
+
+      <text class="t-l1" x="16" y="174" dominant-baseline="central">骨髓原始细胞 ≥10%（BCJ 2026）</text>
+      <line class="ci-fav" x1="321.18" y1="174" x2="408.01" y2="174" />
+      <circle class="pt-fav" cx="364.29" cy="174" r="4.5" />
+      <text class="t-l2" x="516" y="174" dominant-baseline="central">0.73 (0.53–1.01) p=0.06</text>
+
+      <text class="t-l1" x="16" y="204" dominant-baseline="central">TP53 突变型（Mut）</text>
+      <line class="ci-unfav" x1="350.72" y1="204" x2="452.93" y2="204" />
+      <circle class="pt-unfav" cx="401.17" cy="204" r="4.5" />
+      <text class="t-l2" x="516" y="204" dominant-baseline="central">0.96 (0.66–1.41) NS</text>
+
+      <line class="axis" x1="220" y1="226" x2="500" y2="226" />
+      <line class="axis" x1="220.00" y1="226" x2="220.00" y2="231" />
+      <line class="axis" x1="313.33" y1="226" x2="313.33" y2="231" />
+      <line class="axis" x1="367.93" y1="226" x2="367.93" y2="231" />
+      <line class="axis" x1="406.67" y1="226" x2="406.67" y2="231" />
+      <line class="axis" x1="461.26" y1="226" x2="461.26" y2="231" />
+      <line class="axis" x1="500.00" y1="226" x2="500.00" y2="231" />
+
+      <text class="t-l4" x="220.00" y="245" text-anchor="middle">0.25</text>
+      <text class="t-l4" x="313.33" y="245" text-anchor="middle">0.5</text>
+      <text class="t-l4" x="367.93" y="245" text-anchor="middle">0.75</text>
+      <text class="t-l4" x="406.67" y="245" text-anchor="middle">1.0</text>
+      <text class="t-l4" x="461.26" y="245" text-anchor="middle">1.5</text>
+      <text class="t-l4" x="500.00" y="245" text-anchor="middle">2.0</text>
+      <text class="t-l4" x="318" y="266" text-anchor="middle">← 偏向 HMA+Ven</text>
+      <text class="t-l4" x="454" y="266" text-anchor="middle">偏向 HMA 单药 →</text>
+    </g>
+  </g>
+</svg>
