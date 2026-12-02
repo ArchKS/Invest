@@ -1,0 +1,73 @@
+<svg viewBox="0 0 680 284" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    :root {
+      --lumi-ink: light-dark(#000000, #e0e0e0);
+      --lumi-muted: light-dark(#5f6368, #9aa0a6);
+      --lumi-dim: light-dark(#d8dde3, #3a3f47);
+      --lumi-outline: light-dark(#727676, #9a9b9c);
+      --lumi-primary: light-dark(#2575fc, #9dd2ff);
+      --lumi-ref: light-dark(#b35900, #f5b97f);
+      --lumi-sans: 'Google Sans Flex', var(--font-family, 'Google Sans', sans-serif);
+      --lumi-mono: 'Google Sans Code', ui-monospace, monospace;
+    }
+    text { font-weight: 400; stroke: none; }
+    .t-l1 { font-family: var(--lumi-sans); font-size: 13px; fill: var(--lumi-ink); }
+    .t-l2 { font-family: var(--lumi-mono); font-size: 12px; fill: var(--lumi-ink); }
+    .t-l4 { font-family: var(--lumi-sans); font-size: 12px; fill: var(--lumi-muted); }
+    .t-ref { font-family: var(--lumi-sans); font-size: 11px; fill: var(--lumi-ref); }
+    .bar-std { fill: var(--lumi-dim); stroke: none; }
+    .bar-focal { fill: var(--lumi-primary); stroke: none; }
+    .axis { fill: none; stroke: var(--lumi-outline); stroke-width: 1.25; }
+    .ref { fill: none; stroke: var(--lumi-ref); stroke-width: 1.3; stroke-dasharray: 4 4; }
+  </style>
+
+  
+  <line class="ref" x1="440" y1="28" x2="440" y2="244" />
+  <text class="t-ref" x="440" y="18" text-anchor="middle">2023 Meta 池化均值 16.4 mo</text>
+
+  
+  <text class="t-l1" x="16" y="48" dominant-baseline="central">AZA-001 (2009, 试验组)</text>
+  <rect class="bar-std" x="200" y="38" width="358" height="20" rx="10" />
+  <text class="t-l2" x="566" y="48" dominant-baseline="central">24.5 mo</text>
+
+  
+  <text class="t-l1" x="16" y="82" dominant-baseline="central">VERONA (2025, 对照组)</text>
+  <rect class="bar-focal" x="200" y="72" width="317" height="20" rx="10" />
+  <text class="t-l2" x="525" y="82" dominant-baseline="central">21.7 mo</text>
+
+  
+  <text class="t-l1" x="16" y="116" dominant-baseline="central">STIMULUS-MDS2 (2024)</text>
+  <rect class="bar-focal" x="200" y="106" width="275" height="20" rx="10" />
+  <text class="t-l2" x="483" y="116" dominant-baseline="central">18.8 mo</text>
+
+  
+  <text class="t-l1" x="16" y="150" dominant-baseline="central">ENHANCE (2024/26)</text>
+  <rect class="bar-focal" x="200" y="140" width="272" height="20" rx="10" />
+  <text class="t-l2" x="480" y="150" dominant-baseline="central">18.6 mo</text>
+
+  
+  <text class="t-l1" x="16" y="184" dominant-baseline="central">PANTHER (2021, HR-MDS)</text>
+  <rect class="bar-focal" x="200" y="174" width="256" height="20" rx="10" />
+  <text class="t-l2" x="464" y="184" dominant-baseline="central">17.5 mo</text>
+
+  
+  <text class="t-l1" x="16" y="218" dominant-baseline="central">SWOG S1117 (2017, II/III)</text>
+  <rect class="bar-std" x="200" y="208" width="219" height="20" rx="10" />
+  <text class="t-l2" x="427" y="218" dominant-baseline="central">15.0 mo</text>
+
+  
+  <line class="axis" x1="200" y1="244" x2="580" y2="244" />
+  <line class="axis" x1="200" y1="244" x2="200" y2="249" />
+  <line class="axis" x1="273" y1="244" x2="273" y2="249" />
+  <line class="axis" x1="346" y1="244" x2="346" y2="249" />
+  <line class="axis" x1="419" y1="244" x2="419" y2="249" />
+  <line class="axis" x1="492" y1="244" x2="492" y2="249" />
+  <line class="axis" x1="565" y1="244" x2="565" y2="249" />
+
+  <text class="t-l4" x="200" y="264" text-anchor="middle">0</text>
+  <text class="t-l4" x="273" y="264" text-anchor="middle">5</text>
+  <text class="t-l4" x="346" y="264" text-anchor="middle">10</text>
+  <text class="t-l4" x="419" y="264" text-anchor="middle">15</text>
+  <text class="t-l4" x="492" y="264" text-anchor="middle">20</text>
+  <text class="t-l4" x="565" y="264" text-anchor="middle">25 个月</text>
+</svg>

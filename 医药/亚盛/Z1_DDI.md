@@ -337,148 +337,24 @@ FN 是 Febrile Neutropenia 的缩写，即发热性中性粒细胞减少（临�
 
 
 
-# Ven+Aza数据
 
-早期数据、Verona数据、真实世界off-label数据
 
-VEN作为同类bcl-2i，它的临床数据对2575有很好的指引作用。先来看一下VEN的主要数据（Ven+HMA vs vs HMA）
+# AUC
 
-| 研究与评估标准                                               | 严格 CR 率（Ven+HMA vs 对照）                                | 显著提升的缓解指标                                           | 总生存期（OS）                                               |
-| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| VERONA III 期（NCT04401748，n=509，IWG 2006 改良标准）       | 18.0% vs 20.2%（数值反而略低，无获益）（[OncLive 2025](https://www.onclive.com/view/venetoclax-plus-azacitidine-fails-to-provide-os-advantage-in-treatment-naive-higher-risk-mds)） | mOR：76.2% vs 57.7%（P < 0.0001）；增量主要来自 mCR（57.8% vs 37.5%） 及 mCR+HI（27.3% vs 18.2%）（[OncLive 2025](https://www.onclive.com/view/venetoclax-plus-azacitidine-fails-to-provide-os-advantage-in-treatment-naive-higher-risk-mds)；[Blood ASH 2025](https://ashpublications.org/blood/article/146/Supplement 1/235/552343/Subgroup-analyses-from-the-randomized-Phase-3)） | 22.18 vs 21.68 个月（无统计学差异）（[Cure Today 2025](https://www.curetoday.com/view/venclexta-and-azacitidine-fail-to-improve-mds-survival)） |
-| icMDS VALIDATE 队列（Blood Cancer J 2026，n=1,907，IWG 2023 中心双人评估） | 17.1% vs 11.7%（P = 0.16，无统计学差异）（[Blood Cancer J 2026](https://www.aamds.org/research-article/outcomes-patients-higher-risk-myelodysplastic-syndromesneoplasms-treated)） | IWG 2023 复合完全缓解（cCR = CR + CR_L + CR_h）：48.8% vs 27.7%（P < 0.001，校正 OR = 2.49）（[Blood Cancer J 2026](https://www.aamds.org/research-article/outcomes-patients-higher-risk-myelodysplastic-syndromesneoplasms-treated)） | 全人群 HR = 0.83（P = 0.15） 无差异；仅 TP53 野生型亚组显著获益（HR = 0.47，P = 0.002）（[Blood Cancer J 2026](https://www.aamds.org/research-article/outcomes-patients-higher-risk-myelodysplastic-syndromesneoplasms-treated)；[PubMed 42373605](https://pubmed.ncbi.nlm.nih.gov/42373605/)） |
+![ven_lis_auc_](img/ven_lis_auc_.svg)
 
+| **药物与给药条件**                       | **样本量 (n)** | **AUC0−24h (µg·h/mL)** | **Cmax (µg/mL)**   | **Tmax (h)** | **消除半衰期 t1/2 (h)** | **蓄积比** | **数据来源**                                                 |
+| ---------------------------------------- | -------------- | ---------------------- | ------------------ | ------------ | ----------------------- | ---------- | ------------------------------------------------------------ |
+| **Venetoclax 400 mg QD（稳态，低脂餐）** | 群体/稳态集    | **32.8 ± 16.9**        | **2.1 ± 1.1**      | 5–8          | **~26**                 | 1.30–1.44  | [FDA 说明书](https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/208573s032lbl.pdf)、[FDA 审评](https://www.accessdata.fda.gov/drugsatfda_docs/nda/2016/208573Orig1s000ClinPharmR.pdf)、[Jones 2016](https://www.researchgate.net/publication/303597922_Clinical_Predictors_of_Venetoclax_Pharmacokinetics_in_Chronic_Lymphocytic_Leukemia_and_Non-Hodgkin's_Lymphoma_Patients_a_Pooled_Population_Pharmacokinetic_Analysis) |
+| **Lisaftoclax 400 mg QD（稳态）**        | I 期稳态集     | **10.13** (CV 40%)     | **0.981** (CV 43%) | 3–6          | **~3–5**                | ~1.0       | [Ailawadhi 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10330157/) |
+| **Lisaftoclax 400 mg（单次）**           | 8              | 6.85 ± 2.91            | 0.822 ± 0.334      | 6 (4–8)      | 4.43 ± 0.57             | —          | [Ailawadhi 2023 Table 5](https://pmc.ncbi.nlm.nih.gov/articles/PMC10330157/) |
+| **Lisaftoclax 600 mg（单次，CLL RP2D）** | 7              | 7.81 ± 2.84            | 0.761 ± 0.298      | 6 (4–8)      | 4.68 ± 1.03             | —          | [Ailawadhi 2023 Table 5](https://pmc.ncbi.nlm.nih.gov/articles/PMC10330157/) |
+| **Lisaftoclax 800 mg（单次）**           | 7              | 7.25 ± 2.24            | 0.982 ± 0.384      | 4 (4–6)      | 4.34 ± 0.53             | —          | [Ailawadhi 2023 Table 5](https://pmc.ncbi.nlm.nih.gov/articles/PMC10330157/) |
+| **Lisaftoclax 1,000 mg（单次）**         | 6              | 18.3 ± 13.1            | 1.69 ± 1.22        | 8 (6–8)      | 6.10 ± 1.52             | —          | [Ailawadhi 2023 Table 5](https://pmc.ncbi.nlm.nih.gov/articles/PMC10330157/) |
+| **Lisaftoclax 1,200 mg（单次）**         | 6              | 12.3 ± 4.82            | 1.20 ± 0.48        | 6 (3–8)      | 4.86 ± 1.01             | —          | [Ailawadhi 2023 Table 5](https://pmc.ncbi.nlm.nih.gov/articles/PMC10330157/) |
 
+在同等 **400 mg QD 稳态**条件下，**Venetoclax 的 $\text{AUC}_{0-24\text{h}}$（32.8 µg·h/mL）约为 Lisaftoclax（10.13 µg·h/mL）的 3.2 倍**
 
-维奈克拉+AZA 能迅速把骨髓原始细胞清到 <5%（因此大幅拉高了 IWG 2006 的 mCR 和 IWG 2023 的 cCR/CR_L），但持续的骨髓抑制毒性（VERONA 中中性粒细胞减少 77.3% vs 60.2%、阿扎胞苷减量率 48.6% vs 27.2%）阻碍了外周血象完全恢复（[OncLive 2025](https://www.onclive.com/view/venetoclax-plus-azacitidine-fails-to-provide-os-advantage-in-treatment-naive-higher-risk-mds)），导致大量缓解停留在“不完全血象恢复”层面，既没能转化为统计学显著的严格 CR 优势，也没能在全人群中转化为 OS 获益
+**短半衰期导致“低 AUC、无蓄积”**：两药的 $T_{\max}$ 都在 4–8 小时左右，但 **Venetoclax 的半衰期长达 ~26 小时**（存在 1.3–1.4 倍蓄积），而 **Lisaftoclax 的半衰期仅 3–5 小时**
 
-对移植有实际帮助，但不是靠“严格 CR”，而是靠“快速清瘤（cCR）”来抢出移植门槛
-
-移植前核心诉求是“降原始细胞”，而非“血象完全恢复”：IWG 2023 的严格 CR 要求外周血三系完全达标，而 VEN 叠加的骨髓抑制恰恰会压制血象恢复，导致严格 CR 率被低估。但移植科医生最看重的是把骨髓原始细胞压到 5% 以下——血象恢复可以留给供者的造血干细胞去完成。在 VALIDATE 队列中，包含不完全血象恢复的复合完全缓解率（cCR）高达 48.8% vs 27.7%（p < 0.001），这才是它能提高移植桥接率（allo-HCT）的直接原因
-
-抢出移植时间窗：HMA 单药通常需要 4–6 个周期才能起效，高危患者极易在等待期进展为 AML 或发生致命感染；VEN+HMA 往往 1–2 个周期就能完成减瘤，缩短了进入移植舱的等待时间。
-
-VALIDATE 是真实世界回顾性队列，医生天然倾向于给更年轻、体能更好、原本就以移植为目标的患者上 VEN+HMA，这会放大该组的移植率和移植后生存优势
-
-
-
-## Verona
-
-根据 VERONA III 期在 SOHO 2025 发布的官方主分析海报（[Abstract MDS-1497, SOHO 2025 Poster](https://epostersonline-2.s3.amazonaws.com/soho2025/soho2025.00e001b.NORMAL.pdf)），在基线完成分子测序的患者中（Ven+Aza 组 n = 200；安慰剂+AZA 组 n = 203），核心不良基因的入组分布如下：
-
-| 基线基因突变      | Ven + AZA 实验组（n=200） | 安慰剂 + AZA 对照组（n=203） | 组间差值                |
-| ----------------- | ------------------------- | ---------------------------- | ----------------------- |
-| TP53 突变（总计） | 49 例（24.5%）            | 38 例（18.7%）               | 实验组多 11 例（+5.8%） |
-| RUNX1 突变        | 29 例（14.5%）            | 49 例（24.1%）               | 对照组多 20 例（+9.6%） |
-| ASXL1 突变        | 60 例（30.0%）            | 68 例（33.5%）               | 对照组多 8 例（+3.5%）  |
-| EZH2 突变         | 5 例（2.5%）              | 13 例（6.4%）                | 对照组多 8 例（+3.9%）  |
-
-随机后出现了 TP53 在实验组偏高（24.5% vs 18.7%）、而 RUNX1/ASXL1/EZH2 在对照组偏高的交叉分布
-
-P53 突变亚组在 VERONA 中对维奈克拉毫无生存获益（OS HR = 1.064），全人群最终 OS HR 为 0.908（P = 0.3772），说明即便校正这一基线小幅失衡，也仍不足以逆转 VERONA 全人群 OS 阴性的结论。
-
-
-
-研究主要研究者 Jacqueline Garcia 博士指出，VERONA 纳入了 28% IPSS-R 中危和 27% 无原始细胞增多患者（而前期 1b 期研究中 86% 为高危/极高危、90% 伴原始细胞增多），这类基线预后相对较好、单药 AZA 即可获益的患者可能稀释了联合方案的生存信号
-
-
-
-| 分析维度 / 亚组          | 基线占比（Ven+Aza vs Aza） | OS 风险比 HR（95% CI） | 核心结论                           |
-| ------------------------ | -------------------------- | ---------------------- | ---------------------------------- |
-| 骨髓原始细胞 小于 5%     | 约 20%–27%                 | 1.313（0.795–2.169）   | OS 点估计值偏劣于对照组            |
-| 骨髓原始细胞 5%–小于 20% | 约 73%–80%                 | 0.858（0.676–1.090）   | 数值趋势偏向 Ven+Aza               |
-| 年龄 18–小于 75 岁       | 66% vs 59%                 | 0.835（0.630–1.107）   | 年轻患者耐受性与获益趋势更明显     |
-| 年龄 ≥75 岁              | 34% vs 41%                 | 1.160（0.834–1.613）   | 高龄患者未见 OS 获益趋势           |
-| TP53 突变                | 25% vs 19%                 | 1.064（0.670–1.688）   | 缓解率显著提高，但未转化为 OS 获益 |
-
-HMA-VEN组的OS获益在以下患者群体中尤为显著：后续接受allo-HSCT的患者、骨髓原始细胞百分比为10%-19%的患者、原发性MDS患者以及无TP53突变的患者。在存在ASXL1突变等分子突变的患者中，HMA-VEN组的OS获益也同样显著优于HMA组（HMA-VEN组和HMA组的中位OS）
-
-bcl-2i敏感性与excess blasts（伴原始细胞增多）呈正相关，MCL-1 是泛 MDS 亚型的普遍依赖，而 BCL-2 高度挑人群
-
-## Ven off-label用药数据
-
-国外off-label用药情况（IDH1、IDH2突变覆盖人群低于5%，这里不考虑）
-
-国外有明确实际使用记录的 HR-MDS 超说明书方案，主要是去甲基化药（HMA）＋维奈克拉。 美国队列里，一线使用较少，二线更常见。欧洲有移植前桥接的实际病例。英国则在 2026 年 9 月 10 日终止了这个组合用于初治 HR-MDS 的 NICE 专项评估。 [美国 COTA 队列](https://doi.org/10.1200/JCO.2023.41.16_suppl.e19077) · [西班牙桥接队列](https://doi.org/10.1186/s40164-025-00652-5) · [英国 NICE 决定](https://www.nice.org.uk/guidance/discontinued/gid-ta11368)
-
-
-
-| 地区或研究                       | 实际用药情况                                                 | 能说明什么                                                   |
-| -------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| 美国 COTA 电子病历队列           | 640 名 IPSS-R 中危、高危或极高危患者。含维奈克拉方案占一线 10/532（约 2%），二线 20/170（约 12%）。 | 这个队列里，维奈克拉更多出现在后线。数据截点是 2022 年 6 月，反映的是 VERONA 读出前的实践。 [COTA 会议摘要](https://doi.org/10.1200/JCO.2023.41.16_suppl.e19077) |
-| 西班牙 GESMD，8 家医院           | 30 名患者以 HMA＋维奈克拉做移植前桥接，其中 22 人是 HR-MDS。最终 25/30 接受移植，其中 2 人还用了第二种桥接方案。 | 证明欧洲确有这个用药场景。患者事先经过移植筛选，研究也缺少对照，因此尚不能估计加维奈克拉能提高多少移植率。 [原始研究](https://doi.org/10.1186/s40164-025-00652-5) |
-| 2026 年 VALIDATE，9 国 31 家中心 | 1,907 名接受这两类一线方案的 HR-MDS 患者中，134 人（7.0%）用了 HMA＋维奈克拉。复合完全缓解率 48.8% 对 27.7%，调整后总生存 HR 0.83，95% CI 0.64–1.07。 | 联合组的复合缓解更多，整体生存差异未达显著。7.0% 是这项研究入组患者的用药比例。 [VALIDATE 原始研究](https://doi.org/10.1038/s41408-026-01543-6) |
-
-基于 [ASH 2025 #606 摘要](https://ashpublications.org/blood/article/146/Supplement 1/606/552684/Outcomes-of-patients-pts-with-higher-risk)（及其 2026 年 6 月发表于 Blood Cancer Journal 的全文摘要 [PMID: 42373605](https://pubmed.ncbi.nlm.nih.gov/42373605/)）与 [ASH 2025 #239 摘要](https://ashpublications.org/blood/article/146/Supplement 1/239/552339/Hypomethylating-agent-with-venetoclax-versus)（及其同队列在 EHA 2026 公布的分子突变深度分析 [PF660](https://library.ehaweb.org/eha/2026/eha-2026/4207648/guru.subramanian.guru.murthy.molecular.predictors.of.clinical.efficacy.with.html?f=menu%3D6browseby%3D8sortby%3D2media%3D3ce_id%3D2934ot_id%3D115587)），两项研究在患者基线、突变谱、年龄及入组特征上的逐项对比如下（摘要未公开具体数值的字段均如实标明）：
-
-2025 ASH #606 vs. 2025 ASH #239 基线与分子特征详表
-
-| 对比维度                      | ASH 2025 #606（icMDS VALIDATE，Bewersdorf / Zeidan 等）      | ASH 2025 #239（美国 19 中心，Murthy / Komrokji 等）          |
-| ----------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| 队列来源与地域                | 国际多中心：9 个国家 32 家中心（2026 论文定稿为 31 家中心），覆盖美、欧、日、澳、约旦 | 纯美国多中心：19 家美国顶级学术医疗中心（临床试验外真实世界当代队列） |
-| 总样本量与分组                | n=1,907：HMA+VEN n=134（7.0%） vs. HMA 单药 n=1,773（93.0%）（其中 AZA 1,552、地西他滨 221） | n=1,198：HMA+VEN n=313（26.1%） vs. HMA 单药 n=885（73.9%）  |
-| 高危入组定义                  | IPSS ≥1.5 或 IPSS-R ≥4（初诊或启动 HMA 时）                  | 成人（≥18 岁），IPSS-R 中危、高危或极高危                    |
-| 年龄与性别                    | 摘要未披露具体中位年龄；明确披露 HMA 单药组男性比例更高（p=0.012），多因素模型已校正年龄与性别 | 总体中位年龄 70 岁（IQR 63–76）；两组分列年龄与性别比例在摘要中未单独披露 |
-| 基线血象与原始细胞            | 摘要未披露具体百分比；但明确披露 HMA+VEN 组基线血小板更高（p=0.037）、外周血原始细胞更高（p=0.004）、骨髓原始细胞更高（p<0.001） | MDS-EB1（5–9%）：总体 34%（HMA-VEN 26% vs. HMA 37%）  MDS-EB2（10–19%）：总体 41%（HMA-VEN 60% vs. HMA 34%） |
-| 危险度分层（IPSS-R / IPSS-M） | 以 IPSS-M 分层；HMA+VEN 组 IPSS-M 极高危比例显著高于 HMA 单药组（p<0.001）（摘要未列具体百分比） | 以 IPSS-R 分层：  中危：总体 29%（18% vs. 33%）  高危：总体 30%（31% vs. 30%）  极高危：总体 41%（51% vs. 37%，p<0.001） |
-| 治疗相关性 MDS（t-MDS）       | 摘要未单独披露 t-MDS 比例                                    | 总体 27%（HMA-VEN 33% vs. HMA 25%，p=0.004）                 |
-| 复杂核型（CK）                | 总体 33.6%；HMA+VEN 组显著高于 HMA 单药组（p=0.020）         | 摘要未单独披露复杂核型比例                                   |
-| TP53 突变比例                 | 总体 28.7%；HMA+VEN 组显著高于 HMA 单药组（p<0.001）         | 总体 34%（HMA-VEN 40% vs. HMA 32%，p=0.005）                 |
-| 其他高频体细胞突变（≥10%）    | 摘要未逐一列出非 TP53 突变具体频次（已整合入 IPSS-M 评分模型） | 总体频次完整披露：ASXL1（22%）、DNMT3A（16%）、RUNX1（16%）、TET2（14%）、SRSF2（13%）、U2AF1（11%） |
-| 后续 allo-HSCT 比例           | 总计 479 例：HMA+VEN 37.1%（n=49） vs. HMA 单药 32.6%（n=430）（差值 +4.5%） | 总体 33%：HMA+VEN 42% vs. HMA 单药 30%（p<0.001，差值 +12.0%） |
-| 疗效标准与缓解率              | IWG 2023（两名研究者中央评估）：cCR 48.8% vs. 27.7%（p<0.001）；严格 CR 17.1% vs. 11.7%（p=0.22；2026 全文摘要 p=0.16） | IWG 2006：ORR 81% vs. 39%（p<0.001）；CR 17% vs. 9.6%；mCR 56% vs. 14% |
-| OS 校正变量与关键亚组         | 校正年龄、性别、外周血原始细胞、IPSS-M 及 时间依赖协变量 allo-SCT：全人群 adj. HR 0.89（p=0.33）（2026 论文摘要 HR 0.83，p=0.15）；  • TP53wt：HR 0.47（95% CI 0.29–0.74，p=0.002）  • TP53mut：HR 0.96（95% CI 0.66–1.41）  • 骨髓原始细胞 ≥10%（2026 论文摘要）：HR 0.73（95% CI 0.53–1.01，p=0.06） | 校正一线方案、AHSCT、基因突变、骨髓原始细胞及 t-MDS：全人群 HR 0.79（p=0.02）；  • TP53wt：mOS 34.9 vs. 23.1 个月（p=0.004）  • TP53mut（[EHA 2026 PF660](https://library.ehaweb.org/eha/2026/eha-2026/4207648/guru.subramanian.guru.murthy.molecular.predictors.of.clinical.efficacy.with.html?f=menu%3D6browseby%3D8sortby%3D2media%3D3ce_id%3D2934ot_id%3D115587)）：单等位 13 vs. 11 个月（p=0.20）、双等位 12 vs. 13 个月（p=0.20）  • ASXL1mut：mOS 35.2 vs. 20.9 个月（p=0.03）  • 原始细胞 10–19%：mOS 25.1 vs. 17.4 个月（p=0.01）  • de novo MDS：mOS 30.0 vs. 20.1 个月（p=0.003） |
-
-三个最值得注意的基线与结构差异
-
-1. 两项研究的“真实世界处方偏倚”方向完全一致，但 #239 的 Ven 组体量与高危富集度更极端
-   - 两个队列的 HMA+VEN 组都不是随机抽取的普通 HR-MDS，而是被医生主动筛选出来的“更偏 AML 化、更凶险”的人群：原始细胞更高、IPSS-R/IPSS-M 极高危更多、TP53 突变更高（#239 达 40% vs. 32%；#606 也显著更高，p<0.001）。
-   - 区别在于，#239 是纯美国学术中心当代队列，HMA+VEN 渗透率高达 26.1%（n=313），且 60% 为 MDS-EB2；而 #606 覆盖 9 个国家 31–32 家中心（包含大量欧美日澳历史 HMA 单药数据库），HMA+VEN 仅占 7.0%（n=134），统计把握度明显弱于 #239，且不同国家中心在 Ven 剂量管理与移植通道上异质性更大。
-2. 两项研究在“移植转化落差”与“统计建模严谨度”上存在关键分水岭
-   - 在 #239 中，HMA+VEN 组与单药组的移植率相差 12 个百分点（42% vs. 30%，p<0.001），但摘要未提及按基线移植资格匹配，也未注明将 allo-HSCT 作为时间依赖协变量处理。
-   - 在 #606 中，两组移植率仅相差 4.5 个百分点（37.1% vs. 32.6%），并且明确采用了 IPSS-M 分子分层 + 时间依赖协变量 allo-SCT + IWG 2023 中央双人评估，最大限度挤掉了不朽时间偏倚和评估者偏倚，全人群 HR 随之收窄至 0.89（p=0.33；2026 论文定稿 HR 0.83，p=0.15）。
-3. 分子突变与原始细胞亚组的结论在两项研究中高度重合
-   - 尽管全人群 P 值一阴一阳，但两项研究对生物标志物的指向几乎严丝合缝：TP53 野生型在两边都是最强的 OS 获益人群（#606 HR 0.47；#239 34.9 vs. 23.1 个月），骨髓原始细胞 ≥10% 在两边都指向获益（#239 p=0.01；#606 2026 论文摘要 HR 0.73, p=0.06 呈边缘显著），而 TP53 突变（无论单等位还是双等位）在两边均证实不能从加用 Ven 中获得 OS 延长。
-
-
-
-
-
-
-
-
-
-
-
-对于数据的解释：
-
-> 不仅仅是我之前想的，Ven+Aza在blasts<5%的亚组里无法发挥快速清瘤的优势，还要承担骨髓抑制的风险
->
-> 还有blasts<5%的亚组中，TP53突变天然会更多
-
-那么问题变成了， 为什么GLORA-4在设计临床的时候，不把blasts＜5%的排除
-
-GLORA-4 的方案早在 2024 年 10 月即已提交注册，2025 年 1 月正式启动入组。而 VERONA 宣布未达 OS 终点是在 2025 年 6 月，真正披露“原始细胞 `<5%`（HR 1.313）vs `≥5%`（HR 0.858）”亚组差异，则要等到 2025 年 9 月 SOHO 和 12 月 ASH 年会
-
-且设置blasts＞5%也无法规避多少TP53突变
-
-虽然前文提到 `<5%` 的高危 MDS 靠复杂核型入组、内部 TP53 占比偏高，但从绝对数量看，高危 MDS 里约六成左右的 TP53 突变患者本身就集中在原始细胞 `5%–19%` 区间（[Ann Lab Med 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11788706/)）。
-
-最直接的反证就是亚盛自己的早期数据：在 ASH 2024 公布的 lisaftoclax + AZA 1b/2 期研究中，入组标准恰恰卡了 `IPSS-R > 3.5` 且 `blasts > 5%`，但有基因测序数据的 39 例患者里，TP53 突变比例依然高达 23.1%（9/39）（[亚盛官方新闻稿](https://www.ascentage.com/live-from-ash-2024-ascentage-pharma-releases-updated-data-of-bcl-2-inhibitor-lisaftoclax-in-mds-that-demonstrates-potential-clinical-benefits-and-favorable-safety/)），和 VERONA 全人群（24.5% vs 18.7%）几乎一致。
-
-因此，卡 `blasts > 5%` 真正能剔除的是“原始细胞负荷低、加用 BCL-2 抑制剂缺乏快速清瘤空间却白挨骨髓抑制”的人群，而不是 TP53 突变人群。GLORA-4 实际用来削减极高危 TP53 比例的做法，是在排除标准里直接踢掉了 TP53 突变率高达 29%–37% 的治疗相关性 MDS（t-MDS）
-
- **t-MDS 的 TP53 突变率高达 29%–40%**，排除 t-MDS 的试验往往更靠近 20% 下沿。
-
-
-
-
-
-
-
-## 2575 off-label用药
-
-
-
-据亚盛医药2026年中期业绩说明会披露的临床药理汇总数据，联用强效CYP3A4抑制剂时，利沙托克拉的血药暴露量（AUC）增幅约为**2.4倍**，低于维奈克拉（**11倍**）及索托克拉（**7.9倍**）；与P-gp/BCRP抑制剂联用时利沙托克拉亦无需调整剂量（维奈克拉需减量≥50%）
-
+**BCL-2 抑制剂的 $C_{\max}$ 触发逻辑与 PD 验证**：该研究明确提出，BCL-2 抑制剂通过快速跨越线粒体凋亡阈值触发细胞凋亡，药效由 $C_{\max}$ 驱动；在临床测量中，研究团队并未只看血药浓度，而是同步在给药后 6 小时、24 小时等时间点对患者 PBMC/BMMC 做 **BH3 profiling（检测 BIM/BAD 肽诱导的细胞色素 c 释放）**，证实给药后 6 小时即出现瞬时线粒体凋亡启动信号，且外周血淋巴细胞（ALC）中位 3 天即下降 50%，这种“瞬时触发 + 快速清除”的 PK 特征，也是 Lisaftoclax 能够探索 **5–7 天每日爬坡（Daily ramp-up）**（区别于 Venetoclax 5 周每周爬坡）的药理学基础

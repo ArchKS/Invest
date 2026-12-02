@@ -1,0 +1,79 @@
+<svg viewBox="0 0 680 296" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    :root {
+      --lumi-ink: light-dark(#000000, #e0e0e0);
+      --lumi-muted: light-dark(#5f6368, #9aa0a6);
+      --lumi-outline: light-dark(#727676, #9a9b9c);
+      --lumi-grid: light-dark(#e3e3e3, #2d2f38);
+      --lumi-blue: light-dark(#2575fc, #9dd2ff);
+      --lumi-green: light-dark(#228a49, #50e389);
+      --lumi-amber: light-dark(#997112, #f5d77f);
+      --lumi-sans: 'Google Sans Flex', var(--font-family, 'Google Sans', sans-serif);
+      --lumi-mono: 'Google Sans Code', ui-monospace, monospace;
+    }
+    text { font-weight: 400; stroke: none; }
+    .t-l2 { font-family: var(--lumi-mono); font-size: 12px; font-style: italic; fill: var(--lumi-ink); }
+    .t-l4 { font-family: var(--lumi-sans); font-size: 12px; fill: var(--lumi-muted); }
+    .t-lbl { font-family: var(--lumi-sans); font-size: 12px; fill: var(--lumi-ink); }
+    .axis-3 { fill: none; stroke: var(--lumi-outline); stroke-width: 1.25; }
+    .grid-3 { fill: none; stroke: var(--lumi-grid); stroke-width: 1; stroke-dasharray: 2 4; }
+    .bar-ven { fill: var(--lumi-blue); stroke: none; }
+    .bar-lis-ss { fill: var(--lumi-green); stroke: none; }
+    .bar-lis-sd { fill: var(--lumi-amber); fill-opacity: 0.78; stroke: none; }
+  </style>
+
+  
+  <circle cx="48" cy="18" r="5" fill="var(--lumi-blue)" />
+  <text class="t-l2" x="60" y="18" dominant-baseline="central">Venetoclax 稳态 (FDA 说明书)</text>
+  <circle cx="268" cy="18" r="5" fill="var(--lumi-green)" />
+  <text class="t-l2" x="280" y="18" dominant-baseline="central">Lisaftoclax 稳态</text>
+  <circle cx="412" cy="18" r="5" fill="var(--lumi-amber)" />
+  <text class="t-l2" x="424" y="18" dominant-baseline="central">Lisaftoclax 单次给药 (I期 Table 5)</text>
+
+  
+  <line class="grid-3" x1="297" y1="42" x2="297" y2="246" />
+  <line class="grid-3" x1="398" y1="42" x2="398" y2="246" />
+  <line class="grid-3" x1="499" y1="42" x2="499" y2="246" />
+  <line class="grid-3" x1="600" y1="42" x2="600" y2="246" />
+
+  
+  <text class="t-lbl" x="188" y="61" text-anchor="end" dominant-baseline="central">Venetoclax 400 mg (稳态)</text>
+  <rect class="bar-ven" x="196" y="50" width="331" height="22" rx="4" />
+  <text class="t-lbl" x="535" y="61" dominant-baseline="central">32.8 (±16.9)</text>
+
+  
+  <text class="t-lbl" x="188" y="95" text-anchor="end" dominant-baseline="central">Lisaftoclax 400 mg (稳态)</text>
+  <rect class="bar-lis-ss" x="196" y="84" width="102" height="22" rx="4" />
+  <text class="t-lbl" x="306" y="95" dominant-baseline="central">10.13 (CV 40%)</text>
+
+  
+  <text class="t-l4" x="188" y="129" text-anchor="end" dominant-baseline="central">Lisaftoclax 400 mg (单次)</text>
+  <rect class="bar-lis-sd" x="196" y="118" width="69" height="20" rx="4" />
+  <text class="t-l4" x="273" y="128" dominant-baseline="central">6.85 (±2.91)</text>
+
+  
+  <text class="t-l4" x="188" y="161" text-anchor="end" dominant-baseline="central">Lisaftoclax 600 mg (单次/RP2D)</text>
+  <rect class="bar-lis-sd" x="196" y="150" width="79" height="20" rx="4" />
+  <text class="t-l4" x="283" y="160" dominant-baseline="central">7.81 (±2.84)</text>
+
+  
+  <text class="t-l4" x="188" y="193" text-anchor="end" dominant-baseline="central">Lisaftoclax 800 mg (单次)</text>
+  <rect class="bar-lis-sd" x="196" y="182" width="73" height="20" rx="4" />
+  <text class="t-l4" x="277" y="192" dominant-baseline="central">7.25 (±2.24)</text>
+
+  
+  <text class="t-l4" x="188" y="225" text-anchor="end" dominant-baseline="central">Lisaftoclax 1,000 mg (单次)</text>
+  <rect class="bar-lis-sd" x="196" y="214" width="185" height="20" rx="4" />
+  <text class="t-l4" x="389" y="224" dominant-baseline="central">18.3 (±13.1)</text>
+
+  
+  <path class="axis-3" d="M 196 42 L 196 246 L 610 246" />
+
+  
+  <text class="t-l4" x="196" y="264" text-anchor="middle">0</text>
+  <text class="t-l4" x="297" y="264" text-anchor="middle">10</text>
+  <text class="t-l4" x="398" y="264" text-anchor="middle">20</text>
+  <text class="t-l4" x="499" y="264" text-anchor="middle">30</text>
+  <text class="t-l4" x="600" y="264" text-anchor="middle">40</text>
+  <text class="t-l4" x="400" y="284" text-anchor="middle">AUC0-24h (µg·h/mL)</text>
+</svg>
