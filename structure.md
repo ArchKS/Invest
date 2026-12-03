@@ -13,7 +13,11 @@ LastUpdate: 2026-08-11 17:29:45
 ```
 
 
-
+```
+Git 显示中文名：
+git config --global core.quotePath false
+git status --short
+```
 
 
 用以下范式分析 XX行业的XX公司：
