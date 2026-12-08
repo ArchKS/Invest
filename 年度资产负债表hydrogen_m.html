@@ -1,0 +1,1974 @@
+<html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2022–2025 年度个人资产负债与收支表</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+    <style id="standalone-theme">
+    :root {
+      --background: #f1f5f9;
+      --content: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --error: #dc2626;
+      --success: #16a34a;
+      --warning: #d97706;
+      --chart-1: #2563eb;
+      --chart-2: #0891b2;
+      --chart-3: #7c3aed;
+      --chart-4: #ea580c;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+    }
+    html.dark {
+      --background: #0b1120;
+      --content: #0f172a;
+      --card: #111827;
+      --border: #334155;
+      --card-border: #1e293b;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --error: #f87171;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --chart-1: #60a5fa;
+      --chart-2: #22d3ee;
+      --chart-3: #a78bfa;
+      --chart-4: #fb923c;
+    }
+  </style>
+  <style>
+    * { box-sizing: border-box; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .up-color { color: var(--error); }
+    .down-color { color: var(--success); }
+    .up-bg { background-color: color-mix(in srgb, var(--error) 12%, transparent); }
+    .down-bg { background-color: color-mix(in srgb, var(--success) 12%, transparent); }
+    .up-bar { background-color: color-mix(in srgb, var(--error) 75%, transparent); }
+    .down-bar { background-color: color-mix(in srgb, var(--success) 75%, transparent); }
+    body.intl-colors .up-color { color: var(--success); }
+    body.intl-colors .down-color { color: var(--error); }
+    body.intl-colors .up-bg { background-color: color-mix(in srgb, var(--success) 12%, transparent); }
+    body.intl-colors .down-bg { background-color: color-mix(in srgb, var(--error) 12%, transparent); }
+    body.intl-colors .up-bar { background-color: color-mix(in srgb, var(--success) 75%, transparent); }
+    body.intl-colors .down-bar { background-color: color-mix(in srgb, var(--error) 75%, transparent); }
+
+    .badge-mkt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      padding: 0 5px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 18px;
+    }
+    .mkt-CN { background: color-mix(in srgb, var(--chart-1) 16%, transparent); color: var(--chart-1); }
+    .mkt-HK { background: color-mix(in srgb, var(--chart-3) 16%, transparent); color: var(--chart-3); }
+    .mkt-US { background: color-mix(in srgb, var(--chart-2) 16%, transparent); color: var(--chart-2); }
+    .mkt-OTHER { background: color-mix(in srgb, var(--muted-foreground) 16%, transparent); color: var(--muted-foreground); }
+
+    .soft-pill {
+      background: color-mix(in srgb, var(--foreground) 5%, transparent);
+      border: 1px solid var(--card-border);
+    }
+    .row-stripe:nth-child(even) {
+      background: color-mix(in srgb, var(--foreground) 2.5%, transparent);
+    }
+    .blur-val {
+      filter: blur(5px);
+      user-select: none;
+    }
+    @media print {
+      @page { size: landscape; margin: 6mm; }
+      .no-print { display: none !important; }
+      body { background: var(--background) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #report-sheet { border: none !important; box-shadow: none !important; max-width: 100% !important; padding: 0 !important; }
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.col-span-2{grid-column:span 2 / span 2}.m-0{margin:0px}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mx-auto{margin-left:auto;margin-right:auto}.my-1\.5{margin-top:0.375rem;margin-bottom:0.375rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.ml-1{margin-left:0.25rem}.mr-0\.5{margin-right:0.125rem}.mt-0\.5{margin-top:0.125rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.mt-1{margin-top:0.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.h-4{height:1rem}.h-1\.5{height:0.375rem}.h-2{height:0.5rem}.h-\[96px\]{height:96px}.h-full{height:100%}.h-2\.5{height:0.625rem}.h-\[200px\]{height:200px}.w-full{width:100%}.w-px{width:1px}.w-12{width:3rem}.w-\[64px\]{width:64px}.w-2\.5{width:0.625rem}.min-w-0{min-width:0px}.max-w-\[1400px\]{max-width:1400px}.max-w-\[260px\]{max-width:260px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.items-stretch{align-items:stretch}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-sm{border-radius:0.125rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-\[var\(--border\)\]{border-color:var(--border)}.border-\[var\(--card-border\)\]{border-color:var(--card-border)}.bg-\[var\(--background\)\]{background-color:var(--background)}.bg-\[var\(--border\)\]{background-color:var(--border)}.bg-\[var\(--card\)\]{background-color:var(--card)}.bg-\[var\(--primary\)\]{background-color:var(--primary)}.p-0{padding:0px}.p-3{padding:0.75rem}.p-2\.5{padding:0.625rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.py-0{padding-top:0px;padding-bottom:0px}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-\[2\.5px\]{padding-top:2.5px;padding-bottom:2.5px}.py-\[2px\]{padding-top:2px;padding-bottom:2px}.py-\[3px\]{padding-top:3px;padding-bottom:3px}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.pb-1\.5{padding-bottom:0.375rem}.pb-1{padding-bottom:0.25rem}.pb-2{padding-bottom:0.5rem}.pr-3{padding-right:0.75rem}.pt-0\.5{padding-top:0.125rem}.pt-1{padding-top:0.25rem}.pt-1\.5{padding-top:0.375rem}.pt-2{padding-top:0.5rem}.text-left{text-align:left}.text-right{text-align:right}.text-xs{font-size:0.75rem;line-height:1rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-bold{font-weight:700}.font-normal{font-weight:400}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-tight{line-height:1.25}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.text-\[var\(--foreground\)\]{color:var(--foreground)}.text-\[var\(--primary-foreground\)\]{color:var(--primary-foreground)}.text-\[var\(--muted-foreground\)\]{color:var(--muted-foreground)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:border-\[var\(--primary\)\]:hover{border-color:var(--primary)}.hover\:bg-\[var\(--card\)\]:hover{background-color:var(--card)}.hover\:text-\[var\(--foreground\)\]:hover{color:var(--foreground)}.hover\:opacity-90:hover{opacity:0.9}@media (min-width: 640px){.sm\:col-span-1{grid-column:span 1 / span 1}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-6{grid-column:span 6 / span 6}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="w-full max-w-[1400px] mx-auto px-2.5 py-2 space-y-2 min-w-0">
+
+    <!-- Top Control Bar (Excluded in Print) -->
+    <div class="no-print flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[var(--border)]">
+      <div class="flex items-center gap-1 overflow-x-auto whitespace-nowrap min-w-0" id="year-tabs" role="tablist"></div>
+
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <button id="btn-theme" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors cursor-pointer">浅色模式</button>
+        <button id="btn-color" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors cursor-pointer">红涨绿跌</button>
+        <button id="btn-mask-name" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors cursor-pointer">人名脱敏：关</button>
+        <button id="btn-hide-note" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors cursor-pointer">收支备注：显</button>
+        <button id="btn-blur-amt" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors cursor-pointer">金额打码：关</button>
+        <button id="btn-print" class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 transition-opacity cursor-pointer">打印 / 存PDF</button>
+      </div>
+    </div>
+
+    <!-- Single-Page Sheet -->
+    <div id="report-sheet" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5 min-w-0">
+        <!-- Header Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold tabular-nums">2023</span>
+            <h1 class="text-base font-bold tracking-tight truncate">2023 年度资产负债与收支表</h1>
+            <span class="text-xs text-[var(--muted-foreground)] tabular-nums">2023-12-29</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)] tabular-nums">
+            <span class="soft-pill px-2 py-0.5 rounded">USD/CNY 7.0958</span>
+            <span class="soft-pill px-2 py-0.5 rounded">HKD/CNY 0.9075</span>
+            <span>资产：万 RMB · 收支：元 RMB</span>
+          </div>
+        </div>
+
+        <!-- Row 1: 5 Unified KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] px-2.5 py-2 min-w-0">
+            <div class="text-xs text-[var(--muted-foreground)]">年末净资产（股票+现金）</div>
+            <div class="text-lg font-bold tabular-nums leading-tight mt-0.5 ">53.59万</div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5 tabular-nums ">股票 33.19万 · 现金 20.40万（含加密 55.65万）</div>
+          </div>
+
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] px-2.5 py-2 min-w-0">
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span>股票市值仓位</span>
+              <span class="tabular-nums font-semibold text-[var(--foreground)]">61.9%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--border)] overflow-hidden my-1.5">
+              <div class="h-full rounded-full" style="width:62%; background: var(--primary);"></div>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate tabular-nums ">成本 32.69万 · 市值 33.19万（盈亏 +0.50万）</div>
+          </div>
+
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] px-2.5 py-2 min-w-0">
+            <div class="text-xs text-[var(--muted-foreground)]">年度投资收益 / 收益率</div>
+            <div class="flex items-baseline gap-1.5 mt-0.5">
+              <span class="text-lg font-bold tabular-nums leading-tight up-color ">+2.78万</span>
+              <span class="px-1.5 py-0 rounded text-xs font-bold tabular-nums up-bg up-color">+5.2%</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5 tabular-nums ">A股 +1.51万 · 港美 +0.86万 · 理财 +0.41万</div>
+          </div>
+
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] px-2.5 py-2 min-w-0">
+            <div class="text-xs text-[var(--muted-foreground)]">年度收支结余（结余率 65.3%）</div>
+            <div class="text-lg font-bold tabular-nums leading-tight mt-0.5 ">+22.26万</div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5 tabular-nums ">收 34.1万 · 支 11.8万</div>
+          </div>
+
+          
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] px-2.5 py-2 min-w-0 col-span-2 sm:col-span-1">
+            <div class="text-xs text-[var(--muted-foreground)]">同期指数</div>
+            <div class="mt-1 space-y-0.5 text-xs tabular-nums">
+              <div class="flex items-center justify-between">
+                <span class="text-[var(--muted-foreground)]">沪深300</span>
+                <span class="font-bold text-sm down-color">-11.38%</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-[var(--muted-foreground)]">标普500</span>
+                <span class="font-bold text-sm up-color">+24.58%</span>
+              </div>
+            </div>
+          </div>
+        
+        </div>
+
+        <!-- Row 2: Left Holdings + Right Monthly Cashflow -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch">
+          <!-- Left 6 cols: Portfolio & Cash -->
+          <div class="lg:col-span-6 rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2.5 flex flex-col justify-between min-w-0">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <h2 class="text-xs font-bold tracking-wide">一、资产负债与年末持仓</h2>
+                <span class="text-xs text-[var(--muted-foreground)] tabular-nums">4 项 · 单位：万</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse">
+                  <thead>
+                    <tr class="text-[var(--muted-foreground)] border-b border-[var(--border)]">
+                      <th class="py-1 px-1.5 text-left font-medium">市场</th>
+                      <th class="py-1 px-1.5 text-left font-medium">标的</th>
+                      <th class="py-1 px-1.5 text-right font-medium">数量</th>
+                      <th class="py-1 px-1.5 text-right font-medium">成本→现价</th>
+                      <th class="py-1 px-1.5 text-right font-medium">投入</th>
+                      <th class="py-1 px-1.5 text-right font-medium">市值</th>
+                      <th class="py-1 px-1.5 text-right font-medium">盈亏%</th>
+                      <th class="py-1 px-1.5 text-right font-medium">仓位</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    
+        <tr class="border-t border-[var(--card-border)] row-stripe">
+          <td class="py-[3px] px-1.5"><span class="badge-mkt mkt-CN">CN</span></td>
+          <td class="py-[3px] px-1.5 font-medium whitespace-nowrap">牧原股份</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums text-[var(--muted-foreground)] whitespace-nowrap">4,800</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums text-[var(--muted-foreground)] whitespace-nowrap">38.28 → 41.18</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums whitespace-nowrap ">18.4</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap ">19.8</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap up-color">+7.6%</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums whitespace-nowrap">36.9%</td>
+        </tr>
+      
+        <tr class="border-t border-[var(--card-border)] row-stripe">
+          <td class="py-[3px] px-1.5"><span class="badge-mkt mkt-HK">HK</span></td>
+          <td class="py-[3px] px-1.5 font-medium whitespace-nowrap">美团</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums text-[var(--muted-foreground)] whitespace-nowrap">1,500</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums text-[var(--muted-foreground)] whitespace-nowrap">HK$87.8 → 81.9</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums whitespace-nowrap ">11.9</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap ">11.2</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap down-color">-6.7%</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums whitespace-nowrap">20.8%</td>
+        </tr>
+      
+        <tr class="border-t border-[var(--card-border)] row-stripe">
+          <td class="py-[3px] px-1.5"><span class="badge-mkt mkt-CN">CN</span></td>
+          <td class="py-[3px] px-1.5 font-medium whitespace-nowrap">ST康美</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums text-[var(--muted-foreground)] whitespace-nowrap">9,700</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums text-[var(--muted-foreground)] whitespace-nowrap">1.95 → 1.86</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums whitespace-nowrap ">1.89</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap ">1.80</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap down-color">-4.4%</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums whitespace-nowrap">3.4%</td>
+        </tr>
+      
+        <tr class="border-t border-[var(--card-border)] row-stripe">
+          <td class="py-[3px] px-1.5"><span class="badge-mkt mkt-US">US</span></td>
+          <td class="py-[3px] px-1.5 font-medium whitespace-nowrap">美股组合/纪念仓</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums text-[var(--muted-foreground)] whitespace-nowrap">—</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums text-[var(--muted-foreground)] whitespace-nowrap">$665.39</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums whitespace-nowrap ">0.47</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap ">0.47</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap text-[var(--muted-foreground)]">0.0%</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums whitespace-nowrap">0.9%</td>
+        </tr>
+      
+                  </tbody>
+                  <tfoot>
+                    <tr class="border-t-2 border-[var(--border)] font-semibold">
+                      <td class="py-1 px-1.5" colspan="4">持仓小计</td>
+                      <td class="py-1 px-1.5 text-right tabular-nums ">32.7</td>
+                      <td class="py-1 px-1.5 text-right tabular-nums ">33.2</td>
+                      <td class="py-1 px-1.5 text-right tabular-nums up-color">+1.5%</td>
+                      <td class="py-1 px-1.5 text-right tabular-nums">61.9%</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+
+              <!-- Cash Strip -->
+              <div class="mt-2 pt-1.5 border-t border-[var(--card-border)] flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-semibold text-[var(--muted-foreground)] mr-0.5">现金：</span>
+                
+        <span class="soft-pill px-2 py-0.5 rounded text-xs tabular-nums text-[var(--muted-foreground)]">
+          CN-¥ <strong class=" ">20.40万</strong>
+        </span>
+      
+        <span class="soft-pill px-2 py-0.5 rounded text-xs tabular-nums text-[var(--muted-foreground)]">
+          US-$ <strong class=" ">0</strong>
+        </span>
+      
+        <span class="soft-pill px-2 py-0.5 rounded text-xs tabular-nums font-semibold text-[var(--foreground)]">
+          合计 <strong class="text-[var(--foreground)] ">20.40万</strong>
+        </span>
+      
+        <span class="soft-pill px-2 py-0.5 rounded text-xs tabular-nums text-[var(--muted-foreground)]">
+          CryptoCoin <strong class=" ">$2,900 (2.06万)</strong>
+        </span>
+      
+              </div>
+            </div>
+
+            
+          <div class="mt-2 pt-2 border-t border-[var(--card-border)] space-y-1">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">原表备注与明细</div>
+            
+          <div class="flex items-start gap-1.5 text-xs leading-snug">
+            <span class="shrink-0 font-semibold text-[var(--foreground)]">美股明细：</span>
+            <span class="text-[var(--muted-foreground)] ">百胜中国 $465、FFIE $60.89；1股纪念仓：DIS $90.4、BAC $33.88、PARA $15.15（¥4,721）</span>
+          </div>
+        
+          <div class="flex items-start gap-1.5 text-xs leading-snug">
+            <span class="shrink-0 font-semibold text-[var(--foreground)]">理财明细：</span>
+            <span class="text-[var(--muted-foreground)] ">平安证券 714 · 东财 1,217 · 天天宝 1,712.5 · 朝朝宝 434（合计 ¥4,077.5）</span>
+          </div>
+        
+          <div class="flex items-start gap-1.5 text-xs leading-snug">
+            <span class="shrink-0 font-semibold text-[var(--foreground)]">总资产：</span>
+            <span class="text-[var(--muted-foreground)] ">股票+现金 ¥535,914；加 CryptoCoin ¥20,578 = ¥556,492（55.65万）</span>
+          </div>
+        
+          <div class="flex items-start gap-1.5 text-xs leading-snug">
+            <span class="shrink-0 font-semibold text-[var(--foreground)]">盈利偏差：</span>
+            <span class="text-[var(--muted-foreground)] ">¥2,090（7.5%），可能是分期付款（魅族20Pro和小米14）导致收支没对上账</span>
+          </div>
+        
+          </div>
+        
+          </div>
+
+          <!-- Right 6 cols: Monthly Cashflow -->
+          <div class="lg:col-span-6 rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2.5 flex flex-col justify-between min-w-0">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <h2 class="text-xs font-bold tracking-wide">二、月度收支</h2>
+                <span class="text-xs text-[var(--muted-foreground)]">单位：元 RMB</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse">
+                  <thead>
+                    <tr class="text-[var(--muted-foreground)] border-b border-[var(--border)]">
+                      <th class="py-1 px-1.5 text-left font-medium">月份</th>
+                      <th class="py-1 px-1.5 text-right font-medium">收入</th>
+                      <th class="py-1 px-1.5 text-right font-medium">支出</th>
+                      <th class="py-1 px-1.5 text-right font-medium">结余</th>
+                      <th class="py-1 px-1.5 text-right font-medium pr-3">房租</th>
+                      <th class="py-1 px-1.5 text-left font-medium">备注</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    
+          <tr class="border-t border-[var(--card-border)] row-stripe">
+            <td class="py-[2.5px] px-1.5 font-medium tabular-nums whitespace-nowrap text-[var(--muted-foreground)]">01月</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap ">95,939</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] ">-7,212</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap up-color ">+88,727</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] pr-3 ">—</td>
+            <td class="py-[2.5px] px-1.5 text-[var(--muted-foreground)] max-w-[260px] truncate">—</td>
+          </tr>
+        
+          <tr class="border-t border-[var(--card-border)] row-stripe">
+            <td class="py-[2.5px] px-1.5 font-medium tabular-nums whitespace-nowrap text-[var(--muted-foreground)]">02月</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap ">23,188</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] ">-6,182</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap up-color ">+17,006</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] pr-3 ">—</td>
+            <td class="py-[2.5px] px-1.5 text-[var(--muted-foreground)] max-w-[260px] truncate">—</td>
+          </tr>
+        
+          <tr class="border-t border-[var(--card-border)] row-stripe">
+            <td class="py-[2.5px] px-1.5 font-medium tabular-nums whitespace-nowrap text-[var(--muted-foreground)]">03月</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap ">24,171</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] ">-8,471</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap up-color ">+15,700</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] pr-3 ">—</td>
+            <td class="py-[2.5px] px-1.5 text-[var(--muted-foreground)] max-w-[260px] truncate">1100眼镜、460衣服</td>
+          </tr>
+        
+          <tr class="border-t border-[var(--card-border)] row-stripe">
+            <td class="py-[2.5px] px-1.5 font-medium tabular-nums whitespace-nowrap text-[var(--muted-foreground)]">04月</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap ">22,837</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] ">-7,520</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap up-color ">+15,317</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] pr-3 ">—</td>
+            <td class="py-[2.5px] px-1.5 text-[var(--muted-foreground)] max-w-[260px] truncate">—</td>
+          </tr>
+        
+          <tr class="border-t border-[var(--card-border)] row-stripe">
+            <td class="py-[2.5px] px-1.5 font-medium tabular-nums whitespace-nowrap text-[var(--muted-foreground)]">05月</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap ">20,608</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] ">-8,409</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap up-color ">+12,199</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] pr-3 ">—</td>
+            <td class="py-[2.5px] px-1.5 text-[var(--muted-foreground)] max-w-[260px] truncate">固态硬盘-628、徕芬吹风机-391</td>
+          </tr>
+        
+          <tr class="border-t border-[var(--card-border)] row-stripe">
+            <td class="py-[2.5px] px-1.5 font-medium tabular-nums whitespace-nowrap text-[var(--muted-foreground)]">06月</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap ">23,868</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] ">-13,978</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap up-color ">+9,890</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] pr-3 ">—</td>
+            <td class="py-[2.5px] px-1.5 text-[var(--muted-foreground)] max-w-[260px] truncate">火影T6A 5387、手柄478</td>
+          </tr>
+        
+          <tr class="border-t border-[var(--card-border)] row-stripe">
+            <td class="py-[2.5px] px-1.5 font-medium tabular-nums whitespace-nowrap text-[var(--muted-foreground)]">07月</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap ">21,954</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] ">-7,711</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap up-color ">+14,243</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] pr-3 ">—</td>
+            <td class="py-[2.5px] px-1.5 text-[var(--muted-foreground)] max-w-[260px] truncate">—</td>
+          </tr>
+        
+          <tr class="border-t border-[var(--card-border)] row-stripe">
+            <td class="py-[2.5px] px-1.5 font-medium tabular-nums whitespace-nowrap text-[var(--muted-foreground)]">08月</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap ">21,035</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] ">-7,518</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap up-color ">+13,517</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] pr-3 ">—</td>
+            <td class="py-[2.5px] px-1.5 text-[var(--muted-foreground)] max-w-[260px] truncate">眼镜-482</td>
+          </tr>
+        
+          <tr class="border-t border-[var(--card-border)] row-stripe">
+            <td class="py-[2.5px] px-1.5 font-medium tabular-nums whitespace-nowrap text-[var(--muted-foreground)]">09月</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap ">23,714</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] ">-9,482</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap up-color ">+14,232</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] pr-3 ">—</td>
+            <td class="py-[2.5px] px-1.5 text-[var(--muted-foreground)] max-w-[260px] truncate">韶音耳机-1083</td>
+          </tr>
+        
+          <tr class="border-t border-[var(--card-border)] row-stripe">
+            <td class="py-[2.5px] px-1.5 font-medium tabular-nums whitespace-nowrap text-[var(--muted-foreground)]">10月</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap ">24,118</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] ">-12,507</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap up-color ">+11,611</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] pr-3 ">—</td>
+            <td class="py-[2.5px] px-1.5 text-[var(--muted-foreground)] max-w-[260px] truncate">魅族20Pro -3499</td>
+          </tr>
+        
+          <tr class="border-t border-[var(--card-border)] row-stripe">
+            <td class="py-[2.5px] px-1.5 font-medium tabular-nums whitespace-nowrap text-[var(--muted-foreground)]">11月</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap ">17,379</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] ">-16,498</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap up-color ">+881</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] pr-3 ">—</td>
+            <td class="py-[2.5px] px-1.5 text-[var(--muted-foreground)] max-w-[260px] truncate">NikonZ30 -6300 文石Leaf3 -1527</td>
+          </tr>
+        
+          <tr class="border-t border-[var(--card-border)] row-stripe">
+            <td class="py-[2.5px] px-1.5 font-medium tabular-nums whitespace-nowrap text-[var(--muted-foreground)]">12月</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap ">22,093</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] ">-12,845</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap up-color ">+9,248</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] pr-3 ">—</td>
+            <td class="py-[2.5px] px-1.5 text-[var(--muted-foreground)] max-w-[260px] truncate">小米14 -4300</td>
+          </tr>
+        
+                  </tbody>
+                  <tfoot>
+                    <tr class="border-t-2 border-[var(--border)] font-bold">
+                      <td class="py-1 px-1.5 whitespace-nowrap">合计</td>
+                      <td class="py-1 px-1.5 text-right tabular-nums ">340,904</td>
+                      <td class="py-1 px-1.5 text-right tabular-nums ">-118,333</td>
+                      <td class="py-1 px-1.5 text-right tabular-nums up-color ">+222,571</td>
+                      <td class="py-1 px-1.5 text-right tabular-nums pr-3 ">—</td>
+                      <td class="py-1 px-1.5 font-normal text-[var(--muted-foreground)] tabular-nums">结余率 65.3%</td>
+                    </tr>
+                    <tr class="border-t border-[var(--card-border)] text-[var(--muted-foreground)]">
+                      <td class="py-0.5 px-1.5 whitespace-nowrap">月均</td>
+                      <td class="py-0.5 px-1.5 text-right tabular-nums ">28,409</td>
+                      <td class="py-0.5 px-1.5 text-right tabular-nums ">-9,861</td>
+                      <td class="py-0.5 px-1.5 text-right tabular-nums font-medium ">+18,548</td>
+                      <td class="py-0.5 px-1.5 text-right tabular-nums pr-3 ">—</td>
+                      <td class="py-0.5 px-1.5"></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+
+        <!-- Row 3: Left PnL Top/Bottom + Right Attribution & 4-Year Data -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch">
+          <!-- Left 6 cols: Top Gainers & Losers -->
+          <div class="lg:col-span-6 rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2.5 flex flex-col justify-between min-w-0">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <h2 class="text-xs font-bold tracking-wide">三、年度盈亏排行</h2>
+                <span class="text-xs text-[var(--muted-foreground)]">已清仓</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold up-color pb-1 mb-1 border-b border-[var(--card-border)]">盈利</div>
+                  
+          <div class="flex items-center justify-between gap-2 text-xs py-[2px]">
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+              <span class="font-medium truncate">中国中药</span>
+              <span class="text-[var(--muted-foreground)] shrink-0 tabular-nums">+23.8%</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="w-12 h-1.5 rounded-full overflow-hidden bg-[var(--border)]">
+                <div class="h-full up-bar rounded-full" style="width:55%"></div>
+              </div>
+              <span class="font-semibold tabular-nums up-color w-[64px] text-right ">+0.55万</span>
+            </div>
+          </div>
+        
+          <div class="flex items-center justify-between gap-2 text-xs py-[2px]">
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+              <span class="font-medium truncate">BAC</span>
+              <span class="text-[var(--muted-foreground)] shrink-0 tabular-nums">+18.2%</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="w-12 h-1.5 rounded-full overflow-hidden bg-[var(--border)]">
+                <div class="h-full up-bar rounded-full" style="width:48%"></div>
+              </div>
+              <span class="font-semibold tabular-nums up-color w-[64px] text-right ">+0.48万</span>
+            </div>
+          </div>
+        
+          <div class="flex items-center justify-between gap-2 text-xs py-[2px]">
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+              <span class="font-medium truncate">拼多多</span>
+              <span class="text-[var(--muted-foreground)] shrink-0 tabular-nums">+39.1%</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="w-12 h-1.5 rounded-full overflow-hidden bg-[var(--border)]">
+                <div class="h-full up-bar rounded-full" style="width:39%"></div>
+              </div>
+              <span class="font-semibold tabular-nums up-color w-[64px] text-right ">+0.39万</span>
+            </div>
+          </div>
+        
+          <div class="flex items-center justify-between gap-2 text-xs py-[2px]">
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+              <span class="font-medium truncate">小鹏汽车</span>
+              <span class="text-[var(--muted-foreground)] shrink-0 tabular-nums">+70.4%</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="w-12 h-1.5 rounded-full overflow-hidden bg-[var(--border)]">
+                <div class="h-full up-bar rounded-full" style="width:35%"></div>
+              </div>
+              <span class="font-semibold tabular-nums up-color w-[64px] text-right ">+0.35万</span>
+            </div>
+          </div>
+        
+          <div class="flex items-center justify-between gap-2 text-xs py-[2px]">
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+              <span class="font-medium truncate">DIS</span>
+              <span class="text-[var(--muted-foreground)] shrink-0 tabular-nums">+16.3%</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="w-12 h-1.5 rounded-full overflow-hidden bg-[var(--border)]">
+                <div class="h-full up-bar rounded-full" style="width:17%"></div>
+              </div>
+              <span class="font-semibold tabular-nums up-color w-[64px] text-right ">+0.17万</span>
+            </div>
+          </div>
+        
+          <div class="flex items-center justify-between gap-2 text-xs py-[2px]">
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+              <span class="font-medium truncate">PARA</span>
+              <span class="text-[var(--muted-foreground)] shrink-0 tabular-nums">+13.0%</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="w-12 h-1.5 rounded-full overflow-hidden bg-[var(--border)]">
+                <div class="h-full up-bar rounded-full" style="width:16%"></div>
+              </div>
+              <span class="font-semibold tabular-nums up-color w-[64px] text-right ">+0.16万</span>
+            </div>
+          </div>
+        
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold down-color pb-1 mb-1 border-b border-[var(--card-border)]">亏损</div>
+                  
+          <div class="flex items-center justify-between gap-2 text-xs py-[2px]">
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+              <span class="font-medium truncate">FFIE</span>
+              <span class="text-[var(--muted-foreground)] shrink-0 tabular-nums">-97.2%</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="w-12 h-1.5 rounded-full overflow-hidden bg-[var(--border)]">
+                <div class="h-full down-bar rounded-full" style="width:83%"></div>
+              </div>
+              <span class="font-semibold tabular-nums down-color w-[64px] text-right ">-0.83万</span>
+            </div>
+          </div>
+        
+          <div class="flex items-center justify-between gap-2 text-xs py-[2px]">
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+              <span class="font-medium truncate">YANG</span>
+              <span class="text-[var(--muted-foreground)] shrink-0 tabular-nums">-17.1%</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="w-12 h-1.5 rounded-full overflow-hidden bg-[var(--border)]">
+                <div class="h-full down-bar rounded-full" style="width:49%"></div>
+              </div>
+              <span class="font-semibold tabular-nums down-color w-[64px] text-right ">-0.49万</span>
+            </div>
+          </div>
+        
+          <div class="flex items-center justify-between gap-2 text-xs py-[2px]">
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+              <span class="font-medium truncate">瑞士信贷</span>
+              <span class="text-[var(--muted-foreground)] shrink-0 tabular-nums">-76.5%</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="w-12 h-1.5 rounded-full overflow-hidden bg-[var(--border)]">
+                <div class="h-full down-bar rounded-full" style="width:38%"></div>
+              </div>
+              <span class="font-semibold tabular-nums down-color w-[64px] text-right ">-0.38万</span>
+            </div>
+          </div>
+        
+          <div class="flex items-center justify-between gap-2 text-xs py-[2px]">
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+              <span class="font-medium truncate">劲嘉股份</span>
+              <span class="text-[var(--muted-foreground)] shrink-0 tabular-nums">-8.4%</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="w-12 h-1.5 rounded-full overflow-hidden bg-[var(--border)]">
+                <div class="h-full down-bar rounded-full" style="width:26%"></div>
+              </div>
+              <span class="font-semibold tabular-nums down-color w-[64px] text-right ">-0.26万</span>
+            </div>
+          </div>
+        
+          <div class="flex items-center justify-between gap-2 text-xs py-[2px]">
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+              <span class="font-medium truncate">双汇发展</span>
+              <span class="text-[var(--muted-foreground)] shrink-0 tabular-nums">-3.0%</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="w-12 h-1.5 rounded-full overflow-hidden bg-[var(--border)]">
+                <div class="h-full down-bar rounded-full" style="width:19%"></div>
+              </div>
+              <span class="font-semibold tabular-nums down-color w-[64px] text-right ">-0.19万</span>
+            </div>
+          </div>
+        
+          <div class="flex items-center justify-between gap-2 text-xs py-[2px]">
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+              <span class="font-medium truncate">海康威视</span>
+              <span class="text-[var(--muted-foreground)] shrink-0 tabular-nums">-0.5%</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="w-12 h-1.5 rounded-full overflow-hidden bg-[var(--border)]">
+                <div class="h-full down-bar rounded-full" style="width:8%"></div>
+              </div>
+              <span class="font-semibold tabular-nums down-color w-[64px] text-right ">-0.02万</span>
+            </div>
+          </div>
+        
+                </div>
+              </div>
+            </div>
+            <div class="mt-2 pt-1.5 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)] tabular-nums ">已清仓统计：盈利 +¥20,958 / 亏损 -¥21,601 / 累计 -¥643</div>
+          </div>
+
+          <!-- Right 6 cols: Attribution + Accounts + 4-Year Trend -->
+          <div class="lg:col-span-6 rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2.5 flex flex-col justify-between min-w-0">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <h2 class="text-xs font-bold tracking-wide">四、资产变动与历年数据</h2>
+                <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${(() => { const s = getSummaryList(); return s.length ? `${s[0].year}–${s[s.length - 1].year}` : ''; })()}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1">
+        <div class="flex items-center gap-1">
+          <div class="soft-pill px-2 py-0.5 rounded text-xs">
+            <span class="text-[var(--muted-foreground)]">2022</span>
+            <span class="ml-1 font-semibold tabular-nums  ">18.35万</span>
+          </div>
+          <span class="text-[var(--muted-foreground)] text-xs">→</span>
+        </div>
+      
+        <div class="flex items-center gap-1">
+          <div class="soft-pill px-2 py-0.5 rounded text-xs">
+            <span class="text-[var(--muted-foreground)]">收入结余</span>
+            <span class="ml-1 font-semibold tabular-nums  ">+22.26万</span>
+          </div>
+          <span class="text-[var(--muted-foreground)] text-xs">→</span>
+        </div>
+      
+        <div class="flex items-center gap-1">
+          <div class="soft-pill px-2 py-0.5 rounded text-xs">
+            <span class="text-[var(--muted-foreground)]">其他(父母)</span>
+            <span class="ml-1 font-semibold tabular-nums  ">+10.00万</span>
+          </div>
+          <span class="text-[var(--muted-foreground)] text-xs">→</span>
+        </div>
+      
+        <div class="flex items-center gap-1">
+          <div class="soft-pill px-2 py-0.5 rounded text-xs">
+            <span class="text-[var(--muted-foreground)]">实际盈利</span>
+            <span class="ml-1 font-semibold tabular-nums up-color ">+2.98万</span>
+          </div>
+          <span class="text-[var(--muted-foreground)] text-xs">→</span>
+        </div>
+      
+        <div class="flex items-center gap-1">
+          <div class="soft-pill px-2 py-0.5 rounded text-xs">
+            <span class="text-[var(--muted-foreground)]">2023</span>
+            <span class="ml-1 font-semibold tabular-nums  ">53.59万</span>
+          </div>
+          
+        </div>
+      </div>
+              
+              <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                <span class="text-xs text-[var(--muted-foreground)] font-medium">分市场/账户：</span>
+                
+        <span class="soft-pill px-2 py-0.5 rounded text-xs tabular-nums ">
+          <span class="text-[var(--muted-foreground)]">A股</span>
+          <span class="ml-1 up-color ">+1.51万(2.8%)</span>
+        </span>
+      
+        <span class="soft-pill px-2 py-0.5 rounded text-xs tabular-nums ">
+          <span class="text-[var(--muted-foreground)]">港美</span>
+          <span class="ml-1 up-color ">+0.86万(1.6%)</span>
+        </span>
+      
+        <span class="soft-pill px-2 py-0.5 rounded text-xs tabular-nums ">
+          <span class="text-[var(--muted-foreground)]">理财</span>
+          <span class="ml-1 up-color ">+0.41万(0.8%)</span>
+        </span>
+      
+        <span class="soft-pill px-2 py-0.5 rounded text-xs tabular-nums font-semibold">
+          <span class="text-[var(--muted-foreground)]">整体</span>
+          <span class="ml-1 up-color ">+2.78万</span>
+        </span>
+      
+              </div>
+            </div>
+            <div class="mt-1.5 pt-1 border-t border-[var(--card-border)]">
+              
+        <svg viewBox="0 0 390 110" class="w-full h-[96px] block" aria-label="2022-2025 历年资产">
+          <line x1="8" y1="74" x2="382" y2="74" stroke="var(--border)" stroke-width="1"></line>
+          
+          <g>
+            <rect x="18" y="64" width="44" height="10" rx="4" fill="color-mix(in srgb, var(--chart-1) 38%, transparent)"></rect>
+            <text x="40" y="60" text-anchor="middle" font-size="12" font-weight="500" fill="var(--muted-foreground)" class="">18.4w</text>
+            <text x="40" y="90" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted-foreground)">2022</text>
+            <text x="40" y="104" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">+0.6%</text>
+          </g>
+        
+          <g>
+            <rect x="112" y="62" width="44" height="12" rx="4" fill="var(--primary)"></rect>
+            <text x="134" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)" class="">53.6w</text>
+            <text x="134" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">2023</text>
+            <text x="134" y="104" text-anchor="middle" font-size="12" fill="var(--primary)">+5.2%</text>
+          </g>
+        
+          <g>
+            <rect x="206" y="55" width="44" height="19" rx="4" fill="color-mix(in srgb, var(--chart-1) 38%, transparent)"></rect>
+            <text x="228" y="51" text-anchor="middle" font-size="12" font-weight="500" fill="var(--muted-foreground)" class="">86.5w</text>
+            <text x="228" y="90" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted-foreground)">2024</text>
+            <text x="228" y="104" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">+24.0%</text>
+          </g>
+        
+          <g>
+            <rect x="300" y="18" width="44" height="56" rx="4" fill="color-mix(in srgb, var(--chart-1) 38%, transparent)"></rect>
+            <text x="322" y="14" text-anchor="middle" font-size="12" font-weight="500" fill="var(--muted-foreground)" class="">251w</text>
+            <text x="322" y="90" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted-foreground)">2025</text>
+            <text x="322" y="104" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">+165%</text>
+          </g>
+        
+        </svg>
+      
+            </div>
+          </div>
+        </div>
+      </div>
+
+  </div>
+
+  <script>
+    // 新增年份（如 2026、2027、2028）只需在 DATA 中添加对应年份对象（以及可选地在 YEARS_SUMMARY 中补充年度汇总），
+    // 页面顶部年份标签、历年趋势图、汇总页图表/KPI 及跨年盈亏排行将自动生成。
+    const YEARS_SUMMARY = [
+      { year: 2022, asset: 18.35, stock: 6.94, cash: 11.41, salary: 17.32, inc: 29.72, exp: 12.40, saveRate: 0.583, profit: 0.11, ret: 0.0058, hs300: -0.2163, sp500: -0.1995, stockPos: 0.378 },
+      { year: 2023, asset: 53.59, stock: 33.19, cash: 20.40, salary: 22.26, inc: 34.09, exp: 11.83, saveRate: 0.653, profit: 2.78, ret: 0.0523, hs300: -0.1138, sp500: 0.2458, stockPos: 0.619 },
+      { year: 2024, asset: 86.50, stock: 76.20, cash: 10.30, salary: 19.53, inc: 36.59, exp: 17.06, saveRate: 0.534, profit: 14.00, ret: 0.2400, hs300: 0.1468, sp500: 0.2331, stockPos: 0.882 },
+      { year: 2025, asset: 250.50, stock: 251.20, cash: -0.70, salary: 11.60, inc: 34.29, exp: 24.95, saveRate: 0.272, profit: 152.30, ret: 1.6487, hs300: null, sp500: null, stockPos: 1.003 }
+    ];
+
+    const DATA = {
+      "2025": {
+        year: 2025,
+        date: "2025-12-31",
+        fx: { usd: "6.9871", hkd: "0.8974" },
+        kpi: {
+          asset: 250.5,
+          assetSub: "股票 251.2万 · 现金 -0.7万（未扣分期）",
+          stockRatio: 1.003,
+          posSub: "成本 139.7万 · 市值 251.2万",
+          profit: 152.3,
+          ret: 1.6487,
+          profitSub: "基数 92.4万（初值+工资/2）",
+          cfNet: 93360,
+          cfInc: 342890,
+          cfExp: -249530,
+          saveRate: 0.272,
+          benchType: "yoy",
+          benchLabel: "资产同比变动",
+          benchMain: "+189.6%",
+          benchSub: "86.5万 → 250.5万（+164.0万）"
+        },
+        holdingsTotal: { cost: 139.7, mv: 251.2, pnlPct: 0.798, posCurr: 1.003 },
+        holdings: [
+          { mkt: "CN", name: "中矿资源", qty: "25,600", px: "30.9 → 78.55", cost: 79.0, mv: 201.1, pnl: 1.545, pos: 0.803 },
+          { mkt: "US", name: "传奇生物", qty: "2,724", px: "$26.1 → $21.53", cost: 49.7, mv: 41.0, pnl: -0.176, pos: 0.164 },
+          { mkt: "HK", name: "再鼎医药", qty: "4,000", px: "HK$14.3 → 13.7", cost: 5.1, mv: 4.9, pnl: -0.045, pos: 0.020 },
+          { mkt: "US", name: "QQQ 270115 300P", qty: "2,500", px: "$3.3 → $2.4", cost: 5.8, mv: 4.2, pnl: -0.272, pos: 0.017 }
+        ],
+        cashItems: [
+          { k: "银行", v: "1.7万" },
+          { k: "A股", v: "0" },
+          { k: "境外", v: "-2.4万" },
+          { k: "信用卡", v: "0" },
+          { k: "合计", v: "-0.7万", strong: true },
+          { k: "分期剩余(未扣)", v: "-1.2万" }
+        ],
+        supplement: {
+          type: "installments",
+          title: "信用卡分期情况（2025-10-15 · 累计月供 ¥1,316 · 待还 ¥11,813）",
+          rows: [
+            { date: "2024.10.06", prog: "9 / 24", monthly: "¥375", price: "¥8,999", rem: "¥3,375" },
+            { date: "2025.06.11", prog: "17 / 24", monthly: "¥271", price: "¥6,498", rem: "¥4,603" },
+            { date: "2025.08.19", prog: "1 / 6", monthly: "¥512", price: "¥3,072", rem: "¥512" },
+            { date: "2025.10.26", prog: "21 / 24", monthly: "¥158", price: "¥3,799", rem: "¥3,324" }
+          ]
+        },
+        gainers: [
+          { name: "中矿资源", val: "+120.0万", num: 120.0, tag: "+147% · 78%" },
+          { name: "ALB", val: "+20.8万", num: 20.8, tag: "+130% · 13%" },
+          { name: "赣锋锂业", val: "+15.7万", num: 15.7, tag: "+180% · 11%" }
+        ],
+        losers: [
+          { name: "传奇生物", val: "-8.4万", num: 8.4, tag: "-18% · -5.5%" },
+          { name: "拼多多", val: "-2.3万", num: 2.3, tag: "-10% · -1.5%" },
+          { name: "QQQ PUT", val: "-1.78万", num: 1.78, tag: "-30% · -1.0%" }
+        ],
+        pnlSubtitle: "前三位 / 后三位",
+        pnlFoot: "汇总：152万 · +164.8% · 100%",
+        attribution: [
+          { k: "年初", v: "86.5万" },
+          { k: "工资结余", v: "+11.6万" },
+          { k: "收益", v: "+152.3万", highlight: "up" },
+          { k: "年末", v: "250.5万", strong: true }
+        ],
+        accounts: [
+          { k: "东财", v: "+121.5万" },
+          { k: "富途", v: "+27.0万" },
+          { k: "期货", v: "+1.9万" },
+          { k: "雪球", v: "+1.2万" },
+          { k: "累计", v: "+151.6万", strong: true }
+        ],
+        cashflow: [
+          { m: "01月", inc: 104997, exp: -16232, net: 88765, rent: 4000, note: "投影仪-4419，和王娇看话剧-1200，大疆neo-1289", mask: "投影仪-4419，看话剧-1200，大疆neo-1289" },
+          { m: "02月", inc: 18695, exp: -18908, net: -213, rent: 4000, note: "switch-2000，显示器/耳机/麦-4700，红包-1000", mask: "switch-2000，显示器/耳机/麦-4700，红包-1000" },
+          { m: "03月", inc: 34615, exp: -24955, net: 9660, rent: 3500, note: "换房+押金7000，文石p6-1699，尼康50-250 -1928", mask: "换房+押金7000，文石p6-1699，镜头-1928" },
+          { m: "04月", inc: 20370, exp: -8692, net: 11678, rent: 3500, note: "—", mask: "—" },
+          { m: "05月", inc: 15584, exp: -19381, net: -3797, rent: 3500, note: "端午北京（机酒礼 5680）", mask: "端午北京（机酒礼 5680）" },
+          { m: "06月", inc: 18758, exp: -18369, net: 389, rent: 3500, note: "vivo x200 u -6500", mask: "手机 -6500" },
+          { m: "07月", inc: 25501, exp: -24626, net: 875, rent: 3500, note: "中矿分红1.25w未计；始祖鸟/beams/咖啡机/泳卡/眼镜", mask: "分红1.25w未计；服饰/咖啡机/泳卡/眼镜" },
+          { m: "08月", inc: 18969, exp: -14540, net: 4429, rent: 3500, note: "眼镜1350，cqww -3071", mask: "眼镜1350，消费 -3071" },
+          { m: "09月", inc: 20591, exp: -18553, net: 2038, rent: 3500, note: "salomon-1298，景德镇-1516，项链-1744/-1000", mask: "鞋服-1298，景德镇-1516，饰品-2744" },
+          { m: "10月", inc: 25521, exp: -32689, net: -7168, rent: 3500, note: "卖出旧物10203未计(实收35724)；iPhone Air+17PM", mask: "卖出旧物10203未计(实收35724)；手机" },
+          { m: "11月", inc: 20121, exp: -28103, net: -7982, rent: 3500, note: "始祖鸟Alpha SV-8200，山下有松-3970，nb-1999，补牙-1499", mask: "服饰包袋-14169，补牙-1499" },
+          { m: "12月", inc: 19167, exp: -24482, net: -5315, rent: 3500, note: "FILA-1166/-2590，vorui-2700，伊索香水-1656", mask: "服饰-6456，香水-1656" }
+        ],
+        cfTotal: { inc: 342890, exp: -249530, net: 93360, rent: 43000 },
+        cfAvg: { inc: 28574, exp: -20794, net: 7780, rent: 3583 },
+        cfExtra: "剔除年终奖：合计 237,892 / -233,298 / +4,594 · 月均 21,627 / -21,209 / +418"
+      },
+
+      "2024": {
+        year: 2024,
+        date: "2025-01-03",
+        fx: { usd: "7.2994", hkd: "0.9382" },
+        kpi: {
+          asset: 86.5,
+          assetSub: "股票 76.2万 · 现金 10.3万（不算豆粕31.2万）",
+          stockRatio: 0.882,
+          posSub: "成本 66.5万 · 市值 76.2万（按成本86.7%）",
+          profit: 14.0,
+          ret: 0.2400,
+          profitSub: "A股 +12.0万 · 港美 +2.0万（股票盈利14.2万）",
+          cfNet: 195287,
+          cfInc: 365884,
+          cfExp: -170597,
+          saveRate: 0.534,
+          benchType: "index",
+          benchLabel: "同期指数",
+          hs300: 0.1468,
+          sp500: 0.2331
+        },
+        holdingsTotal: { cost: 66.5, mv: 76.2, pnlPct: 0.146, posCurr: 0.882 },
+        holdings: [
+          { mkt: "CN", name: "豆粕ETF", qty: "114,000", px: "1.80 → 1.84", cost: 20.2, mv: 20.9, pnl: 0.036, pos: 0.242 },
+          { mkt: "HK", name: "药明生物", qty: "11,000", px: "HK$11.2 → 17.32", cost: 11.6, mv: 17.9, pnl: 0.542, pos: 0.207 },
+          { mkt: "CN", name: "中矿资源", qty: "4,300", px: "27.5 → 35.11", cost: 11.8, mv: 15.1, pnl: 0.277, pos: 0.175 },
+          { mkt: "US", name: "PDD", qty: "140", px: "$106.4 → 96.89", cost: 10.9, mv: 9.9, pnl: -0.089, pos: 0.115 },
+          { mkt: "CN", name: "豆粕2505", qty: "—", px: "2590 → 2700", cost: 2.4, mv: 2.9, pnl: 0.212, pos: 0.034 },
+          { mkt: "US", name: "TMF", qty: "75", px: "$40.0 → 40.26", cost: 2.2, mv: 2.2, pnl: 0.006, pos: 0.025 },
+          { mkt: "CN", name: "赣锋锂业", qty: "600", px: "20.3 → 19.90", cost: 1.1, mv: 1.1, pnl: -0.020, pos: 0.013 },
+          { mkt: "OTHER", name: "其他(11项)", qty: "—", px: "—", cost: 6.2, mv: 6.1, pnl: -0.018, pos: 0.071 }
+        ],
+        cashItems: [
+          { k: "A股", v: "12.0万" },
+          { k: "境外", v: "-1.0万" },
+          { k: "信用卡", v: "-0.3万" },
+          { k: "合计", v: "10.3万", strong: true },
+          { k: "不算豆粕", v: "31.2万 (36%)" }
+        ],
+        supplement: {
+          type: "tags",
+          title: "其他明细（投入 6.2万 · 当前 6.1万）",
+          tags: [
+            "达势股份 2.11万(-4.6%)", "新秀丽 0.62万(+0.7%)", "海螺创业 0.61万(-0.2%)",
+            "CELH 0.60万(+1.3%)", "上海石化 0.59万(-7.2%)", "SQQQ 0.57万(+4.3%)",
+            "特变电工 0.37万(-2.2%)", "海螺水泥 0.24万(+0.5%)", "UVIX 0.2万",
+            "MSTZ 0.2万", "250620_140(1.2→0.4)"
+          ]
+        },
+        gainers: [
+          { name: "药明生物", val: "+6.1万", num: 6.1, tag: "+58%" },
+          { name: "美团", val: "+3.7万", num: 3.7, tag: "+35%" },
+          { name: "中矿资源", val: "+2.4万", num: 2.4, tag: "+25%" },
+          { name: "港交所", val: "+1.0万", num: 1.0, tag: "+40%" },
+          { name: "腾讯", val: "+0.8万", num: 0.8, tag: "+15%" }
+        ],
+        losers: [
+          { name: "Apple Put", val: "-2.0万", num: 2.0, tag: "-55%" },
+          { name: "SQQQ", val: "-0.2万", num: 0.2, tag: "" },
+          { name: "石药集团", val: "-0.14万", num: 0.14, tag: "" },
+          { name: "阿里健康", val: "-0.1万", num: 0.1, tag: "" },
+          { name: "京东健康", val: "-0.1万", num: 0.1, tag: "" }
+        ],
+        pnlSubtitle: "盈亏前 5",
+        pnlFoot: null,
+        attribution: [
+          { k: "2023", v: "53.5万" },
+          { k: "工资收入", v: "+19.5万" },
+          { k: "股票盈利", v: "+14.2万", highlight: "up" },
+          { k: "差额", v: "-1.2万" },
+          { k: "2024", v: "86.0万", strong: true }
+        ],
+        attrNote: "注：差额 1.2万，可能是信用卡、分期付款等引起的误差",
+        accounts: [
+          { k: "A股", v: "+12.0万" },
+          { k: "港美", v: "+2.0万" },
+          { k: "整体", v: "+14.0万", strong: true }
+        ],
+        cashflow: [
+          { m: "01月", inc: 24074, exp: -14535, net: 9539, rent: 3900, note: "购物2595（香水/行李箱/宁妯生日礼物/牙刷）", mask: "购物2595（香水/行李箱/生日礼物/牙刷）" },
+          { m: "02月", inc: 108135, exp: -9616, net: 98519, rent: 3900, note: "红包+送礼 -1500", mask: "红包+送礼 -1500" },
+          { m: "03月", inc: 27718, exp: -12316, net: 15402, rent: 3900, note: "华为GT4 -1740，外婆手机-1290", mask: "手表 -1740，手机 -1290" },
+          { m: "04月", inc: 21934, exp: -18990, net: 2944, rent: 3900, note: "Vivo X Fold3 -6999，卡西欧-1453，演唱会-818", mask: "手机 -6999，手表 -1453，演唱会 -818" },
+          { m: "05月", inc: 25977, exp: -15642, net: 10335, rent: 3450, note: "书、衣服", mask: "书、衣服" },
+          { m: "06月", inc: 39352, exp: -13299, net: 26053, rent: 4000, note: "换房子、章洪宇还钱", mask: "换房子、友人还款" },
+          { m: "07月", inc: 20413, exp: -10566, net: 9847, rent: 4000, note: "眼镜-420、华为墨水屏-1357、电子琴-499", mask: "眼镜-420、墨水屏-1357、电子琴-499" },
+          { m: "08月", inc: 14563, exp: -11429, net: 3134, rent: 4000, note: "咖啡套件-285、insta360AcePro-2336", mask: "咖啡套件-285、运动相机-2336" },
+          { m: "09月", inc: 23302, exp: -10620, net: 12682, rent: 4000, note: "手表-587、旅行-859", mask: "手表-587、旅行-859" },
+          { m: "10月", inc: 23411, exp: -34634, net: -11223, rent: 4000, note: "旅行-13665、汉王/墨案-2504、iPhone16Pro-8999", mask: "旅行-13665、阅读器-2504、手机-8999" },
+          { m: "11月", inc: 14745, exp: -10175, net: 4570, rent: 4000, note: "—", mask: "—" },
+          { m: "12月", inc: 22260, exp: -8775, net: 13485, rent: 4000, note: "眼镜-620", mask: "眼镜-620" }
+        ],
+        cfTotal: { inc: 365884, exp: -170597, net: 195287, rent: 47050 },
+        cfAvg: { inc: 30490, exp: -14216, net: 16274, rent: 3921 },
+        cfExtra: null
+      },
+
+      "2023": {
+        year: 2023,
+        date: "2023-12-29",
+        fx: { usd: "7.0958", hkd: "0.9075" },
+        kpi: {
+          asset: 53.59,
+          assetSub: "股票 33.19万 · 现金 20.40万（含加密 55.65万）",
+          stockRatio: 0.619,
+          posSub: "成本 32.69万 · 市值 33.19万（盈亏 +0.50万）",
+          profit: 2.78,
+          ret: 0.0523,
+          profitSub: "A股 +1.51万 · 港美 +0.86万 · 理财 +0.41万",
+          cfNet: 222571,
+          cfInc: 340904,
+          cfExp: -118333,
+          saveRate: 0.653,
+          benchType: "index",
+          benchLabel: "同期指数",
+          hs300: -0.1138,
+          sp500: 0.2458
+        },
+        holdingsTotal: { cost: 32.69, mv: 33.19, pnlPct: 0.0154, posCurr: 0.619 },
+        holdings: [
+          { mkt: "CN", name: "牧原股份", qty: "4,800", px: "38.28 → 41.18", cost: 18.37, mv: 19.77, pnl: 0.0758, pos: 0.369 },
+          { mkt: "HK", name: "美团", qty: "1,500", px: "HK$87.8 → 81.9", cost: 11.95, mv: 11.15, pnl: -0.0674, pos: 0.208 },
+          { mkt: "CN", name: "ST康美", qty: "9,700", px: "1.95 → 1.86", cost: 1.89, mv: 1.80, pnl: -0.0442, pos: 0.034 },
+          { mkt: "US", name: "美股组合/纪念仓", qty: "—", px: "$665.39", cost: 0.47, mv: 0.47, pnl: 0.000, pos: 0.009 }
+        ],
+        cashItems: [
+          { k: "CN-¥", v: "20.40万" },
+          { k: "US-$", v: "0" },
+          { k: "合计", v: "20.40万", strong: true },
+          { k: "CryptoCoin", v: "$2,900 (2.06万)" }
+        ],
+        supplement: {
+          type: "notes",
+          title: "原表备注与明细",
+          items: [
+            { label: "美股明细", text: "百胜中国 $465、FFIE $60.89；1股纪念仓：DIS $90.4、BAC $33.88、PARA $15.15（¥4,721）" },
+            { label: "理财明细", text: "平安证券 714 · 东财 1,217 · 天天宝 1,712.5 · 朝朝宝 434（合计 ¥4,077.5）" },
+            { label: "总资产", text: "股票+现金 ¥535,914；加 CryptoCoin ¥20,578 = ¥556,492（55.65万）" },
+            { label: "盈利偏差", text: "¥2,090（7.5%），可能是分期付款（魅族20Pro和小米14）导致收支没对上账" }
+          ]
+        },
+        gainers: [
+          { name: "中国中药", val: "+0.55万", num: 0.55, tag: "+23.8%" },
+          { name: "BAC", val: "+0.48万", num: 0.48, tag: "+18.2%" },
+          { name: "拼多多", val: "+0.39万", num: 0.39, tag: "+39.1%" },
+          { name: "小鹏汽车", val: "+0.35万", num: 0.35, tag: "+70.4%" },
+          { name: "DIS", val: "+0.17万", num: 0.17, tag: "+16.3%" },
+          { name: "PARA", val: "+0.16万", num: 0.16, tag: "+13.0%" }
+        ],
+        losers: [
+          { name: "FFIE", val: "-0.83万", num: 0.83, tag: "-97.2%" },
+          { name: "YANG", val: "-0.49万", num: 0.49, tag: "-17.1%" },
+          { name: "瑞士信贷", val: "-0.38万", num: 0.38, tag: "-76.5%" },
+          { name: "劲嘉股份", val: "-0.26万", num: 0.26, tag: "-8.4%" },
+          { name: "双汇发展", val: "-0.19万", num: 0.19, tag: "-3.0%" },
+          { name: "海康威视", val: "-0.02万", num: 0.02, tag: "-0.5%" }
+        ],
+        pnlSubtitle: "已清仓",
+        pnlFoot: "已清仓统计：盈利 +¥20,958 / 亏损 -¥21,601 / 累计 -¥643",
+        attribution: [
+          { k: "2022", v: "18.35万" },
+          { k: "收入结余", v: "+22.26万" },
+          { k: "其他(父母)", v: "+10.00万" },
+          { k: "实际盈利", v: "+2.98万", highlight: "up" },
+          { k: "2023", v: "53.59万", strong: true }
+        ],
+        accounts: [
+          { k: "A股", v: "+1.51万(2.8%)" },
+          { k: "港美", v: "+0.86万(1.6%)" },
+          { k: "理财", v: "+0.41万(0.8%)" },
+          { k: "整体", v: "+2.78万", strong: true }
+        ],
+        cashflow: [
+          { m: "01月", inc: 95939, exp: -7212, net: 88727, rent: null, note: "—", mask: "—" },
+          { m: "02月", inc: 23188, exp: -6182, net: 17006, rent: null, note: "—", mask: "—" },
+          { m: "03月", inc: 24171, exp: -8471, net: 15700, rent: null, note: "1100眼镜、460衣服", mask: "1100眼镜、460衣服" },
+          { m: "04月", inc: 22837, exp: -7520, net: 15317, rent: null, note: "—", mask: "—" },
+          { m: "05月", inc: 20608, exp: -8409, net: 12199, rent: null, note: "固态硬盘-628、徕芬吹风机-391", mask: "固态硬盘-628、吹风机-391" },
+          { m: "06月", inc: 23868, exp: -13978, net: 9890, rent: null, note: "火影T6A 5387、手柄478", mask: "笔记本5387、手柄478" },
+          { m: "07月", inc: 21954, exp: -7711, net: 14243, rent: null, note: "—", mask: "—" },
+          { m: "08月", inc: 21035, exp: -7518, net: 13517, rent: null, note: "眼镜-482", mask: "眼镜-482" },
+          { m: "09月", inc: 23714, exp: -9482, net: 14232, rent: null, note: "韶音耳机-1083", mask: "耳机-1083" },
+          { m: "10月", inc: 24118, exp: -12507, net: 11611, rent: null, note: "魅族20Pro -3499", mask: "手机 -3499" },
+          { m: "11月", inc: 17379, exp: -16498, net: 881, rent: null, note: "NikonZ30 -6300 文石Leaf3 -1527", mask: "相机 -6300 阅读器 -1527" },
+          { m: "12月", inc: 22093, exp: -12845, net: 9248, rent: null, note: "小米14 -4300", mask: "手机 -4300" }
+        ],
+        cfTotal: { inc: 340904, exp: -118333, net: 222571, rent: null },
+        cfAvg: { inc: 28409, exp: -9861, net: 18548, rent: null },
+        cfExtra: null
+      },
+
+      "2022": {
+        year: 2022,
+        date: "2022-12-31",
+        fx: { usd: "6.9000", hkd: "0.8800" },
+        kpi: {
+          asset: 18.35,
+          assetSub: "股票 6.94万 · 现金 11.41万",
+          stockRatio: 0.378,
+          posSub: "成本 7.49万 · 市值 6.94万（按成本39.6%）",
+          profit: 0.11,
+          ret: 0.0058,
+          profitSub: "整体 +¥1,095（A股 -¥54 · 港美 +¥1,149）",
+          cfNet: 173176,
+          cfInc: 297171,
+          cfExp: -123995,
+          saveRate: 0.583,
+          benchType: "index",
+          benchLabel: "同期指数",
+          hs300: -0.2163,
+          sp500: -0.1995
+        },
+        holdingsTotal: { cost: 7.49, mv: 6.94, pnlPct: -0.074, posCurr: 0.378 },
+        holdings: [
+          { mkt: "CN", name: "双汇发展", qty: "600", px: "29.59 → 25.93", cost: 1.78, mv: 1.56, pnl: -0.124, pos: 0.085 },
+          { mkt: "US", name: "空Ax3", qty: "142", px: "$12.25 → 11.67", cost: 1.22, mv: 1.14, pnl: -0.048, pos: 0.062 },
+          { mkt: "CN", name: "共创草坪", qty: "400", px: "22.34 → 23.20", cost: 0.89, mv: 0.93, pnl: 0.039, pos: 0.051 },
+          { mkt: "US", name: "美国银行", qty: "30", px: "$32.90 → 33.15", cost: 0.69, mv: 0.69, pnl: 0.008, pos: 0.037 },
+          { mkt: "US", name: "迪士尼", qty: "10", px: "$92.88 → 87.00", cost: 0.65, mv: 0.60, pnl: -0.063, pos: 0.033 },
+          { mkt: "US", name: "台积电", qty: "10", px: "$81.70 → 74.80", cost: 0.57, mv: 0.52, pnl: -0.084, pos: 0.028 },
+          { mkt: "US", name: "苹果", qty: "5", px: "$141.96 → 130.0", cost: 0.50, mv: 0.45, pnl: -0.084, pos: 0.024 },
+          { mkt: "HK", name: "卫龙", qty: "400", px: "HK$10.56 → 10.56", cost: 0.42, mv: 0.37, pnl: 0.000, pos: 0.020 },
+          { mkt: "CN", name: "海康威视", qty: "100", px: "40.00 → 34.68", cost: 0.40, mv: 0.35, pnl: -0.133, pos: 0.019 },
+          { mkt: "US", name: "Tesla", qty: "4", px: "$133.0 → 123.0", cost: 0.37, mv: 0.34, pnl: -0.075, pos: 0.018 }
+        ],
+        cashItems: [
+          { k: "CN-¥", v: "5.00万" },
+          { k: "US-$", v: "$9,162 (6.41万)" },
+          { k: "合计", v: "11.41万", strong: true },
+          { k: "占比", v: "62.2%" }
+        ],
+        supplement: {
+          type: "compact-note",
+          text: "按人民币计价，2022年转入 104,838 RMB，年末富途+中信结余 105,987 RMB；持仓盈亏合计 -¥4,473。"
+        },
+        gainers: [
+          { name: "分众传媒", val: "+¥2,693", num: 2693, tag: "" },
+          { name: "中国中药", val: "+HK$2,623", num: 2308, tag: "≈¥2,308" },
+          { name: "腾讯控股", val: "+HK$2,602", num: 2290, tag: "≈¥2,290" },
+          { name: "恒生互联", val: "+¥1,173", num: 1173, tag: "" },
+          { name: "中概互联159607", val: "+¥1,138", num: 1138, tag: "" },
+          { name: "恒生医疗", val: "+¥852", num: 852, tag: "" }
+        ],
+        losers: [
+          { name: "中概互联513050", val: "-¥7,945", num: 7945, tag: "" },
+          { name: "300ETF(1)", val: "-¥267", num: 267, tag: "" },
+          { name: "皖维高新", val: "-¥232", num: 232, tag: "" },
+          { name: "300ETF(2)", val: "-¥214", num: 214, tag: "" },
+          { name: "新能车ETF", val: "-¥151", num: 151, tag: "" },
+          { name: "证券ETF", val: "-¥144", num: 144, tag: "" }
+        ],
+        pnlSubtitle: "盈亏前 6",
+        pnlFoot: null,
+        attribution: [
+          { k: "收入结余", v: "+17.32万" },
+          { k: "整体盈亏", v: "+0.11万", highlight: "up" },
+          { k: "股票市值", v: "6.94万" },
+          { k: "现金", v: "11.41万" },
+          { k: "年末总计", v: "18.35万", strong: true }
+        ],
+        accounts: [
+          { k: "港美", v: "+¥1,149" },
+          { k: "A股", v: "-¥54" },
+          { k: "整体", v: "+¥1,095", strong: true }
+        ],
+        cashflow: [
+          { m: "01月", inc: 56498, exp: -13308, net: 43190, rent: null, note: "住房-6400，年终奖+3.8w", mask: "住房-6400，年终奖+3.8w" },
+          { m: "02月", inc: 25000, exp: -8006, net: 16994, rent: null, note: "—", mask: "—" },
+          { m: "03月", inc: 18467, exp: -8375, net: 10092, rent: null, note: "3-6月封控", mask: "3-6月封控" },
+          { m: "04月", inc: 20899, exp: -6865, net: 14034, rent: null, note: "借钱-2000", mask: "借钱-2000" },
+          { m: "05月", inc: 20312, exp: -6738, net: 13574, rent: null, note: "—", mask: "—" },
+          { m: "06月", inc: 24496, exp: -12478, net: 12018, rent: null, note: "爷爷奶奶手机-1843", mask: "手机-1843" },
+          { m: "07月", inc: 23595, exp: -16812, net: 6783, rent: null, note: "借钱-10000", mask: "借钱-10000" },
+          { m: "08月", inc: 18037, exp: -16713, net: 1324, rent: null, note: "打印机-1668、无人机-7952", mask: "打印机-1668、无人机-7952" },
+          { m: "09月", inc: 25190, exp: -7699, net: 17491, rent: null, note: "自行车-1388", mask: "自行车-1388" },
+          { m: "10月", inc: 25361, exp: -10020, net: 15341, rent: null, note: "中信国际银行卡-3700", mask: "银行卡-3700" },
+          { m: "11月", inc: 17166, exp: -10000, net: 7166, rent: null, note: "Xiaomi Civi1s -2560", mask: "手机 -2560" },
+          { m: "12月", inc: 22150, exp: -6981, net: 15169, rent: null, note: "—", mask: "—" }
+        ],
+        cfTotal: { inc: 297171, exp: -123995, net: 173176, rent: null },
+        cfAvg: { inc: 24764, exp: -10333, net: 14431, rent: null },
+        cfExtra: null
+      }
+    };
+
+    const getSortedYearKeys = () => Object.keys(DATA).sort((a, b) => Number(b) - Number(a));
+    const getSummaryList = () => {
+      const byYear = new Map(YEARS_SUMMARY.map(item => [Number(item.year), item]));
+      Object.keys(DATA).forEach(k => {
+        const y = Number(k);
+        if (!byYear.has(y)) {
+          const d = DATA[k];
+          const mv = d.holdingsTotal?.mv ?? 0;
+          const asset = d.kpi?.asset ?? 0;
+          byYear.set(y, {
+            year: y,
+            asset,
+            stock: mv,
+            cash: Number((asset - mv).toFixed(2)),
+            salary: Number(((d.kpi?.cfNet ?? 0) / 10000).toFixed(2)),
+            inc: Number(((d.kpi?.cfInc ?? 0) / 10000).toFixed(2)),
+            exp: Number((Math.abs(d.kpi?.cfExp ?? 0) / 10000).toFixed(2)),
+            saveRate: d.kpi?.saveRate ?? 0,
+            profit: d.kpi?.profit ?? 0,
+            ret: d.kpi?.ret ?? 0,
+            hs300: d.kpi?.hs300 ?? null,
+            sp500: d.kpi?.sp500 ?? null,
+            stockPos: d.kpi?.stockRatio ?? 0
+          });
+        }
+      });
+      return Array.from(byYear.values()).sort((a, b) => a.year - b.year);
+    };
+
+    const initHash = (window.location.hash || "").replace("#", "");
+    const yearKeysDesc = getSortedYearKeys();
+    const state = {
+      tab: [...yearKeysDesc, "overview"].includes(initHash) ? initHash : (yearKeysDesc[0] || "overview"),
+      intlColors: false,
+      maskName: false,
+      hideNote: false,
+      blurAmt: false
+    };
+
+    const fmtInt = (n) => n === null || n === undefined ? "—" : Math.round(n).toLocaleString("zh-CN");
+    const fmtPct = (v, sign = true, digits = 1) => {
+      if (v === null || v === undefined) return "—";
+      const s = sign && v > 0 ? "+" : "";
+      return s + (v * 100).toFixed(digits) + "%";
+    };
+    const fmtW = (v, sign = false) => {
+      if (v === null || v === undefined) return "—";
+      const s = sign && v > 0 ? "+" : "";
+      const hasHundredths = Math.abs(Math.round(v * 100) % 10) !== 0;
+      const decimals = Math.abs(v) >= 100 ? 1 : (hasHundredths || Math.abs(v) < 10 ? 2 : 1);
+      return s + v.toFixed(decimals) + "万";
+    };
+    const amtCls = () => state.blurAmt ? "blur-val" : "";
+    const pnlCls = (v) => v > 0 ? "up-color" : (v < 0 ? "down-color" : "text-[var(--muted-foreground)]");
+
+    function renderMiniTrendSVG(activeYear) {
+      const summary = getSummaryList();
+      const n = Math.max(1, summary.length);
+      const maxAsset = Math.max(100, ...summary.map(d => d.asset)) * 1.06;
+      const vbW = 390;
+      const pad = 12;
+      const slotW = (vbW - pad * 2) / n;
+      const barW = Math.min(44, Math.max(18, Math.round(slotW * 0.52)));
+      const fontSize = n > 6 ? 10 : 12;
+      const bars = summary.map((d, i) => {
+        const x = pad + i * slotW + (slotW - barW) / 2;
+        const cx = x + barW / 2;
+        const h = Math.max(10, Math.round((d.asset / maxAsset) * 58));
+        const y = 74 - h;
+        const isAct = d.year === activeYear;
+        const fill = isAct ? "var(--primary)" : "color-mix(in srgb, var(--chart-1) 38%, transparent)";
+        const textFill = isAct ? "var(--primary)" : "var(--muted-foreground)";
+        const retText = (d.ret >= 0 ? "+" : "") + (d.ret * 100).toFixed(d.ret >= 1 ? 0 : 1) + "%";
+        return `
+          <g>
+            <rect x="${x.toFixed(1)}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${fill}" />
+            <text x="${cx.toFixed(1)}" y="${y - 4}" text-anchor="middle" font-size="${fontSize}" font-weight="${isAct ? '700' : '500'}" fill="${textFill}" class="${amtCls()}">${d.asset >= 100 ? d.asset.toFixed(0) : d.asset.toFixed(1)}w</text>
+            <text x="${cx.toFixed(1)}" y="90" text-anchor="middle" font-size="${fontSize}" font-weight="${isAct ? '700' : '400'}" fill="${isAct ? 'var(--foreground)' : 'var(--muted-foreground)'}">${d.year}</text>
+            <text x="${cx.toFixed(1)}" y="104" text-anchor="middle" font-size="${fontSize}" fill="${isAct ? 'var(--primary)' : 'var(--muted-foreground)'}">${retText}</text>
+          </g>
+        `;
+      }).join("");
+      const firstY = summary[0]?.year ?? "";
+      const lastY = summary[summary.length - 1]?.year ?? "";
+
+      return `
+        <svg viewBox="0 0 390 110" class="w-full h-[96px] block" aria-label="${firstY}-${lastY} 历年资产">
+          <line x1="8" y1="74" x2="382" y2="74" stroke="var(--border)" stroke-width="1" />
+          ${bars}
+        </svg>
+      `;
+    }
+
+    function renderBenchCard(kpi) {
+      if (kpi.benchType === "index") {
+        return `
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] px-2.5 py-2 min-w-0 col-span-2 sm:col-span-1">
+            <div class="text-xs text-[var(--muted-foreground)]">${kpi.benchLabel}</div>
+            <div class="mt-1 space-y-0.5 text-xs tabular-nums">
+              <div class="flex items-center justify-between">
+                <span class="text-[var(--muted-foreground)]">沪深300</span>
+                <span class="font-bold text-sm ${pnlCls(kpi.hs300)}">${fmtPct(kpi.hs300, true, 2)}</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-[var(--muted-foreground)]">标普500</span>
+                <span class="font-bold text-sm ${pnlCls(kpi.sp500)}">${fmtPct(kpi.sp500, true, 2)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] px-2.5 py-2 min-w-0 col-span-2 sm:col-span-1">
+          <div class="text-xs text-[var(--muted-foreground)]">${kpi.benchLabel}</div>
+          <div class="text-lg font-bold tabular-nums leading-tight mt-0.5 up-color">${kpi.benchMain}</div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5 tabular-nums ${amtCls()}">${kpi.benchSub}</div>
+        </div>
+      `;
+    }
+
+    function renderSupplement(sup) {
+      if (!sup) return "";
+      if (sup.type === "installments") {
+        const rows = sup.rows.map(r => `
+          <tr class="border-t border-[var(--card-border)] row-stripe">
+            <td class="py-0.5 px-1.5 tabular-nums text-[var(--muted-foreground)]">${r.date}</td>
+            <td class="py-0.5 px-1.5 tabular-nums">${r.prog}</td>
+            <td class="py-0.5 px-1.5 text-right tabular-nums ${amtCls()}">${r.monthly}</td>
+            <td class="py-0.5 px-1.5 text-right tabular-nums text-[var(--muted-foreground)] ${amtCls()}">${r.price}</td>
+            <td class="py-0.5 px-1.5 text-right tabular-nums font-medium ${amtCls()}">${r.rem}</td>
+          </tr>
+        `).join("");
+        return `
+          <div class="mt-2 pt-2 border-t border-[var(--card-border)]">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-1">${sup.title}</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse">
+                <thead>
+                  <tr class="text-[var(--muted-foreground)] text-left">
+                    <th class="py-0.5 px-1.5 font-medium">购买日期</th>
+                    <th class="py-0.5 px-1.5 font-medium">剩余/总期</th>
+                    <th class="py-0.5 px-1.5 text-right font-medium">月供</th>
+                    <th class="py-0.5 px-1.5 text-right font-medium">总价</th>
+                    <th class="py-0.5 px-1.5 text-right font-medium">待还金额</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+      if (sup.type === "tags") {
+        const chips = sup.tags.map(t => `<span class="soft-pill px-1 py-0.5 rounded text-xs tabular-nums ${amtCls()}">${t}</span>`).join("");
+        return `
+          <div class="mt-1.5 pt-1.5 border-t border-[var(--card-border)]">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-1">${sup.title}</div>
+            <div class="flex flex-wrap gap-1">${chips}</div>
+          </div>
+        `;
+      }
+      if (sup.type === "notes") {
+        const list = sup.items.map(it => `
+          <div class="flex items-start gap-1.5 text-xs leading-snug">
+            <span class="shrink-0 font-semibold text-[var(--foreground)]">${it.label}：</span>
+            <span class="text-[var(--muted-foreground)] ${amtCls()}">${it.text}</span>
+          </div>
+        `).join("");
+        return `
+          <div class="mt-2 pt-2 border-t border-[var(--card-border)] space-y-1">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">${sup.title}</div>
+            ${list}
+          </div>
+        `;
+      }
+      if (sup.type === "compact-note") {
+        return `<div class="mt-1.5 pt-1.5 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)] leading-snug ${amtCls()}">${sup.text}</div>`;
+      }
+      return "";
+    }
+
+    function renderYear(yearKey) {
+      const d = DATA[yearKey];
+      const maxG = Math.max(...d.gainers.map(x => x.num), 1);
+      const maxL = Math.max(...d.losers.map(x => x.num), 1);
+
+      const holdingsRows = d.holdings.map(h => `
+        <tr class="border-t border-[var(--card-border)] row-stripe">
+          <td class="py-[3px] px-1.5"><span class="badge-mkt mkt-${h.mkt}">${h.mkt === 'OTHER' ? '其他' : h.mkt}</span></td>
+          <td class="py-[3px] px-1.5 font-medium whitespace-nowrap">${h.name}</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums text-[var(--muted-foreground)] whitespace-nowrap">${h.qty}</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums text-[var(--muted-foreground)] whitespace-nowrap">${h.px}</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums whitespace-nowrap ${amtCls()}">${h.cost.toFixed(h.cost >= 10 ? 1 : 2)}</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap ${amtCls()}">${h.mv.toFixed(h.mv >= 10 ? 1 : 2)}</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap ${pnlCls(h.pnl)}">${fmtPct(h.pnl)}</td>
+          <td class="py-[3px] px-1.5 text-right tabular-nums whitespace-nowrap">${(h.pos * 100).toFixed(1)}%</td>
+        </tr>
+      `).join("");
+
+      const cashChips = d.cashItems.map(c => `
+        <span class="soft-pill px-2 py-0.5 rounded text-xs tabular-nums ${c.strong ? 'font-semibold text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'}">
+          ${c.k} <strong class="${c.strong ? 'text-[var(--foreground)]' : ''} ${amtCls()}">${c.v}</strong>
+        </span>
+      `).join("");
+
+      const cfRows = d.cashflow.map(r => {
+        const noteText = state.hideNote ? "—" : (state.maskName ? r.mask : r.note);
+        return `
+          <tr class="border-t border-[var(--card-border)] row-stripe">
+            <td class="py-[2.5px] px-1.5 font-medium tabular-nums whitespace-nowrap text-[var(--muted-foreground)]">${r.m}</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap ${amtCls()}">${fmtInt(r.inc)}</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] ${amtCls()}">${fmtInt(r.exp)}</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums font-semibold whitespace-nowrap ${pnlCls(r.net)} ${amtCls()}">${r.net > 0 ? '+' : ''}${fmtInt(r.net)}</td>
+            <td class="py-[2.5px] px-1.5 text-right tabular-nums whitespace-nowrap text-[var(--muted-foreground)] pr-3 ${amtCls()}">${r.rent ? fmtInt(r.rent) : '—'}</td>
+            <td class="py-[2.5px] px-1.5 text-[var(--muted-foreground)] max-w-[260px] truncate">${noteText}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const gainRows = d.gainers.map(g => {
+        const w = Math.max(8, Math.round((g.num / maxG) * 100));
+        return `
+          <div class="flex items-center justify-between gap-2 text-xs py-[2px]">
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+              <span class="font-medium truncate">${g.name}</span>
+              ${g.tag ? `<span class="text-[var(--muted-foreground)] shrink-0 tabular-nums">${g.tag}</span>` : ''}
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="w-12 h-1.5 rounded-full overflow-hidden bg-[var(--border)]">
+                <div class="h-full up-bar rounded-full" style="width:${w}%"></div>
+              </div>
+              <span class="font-semibold tabular-nums up-color w-[64px] text-right ${amtCls()}">${g.val}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const lossRows = d.losers.map(l => {
+        const w = Math.max(8, Math.round((l.num / maxL) * 100));
+        return `
+          <div class="flex items-center justify-between gap-2 text-xs py-[2px]">
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+              <span class="font-medium truncate">${l.name}</span>
+              ${l.tag ? `<span class="text-[var(--muted-foreground)] shrink-0 tabular-nums">${l.tag}</span>` : ''}
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="w-12 h-1.5 rounded-full overflow-hidden bg-[var(--border)]">
+                <div class="h-full down-bar rounded-full" style="width:${w}%"></div>
+              </div>
+              <span class="font-semibold tabular-nums down-color w-[64px] text-right ${amtCls()}">${l.val}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const attrHtml = d.attribution.map((a, idx) => `
+        <div class="flex items-center gap-1">
+          <div class="soft-pill px-2 py-0.5 rounded text-xs">
+            <span class="text-[var(--muted-foreground)]">${a.k}</span>
+            <span class="ml-1 font-semibold tabular-nums ${a.highlight === 'up' ? 'up-color' : ''} ${amtCls()}">${a.v}</span>
+          </div>
+          ${idx < d.attribution.length - 1 ? '<span class="text-[var(--muted-foreground)] text-xs">→</span>' : ''}
+        </div>
+      `).join("");
+
+      const acctHtml = d.accounts.map(a => `
+        <span class="soft-pill px-2 py-0.5 rounded text-xs tabular-nums ${a.strong ? 'font-semibold' : ''}">
+          <span class="text-[var(--muted-foreground)]">${a.k}</span>
+          <span class="ml-1 ${a.v.startsWith('-') ? 'down-color' : 'up-color'} ${amtCls()}">${a.v}</span>
+        </span>
+      `).join("");
+
+      const stockBarPct = Math.min(100, Math.max(0, Math.round(d.kpi.stockRatio * 100)));
+
+      return `
+        <!-- Header Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold tabular-nums">${d.year}</span>
+            <h1 class="text-base font-bold tracking-tight truncate">${d.year} 年度资产负债与收支表</h1>
+            <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${d.date}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)] tabular-nums">
+            <span class="soft-pill px-2 py-0.5 rounded">USD/CNY ${d.fx.usd}</span>
+            <span class="soft-pill px-2 py-0.5 rounded">HKD/CNY ${d.fx.hkd}</span>
+            <span>资产：万 RMB · 收支：元 RMB</span>
+          </div>
+        </div>
+
+        <!-- Row 1: 5 Unified KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] px-2.5 py-2 min-w-0">
+            <div class="text-xs text-[var(--muted-foreground)]">年末净资产（股票+现金）</div>
+            <div class="text-lg font-bold tabular-nums leading-tight mt-0.5 ${amtCls()}">${fmtW(d.kpi.asset)}</div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5 tabular-nums ${amtCls()}">${d.kpi.assetSub}</div>
+          </div>
+
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] px-2.5 py-2 min-w-0">
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span>股票市值仓位</span>
+              <span class="tabular-nums font-semibold text-[var(--foreground)]">${(d.kpi.stockRatio * 100).toFixed(1)}%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--border)] overflow-hidden my-1.5">
+              <div class="h-full rounded-full" style="width:${stockBarPct}%; background: var(--primary);"></div>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate tabular-nums ${amtCls()}">${d.kpi.posSub}</div>
+          </div>
+
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] px-2.5 py-2 min-w-0">
+            <div class="text-xs text-[var(--muted-foreground)]">年度投资收益 / 收益率</div>
+            <div class="flex items-baseline gap-1.5 mt-0.5">
+              <span class="text-lg font-bold tabular-nums leading-tight up-color ${amtCls()}">${fmtW(d.kpi.profit, true)}</span>
+              <span class="px-1.5 py-0 rounded text-xs font-bold tabular-nums up-bg up-color">${fmtPct(d.kpi.ret)}</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5 tabular-nums ${amtCls()}">${d.kpi.profitSub}</div>
+          </div>
+
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] px-2.5 py-2 min-w-0">
+            <div class="text-xs text-[var(--muted-foreground)]">年度收支结余（结余率 ${(d.kpi.saveRate * 100).toFixed(1)}%）</div>
+            <div class="text-lg font-bold tabular-nums leading-tight mt-0.5 ${amtCls()}">+${(d.kpi.cfNet / 10000).toFixed(2)}万</div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5 tabular-nums ${amtCls()}">收 ${(d.kpi.cfInc / 10000).toFixed(1)}万 · 支 ${Math.abs(d.kpi.cfExp / 10000).toFixed(1)}万</div>
+          </div>
+
+          ${renderBenchCard(d.kpi)}
+        </div>
+
+        <!-- Row 2: Left Holdings + Right Monthly Cashflow -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch">
+          <!-- Left 6 cols: Portfolio & Cash -->
+          <div class="lg:col-span-6 rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2.5 flex flex-col justify-between min-w-0">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <h2 class="text-xs font-bold tracking-wide">一、资产负债与年末持仓</h2>
+                <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${d.holdings.length} 项 · 单位：万</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse">
+                  <thead>
+                    <tr class="text-[var(--muted-foreground)] border-b border-[var(--border)]">
+                      <th class="py-1 px-1.5 text-left font-medium">市场</th>
+                      <th class="py-1 px-1.5 text-left font-medium">标的</th>
+                      <th class="py-1 px-1.5 text-right font-medium">数量</th>
+                      <th class="py-1 px-1.5 text-right font-medium">成本→现价</th>
+                      <th class="py-1 px-1.5 text-right font-medium">投入</th>
+                      <th class="py-1 px-1.5 text-right font-medium">市值</th>
+                      <th class="py-1 px-1.5 text-right font-medium">盈亏%</th>
+                      <th class="py-1 px-1.5 text-right font-medium">仓位</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${holdingsRows}
+                  </tbody>
+                  <tfoot>
+                    <tr class="border-t-2 border-[var(--border)] font-semibold">
+                      <td class="py-1 px-1.5" colspan="4">持仓小计</td>
+                      <td class="py-1 px-1.5 text-right tabular-nums ${amtCls()}">${d.holdingsTotal.cost.toFixed(d.holdingsTotal.cost >= 10 ? 1 : 2)}</td>
+                      <td class="py-1 px-1.5 text-right tabular-nums ${amtCls()}">${d.holdingsTotal.mv.toFixed(d.holdingsTotal.mv >= 10 ? 1 : 2)}</td>
+                      <td class="py-1 px-1.5 text-right tabular-nums ${pnlCls(d.holdingsTotal.pnlPct)}">${fmtPct(d.holdingsTotal.pnlPct)}</td>
+                      <td class="py-1 px-1.5 text-right tabular-nums">${(d.holdingsTotal.posCurr * 100).toFixed(1)}%</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+
+              <!-- Cash Strip -->
+              <div class="mt-2 pt-1.5 border-t border-[var(--card-border)] flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-semibold text-[var(--muted-foreground)] mr-0.5">现金：</span>
+                ${cashChips}
+              </div>
+            </div>
+
+            ${renderSupplement(d.supplement)}
+          </div>
+
+          <!-- Right 6 cols: Monthly Cashflow -->
+          <div class="lg:col-span-6 rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2.5 flex flex-col justify-between min-w-0">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <h2 class="text-xs font-bold tracking-wide">二、月度收支</h2>
+                <span class="text-xs text-[var(--muted-foreground)]">单位：元 RMB</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse">
+                  <thead>
+                    <tr class="text-[var(--muted-foreground)] border-b border-[var(--border)]">
+                      <th class="py-1 px-1.5 text-left font-medium">月份</th>
+                      <th class="py-1 px-1.5 text-right font-medium">收入</th>
+                      <th class="py-1 px-1.5 text-right font-medium">支出</th>
+                      <th class="py-1 px-1.5 text-right font-medium">结余</th>
+                      <th class="py-1 px-1.5 text-right font-medium pr-3">房租</th>
+                      <th class="py-1 px-1.5 text-left font-medium">备注</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${cfRows}
+                  </tbody>
+                  <tfoot>
+                    <tr class="border-t-2 border-[var(--border)] font-bold">
+                      <td class="py-1 px-1.5 whitespace-nowrap">合计</td>
+                      <td class="py-1 px-1.5 text-right tabular-nums ${amtCls()}">${fmtInt(d.cfTotal.inc)}</td>
+                      <td class="py-1 px-1.5 text-right tabular-nums ${amtCls()}">${fmtInt(d.cfTotal.exp)}</td>
+                      <td class="py-1 px-1.5 text-right tabular-nums up-color ${amtCls()}">+${fmtInt(d.cfTotal.net)}</td>
+                      <td class="py-1 px-1.5 text-right tabular-nums pr-3 ${amtCls()}">${d.cfTotal.rent ? fmtInt(d.cfTotal.rent) : '—'}</td>
+                      <td class="py-1 px-1.5 font-normal text-[var(--muted-foreground)] tabular-nums">结余率 ${(d.kpi.saveRate * 100).toFixed(1)}%</td>
+                    </tr>
+                    <tr class="border-t border-[var(--card-border)] text-[var(--muted-foreground)]">
+                      <td class="py-0.5 px-1.5 whitespace-nowrap">月均</td>
+                      <td class="py-0.5 px-1.5 text-right tabular-nums ${amtCls()}">${fmtInt(d.cfAvg.inc)}</td>
+                      <td class="py-0.5 px-1.5 text-right tabular-nums ${amtCls()}">${fmtInt(d.cfAvg.exp)}</td>
+                      <td class="py-0.5 px-1.5 text-right tabular-nums font-medium ${amtCls()}">+${fmtInt(d.cfAvg.net)}</td>
+                      <td class="py-0.5 px-1.5 text-right tabular-nums pr-3 ${amtCls()}">${d.cfAvg.rent ? fmtInt(d.cfAvg.rent) : '—'}</td>
+                      <td class="py-0.5 px-1.5"></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+            ${d.cfExtra ? `<div class="mt-1.5 pt-1.5 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)] tabular-nums ${amtCls()}">${d.cfExtra}</div>` : ''}
+          </div>
+        </div>
+
+        <!-- Row 3: Left PnL Top/Bottom + Right Attribution & 4-Year Data -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch">
+          <!-- Left 6 cols: Top Gainers & Losers -->
+          <div class="lg:col-span-6 rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2.5 flex flex-col justify-between min-w-0">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <h2 class="text-xs font-bold tracking-wide">三、年度盈亏排行</h2>
+                <span class="text-xs text-[var(--muted-foreground)]">${d.pnlSubtitle}</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold up-color pb-1 mb-1 border-b border-[var(--card-border)]">盈利</div>
+                  ${gainRows}
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold down-color pb-1 mb-1 border-b border-[var(--card-border)]">亏损</div>
+                  ${lossRows}
+                </div>
+              </div>
+            </div>
+            ${d.pnlFoot ? `<div class="mt-2 pt-1.5 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)] tabular-nums ${amtCls()}">${d.pnlFoot}</div>` : ''}
+          </div>
+
+          <!-- Right 6 cols: Attribution + Accounts + 4-Year Trend -->
+          <div class="lg:col-span-6 rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2.5 flex flex-col justify-between min-w-0">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <h2 class="text-xs font-bold tracking-wide">四、资产变动与历年数据</h2>
+                <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${(() => { const s = getSummaryList(); return s.length ? `${s[0].year}–${s[s.length - 1].year}` : ''; })()}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1">${attrHtml}</div>
+              ${d.attrNote ? `<div class="text-xs text-[var(--muted-foreground)]">${d.attrNote}</div>` : ''}
+              <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                <span class="text-xs text-[var(--muted-foreground)] font-medium">分市场/账户：</span>
+                ${acctHtml}
+              </div>
+            </div>
+            <div class="mt-1.5 pt-1 border-t border-[var(--card-border)]">
+              ${renderMiniTrendSVG(d.year)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const TICKER_ALIASES = {
+      "腾讯控股": "腾讯"
+    };
+
+    function toPnlWan(item) {
+      if (!item || typeof item.num !== "number") return 0;
+      const valStr = String(item.val || "");
+      return valStr.includes("万") ? item.num : item.num / 10000;
+    }
+
+    function computeMergedPnlRankings() {
+      const summary = getSummaryList();
+      const beginAssetByYear = new Map();
+      summary.forEach((s, idx) => {
+        const begin = idx > 0 ? summary[idx - 1].asset : s.asset;
+        beginAssetByYear.set(Number(s.year), begin);
+      });
+
+      const merged = new Map();
+      const yearKeysAsc = Object.keys(DATA).sort((a, b) => Number(a) - Number(b));
+
+      yearKeysAsc.forEach(yk => {
+        const y = Number(yk);
+        const d = DATA[yk];
+        const beginAsset = beginAssetByYear.get(y) || d.kpi?.asset || 1;
+
+        const addEntry = (item, sign) => {
+          const rawName = (item.name || "").trim();
+          const name = TICKER_ALIASES[rawName] || rawName;
+          const pnlWan = sign * toPnlWan(item);
+          const pct = beginAsset > 0 ? pnlWan / beginAsset : 0;
+
+          if (!merged.has(name)) {
+            merged.set(name, { name, totalPnlWan: 0, totalPct: 0, details: [] });
+          }
+          const rec = merged.get(name);
+          rec.totalPnlWan += pnlWan;
+          rec.totalPct += pct;
+          rec.details.push({ year: y, pnlWan, pct, beginAsset });
+        };
+
+        (d.gainers || []).forEach(g => addEntry(g, 1));
+        (d.losers || []).forEach(l => addEntry(l, -1));
+      });
+
+      const all = Array.from(merged.values());
+      const topGainers = all
+        .filter(x => x.totalPnlWan > 0)
+        .sort((a, b) => b.totalPnlWan - a.totalPnlWan)
+        .slice(0, 10);
+      const topLosers = all
+        .filter(x => x.totalPnlWan < 0)
+        .sort((a, b) => a.totalPnlWan - b.totalPnlWan)
+        .slice(0, 10);
+
+      return {
+        topGainers,
+        topLosers,
+        firstYear: summary[0]?.year,
+        firstYearAsset: summary[0]?.asset
+      };
+    }
+
+    function renderOverview() {
+      const summary = getSummaryList();
+      const nYears = summary.length;
+      const first = summary[0] || { year: "", asset: 0, stockPos: 0 };
+      const latest = summary[nYears - 1] || first;
+      const yearKeys = Object.keys(DATA);
+      const avgHoldings = yearKeys.reduce((sum, y) => sum + DATA[y].holdings.length, 0) / Math.max(1, yearKeys.length);
+
+      const totalProfit = summary.reduce((s, d) => s + d.profit, 0);
+      const twr = summary.reduce((acc, d) => acc * (1 + d.ret), 1) - 1;
+      const totalInc = summary.reduce((s, d) => s + d.inc, 0);
+      const totalNet = summary.reduce((s, d) => s + (d.inc - d.exp), 0);
+      const totalSaveRate = totalInc > 0 ? totalNet / totalInc : 0;
+      const mult = first.asset > 0 ? (latest.asset / first.asset).toFixed(2) : "—";
+
+      const rows = summary.map(d => `
+        <tr class="border-t border-[var(--card-border)] row-stripe">
+          <td class="py-1.5 px-2 font-bold tabular-nums">${d.year}</td>
+          <td class="py-1.5 px-2 text-right tabular-nums font-bold ${amtCls()}">${d.asset.toFixed(d.asset >= 100 ? 1 : 2)}万</td>
+          <td class="py-1.5 px-2 text-right tabular-nums ${amtCls()}">${d.stock.toFixed(d.stock >= 10 ? 1 : 2)}万</td>
+          <td class="py-1.5 px-2 text-right tabular-nums text-[var(--muted-foreground)] ${amtCls()}">${d.cash.toFixed(2)}万</td>
+          <td class="py-1.5 px-2 text-right tabular-nums">${(d.stockPos * 100).toFixed(1)}%</td>
+          <td class="py-1.5 px-2 text-right tabular-nums ${amtCls()}">${d.inc.toFixed(1)}万</td>
+          <td class="py-1.5 px-2 text-right tabular-nums text-[var(--muted-foreground)] ${amtCls()}">${d.exp.toFixed(1)}万</td>
+          <td class="py-1.5 px-2 text-right tabular-nums">${(d.saveRate * 100).toFixed(1)}%</td>
+          <td class="py-1.5 px-2 text-right tabular-nums font-semibold ${pnlCls(d.profit)} ${amtCls()}">${d.profit > 0 ? '+' : ''}${d.profit.toFixed(Math.abs(d.profit) >= 10 ? 1 : 2)}万</td>
+          <td class="py-1.5 px-2 text-right tabular-nums font-bold ${pnlCls(d.ret)}">${fmtPct(d.ret)}</td>
+          <td class="py-1.5 px-2 text-right tabular-nums ${d.hs300 === null ? 'text-[var(--muted-foreground)]' : pnlCls(d.hs300)}">${d.hs300 === null ? '—' : fmtPct(d.hs300)}</td>
+          <td class="py-1.5 px-2 text-right tabular-nums ${d.sp500 === null ? 'text-[var(--muted-foreground)]' : pnlCls(d.sp500)}">${d.sp500 === null ? '—' : fmtPct(d.sp500)}</td>
+        </tr>
+      `).join("");
+
+      const padX = 24;
+      const slotW = (560 - padX * 2) / Math.max(1, nYears);
+      const assetBarW = Math.min(58, Math.max(24, Math.round(slotW * 0.48)));
+      const maxVal = Math.max(50, ...summary.map(d => Math.max(d.asset, d.stock))) * 1.08;
+      const assetBars = summary.map((d, i) => {
+        const x = padX + i * slotW + (slotW - assetBarW) / 2;
+        const cx = x + assetBarW / 2;
+        const totalH = Math.max(12, Math.round((d.asset / maxVal) * 145));
+        const stockH = Math.min(totalH, Math.max(4, Math.round((d.stock / maxVal) * 145)));
+        const cashH = Math.max(0, totalH - stockH);
+        const yStock = 175 - stockH;
+        const yCash = yStock - cashH;
+        const topY = Math.min(yStock, yCash);
+        const fs = nYears > 6 ? 10 : 12;
+        return `
+          <g>
+            ${cashH > 0 ? `<rect x="${x.toFixed(1)}" y="${yCash}" width="${assetBarW}" height="${cashH}" rx="3" fill="color-mix(in srgb, var(--chart-2) 55%, transparent)" />` : ''}
+            <rect x="${x.toFixed(1)}" y="${yStock}" width="${assetBarW}" height="${stockH}" rx="3" fill="var(--primary)" />
+            <text x="${cx.toFixed(1)}" y="${topY - 7}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="var(--foreground)" class="${amtCls()}">${d.asset.toFixed(1)}万</text>
+            <text x="${cx.toFixed(1)}" y="194" text-anchor="middle" font-size="${fs}" font-weight="600" fill="var(--foreground)">${d.year}</text>
+            <text x="${cx.toFixed(1)}" y="210" text-anchor="middle" font-size="${fs}" fill="var(--muted-foreground)">仓位 ${(d.stockPos * 100).toFixed(0)}%</text>
+          </g>
+        `;
+      }).join("");
+
+      const cfSubW = Math.min(26, Math.max(12, Math.round(slotW * 0.22)));
+      const cfGap = 4;
+      const cfGroupW = cfSubW * 2 + cfGap;
+      const maxV = Math.max(10, ...summary.map(d => Math.max(d.inc, d.exp))) * 1.12;
+      const cfBars = summary.map((d, i) => {
+        const x = padX + i * slotW + (slotW - cfGroupW) / 2;
+        const cx = x + cfGroupW / 2;
+        const hInc = Math.round((d.inc / maxV) * 140);
+        const hExp = Math.round((d.exp / maxV) * 140);
+        const fs = nYears > 6 ? 10 : 12;
+        return `
+          <g>
+            <rect x="${x.toFixed(1)}" y="${175 - hInc}" width="${cfSubW}" height="${hInc}" rx="3" fill="var(--chart-1)" />
+            <rect x="${(x + cfSubW + cfGap).toFixed(1)}" y="${175 - hExp}" width="${cfSubW}" height="${hExp}" rx="3" fill="var(--chart-4)" />
+            <text x="${(x + cfSubW / 2).toFixed(1)}" y="${175 - hInc - 5}" text-anchor="middle" font-size="${fs}" fill="var(--foreground)" class="${amtCls()}">${d.inc.toFixed(0)}</text>
+            <text x="${(x + cfSubW + cfGap + cfSubW / 2).toFixed(1)}" y="${175 - hExp - 5}" text-anchor="middle" font-size="${fs}" fill="var(--muted-foreground)" class="${amtCls()}">${d.exp.toFixed(0)}</text>
+            <text x="${cx.toFixed(1)}" y="194" text-anchor="middle" font-size="${fs}" font-weight="600" fill="var(--foreground)">${d.year}</text>
+            <text x="${cx.toFixed(1)}" y="210" text-anchor="middle" font-size="${fs}" fill="var(--muted-foreground)">结余 ${(d.saveRate * 100).toFixed(0)}%</text>
+          </g>
+        `;
+      }).join("");
+
+      const { topGainers, topLosers, firstYear, firstYearAsset } = computeMergedPnlRankings();
+      const maxGainAbs = Math.max(...topGainers.map(x => Math.abs(x.totalPnlWan)), 0.01);
+      const maxLossAbs = Math.max(...topLosers.map(x => Math.abs(x.totalPnlWan)), 0.01);
+
+      const renderRankList = (items, maxAbs, isGain) => {
+        if (!items.length) {
+          return `<div class="text-xs text-[var(--muted-foreground)] py-2">暂无数据</div>`;
+        }
+        return items.map((item, idx) => {
+          const w = Math.max(8, Math.round((Math.abs(item.totalPnlWan) / maxAbs) * 100));
+          const yrsLabel = Array.from(new Set(item.details.map(d => String(d.year).slice(-2)))).join("·");
+          const tip = item.details
+            .map(d => `${d.year}: ${fmtW(d.pnlWan, true)} (${fmtPct(d.pct, true, 1)} / 年初${d.beginAsset}万)`)
+            .join(" | ");
+          const barCls = isGain ? "up-bar" : "down-bar";
+          const txtCls = isGain ? "up-color" : "down-color";
+          return `
+            <div class="flex items-center justify-between gap-2 text-xs py-[3px] border-t border-[var(--card-border)] first:border-t-0" title="${tip}">
+              <div class="flex items-center gap-1.5 min-w-0 flex-1">
+                <span class="w-4 text-[var(--muted-foreground)] tabular-nums shrink-0">${idx + 1}.</span>
+                <span class="font-medium truncate">${item.name}</span>
+                <span class="soft-pill px-1 py-0 rounded text-[11px] text-[var(--muted-foreground)] tabular-nums shrink-0">${yrsLabel}</span>
+                <span class="tabular-nums shrink-0 ${item.totalPct >= 0 ? 'up-color' : 'down-color'}">${fmtPct(item.totalPct, true, 1)}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <div class="w-14 h-1.5 rounded-full overflow-hidden bg-[var(--border)]">
+                  <div class="h-full ${barCls} rounded-full" style="width:${w}%"></div>
+                </div>
+                <span class="font-semibold tabular-nums ${txtCls} w-[68px] text-right ${amtCls()}">${fmtW(item.totalPnlWan, true)}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      };
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">${first.year}–${latest.year}</span>
+            <h1 class="text-base font-bold tracking-tight">汇总</h1>
+          </div>
+          <span class="text-xs text-[var(--muted-foreground)] tabular-nums">单位：万 RMB</span>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2.5">
+            <div class="text-xs text-[var(--muted-foreground)]">${latest.year} 年末净资产</div>
+            <div class="text-xl font-bold tabular-nums mt-0.5 ${amtCls()}">${fmtW(latest.asset)}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular-nums">${first.year} 年末 ${fmtW(first.asset)}（${mult}×）</div>
+          </div>
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2.5">
+            <div class="text-xs text-[var(--muted-foreground)]">${nYears} 年累计投资收益</div>
+            <div class="text-xl font-bold tabular-nums mt-0.5 ${pnlCls(totalProfit)} ${amtCls()}">${fmtW(totalProfit, true)}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular-nums">时间加权累计 ${fmtPct(twr)}</div>
+          </div>
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2.5">
+            <div class="text-xs text-[var(--muted-foreground)]">${nYears} 年总收入 / 总结余</div>
+            <div class="text-xl font-bold tabular-nums mt-0.5 ${amtCls()}">${totalInc.toFixed(1)}万 / ${totalNet.toFixed(1)}万</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular-nums">综合结余率 ${(totalSaveRate * 100).toFixed(1)}%</div>
+          </div>
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2.5">
+            <div class="text-xs text-[var(--muted-foreground)]">股票仓位（${first.year} → ${latest.year}）</div>
+            <div class="text-xl font-bold tabular-nums mt-0.5">${(first.stockPos * 100).toFixed(1)}% → ${(latest.stockPos * 100).toFixed(1)}%</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular-nums">平均持仓数量 ${avgHoldings.toFixed(1)} 项</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2.5">
+            <div class="flex items-center justify-between mb-1">
+              <h2 class="text-xs font-bold">年末资产构成（单位：万）</h2>
+              <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)]">
+                <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm" style="background:var(--primary)"></span>股票</span>
+                <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm" style="background:color-mix(in srgb, var(--chart-2) 55%, transparent)"></span>现金</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 560 220" class="w-full h-[200px] block">
+              <line x1="20" y1="175" x2="540" y2="175" stroke="var(--border)" stroke-width="1" />
+              ${assetBars}
+            </svg>
+          </div>
+
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2.5">
+            <div class="flex items-center justify-between mb-1">
+              <h2 class="text-xs font-bold">年度收支（单位：万）</h2>
+              <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)]">
+                <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm" style="background:var(--chart-1)"></span>收入</span>
+                <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm" style="background:var(--chart-4)"></span>支出</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 560 220" class="w-full h-[200px] block">
+              <line x1="20" y1="175" x2="540" y2="175" stroke="var(--border)" stroke-width="1" />
+              ${cfBars}
+            </svg>
+          </div>
+        </div>
+
+        <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <h2 class="text-xs font-bold">历年数据汇总</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="text-[var(--muted-foreground)] border-b border-[var(--border)]">
+                  <th class="py-1 px-2 text-left font-medium">年份</th>
+                  <th class="py-1 px-2 text-right font-medium">年末净资产</th>
+                  <th class="py-1 px-2 text-right font-medium">股票市值</th>
+                  <th class="py-1 px-2 text-right font-medium">现金</th>
+                  <th class="py-1 px-2 text-right font-medium">股票仓位</th>
+                  <th class="py-1 px-2 text-right font-medium">收入</th>
+                  <th class="py-1 px-2 text-right font-medium">支出</th>
+                  <th class="py-1 px-2 text-right font-medium">结余率</th>
+                  <th class="py-1 px-2 text-right font-medium">投资收益</th>
+                  <th class="py-1 px-2 text-right font-medium">收益率</th>
+                  <th class="py-1 px-2 text-right font-medium">沪深300</th>
+                  <th class="py-1 px-2 text-right font-medium">标普500</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h2 class="text-xs font-bold">累计标的盈亏排行（跨年合并 · 盈利前 10 / 亏损前 10）</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">标注：持有年份 · 占当年年初资产%累计 · 累计盈亏（悬停看分年明细）</span>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center justify-between text-xs font-semibold up-color pb-1 mb-1 border-b border-[var(--card-border)]">
+                <span>盈利前 10</span>
+                <span class="text-[var(--muted-foreground)] font-normal">占年初资产% / 累计盈利</span>
+              </div>
+              ${renderRankList(topGainers, maxGainAbs, true)}
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center justify-between text-xs font-semibold down-color pb-1 mb-1 border-b border-[var(--card-border)]">
+                <span>亏损前 10</span>
+                <span class="text-[var(--muted-foreground)] font-normal">占年初资产% / 累计亏损</span>
+              </div>
+              ${renderRankList(topLosers, maxLossAbs, false)}
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] px-2.5 py-2 text-xs text-[var(--muted-foreground)] space-y-1 leading-relaxed">
+          <div class="font-semibold text-[var(--foreground)]">Tips · 跨年盈亏排行与百分比计算规则</div>
+          <div>1. <strong>同标的跨年合并</strong>：不同年份出现的同一标的（如 2024 与 2025 年的中矿资源、2023 与 2025 年的拼多多、2022 与 2023 年的中国中药、2022 年腾讯控股与 2024 年腾讯）先统一换算为「万 RMB」后代数相加，再按净盈亏正负分别取盈利前 10 与亏损前 10。</div>
+          <div>2. <strong>占当年年初资产百分比</strong>：单年标的按「当年盈亏 ÷ 当年年初净资产」计算；跨年持有同一标的则<strong>先分别计算各年「当年盈亏 ÷ 当年年初净资产」，再将各年百分比直接相加</strong>（如 2023 盈利 +0.39 万 / 18.35 万 = +2.1%，2025 亏损 -2.30 万 / 86.50 万 = -2.7%，合并标注为 -0.5%）。</div>
+          <div>3. <strong>年初资产取值与数据范围</strong>：各年年初净资产取上一年年末净资产（${firstYear} 年无上一年数据，暂以 ${firstYear} 年末净资产 ${firstYearAsset} 万作为基数）；统计样本来源于各年度已录入的「年度盈亏排行」明细。</div>
+        </div>
+      `;
+    }
+
+    function renderTabs() {
+      const years = getSortedYearKeys();
+      const yearBtns = years.map(y => `
+        <button data-tab="${y}" class="tab-btn px-3 py-1 rounded-md text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-colors cursor-pointer">${y} 年</button>
+      `).join("");
+      document.getElementById("year-tabs").innerHTML = `
+        ${yearBtns}
+        <span class="mx-1 h-4 w-px bg-[var(--border)]"></span>
+        <button data-tab="overview" class="tab-btn px-3 py-1 rounded-md text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-colors cursor-pointer">汇总</button>
+      `;
+    }
+
+    function render() {
+      const summary = getSummaryList();
+      if (summary.length) {
+        document.title = `${summary[0].year}–${summary[summary.length - 1].year} 年度个人资产负债与收支表`;
+      }
+
+      document.body.classList.toggle("intl-colors", state.intlColors);
+      document.getElementById("btn-color").textContent = state.intlColors ? "绿涨红跌" : "红涨绿跌";
+      document.getElementById("btn-mask-name").textContent = `人名脱敏：${state.maskName ? '开' : '关'}`;
+      document.getElementById("btn-hide-note").textContent = `收支备注：${state.hideNote ? '隐' : '显'}`;
+      document.getElementById("btn-blur-amt").textContent = `金额打码：${state.blurAmt ? '开' : '关'}`;
+
+      renderTabs();
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === state.tab;
+        btn.className = active
+          ? "tab-btn px-3 py-1 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors cursor-pointer"
+          : "tab-btn px-3 py-1 rounded-md text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-colors cursor-pointer";
+      });
+
+      const sheet = document.getElementById("report-sheet");
+      sheet.innerHTML = state.tab === "overview" ? renderOverview() : renderYear(state.tab);
+    }
+
+    document.getElementById("year-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      state.tab = btn.dataset.tab;
+      render();
+    });
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      document.getElementById("btn-theme").textContent = isDark ? "深色模式" : "浅色模式";
+    });
+    document.getElementById("btn-color").addEventListener("click", () => { state.intlColors = !state.intlColors; render(); });
+    document.getElementById("btn-mask-name").addEventListener("click", () => { state.maskName = !state.maskName; render(); });
+    document.getElementById("btn-hide-note").addEventListener("click", () => { state.hideNote = !state.hideNote; render(); });
+    document.getElementById("btn-blur-amt").addEventListener("click", () => { state.blurAmt = !state.blurAmt; render(); });
+    document.getElementById("btn-print").addEventListener("click", () => window.print());
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("clean") === "1") {
+      document.querySelector(".no-print")?.classList.add("hidden");
+    }
+    render();
+  </script>
+
+
+</body></html>
