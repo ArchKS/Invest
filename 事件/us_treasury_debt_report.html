@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美国存量国债结构全景与 1–5 年逐年拆解报告（2026年底）</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js" async></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page-shell { max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    .header-box {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .pill { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); }
+    .page-title { margin: 0 0 6px 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; color: var(--foreground); }
+    .muted { color: var(--muted-foreground); }
+    .top-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .pill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col { grid-template-columns: 1fr; }
+      .pill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      body { padding: 12px; }
+      .kpi-grid, .pill-grid { grid-template-columns: 1fr; }
+    }
+
+    .card-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .card-box-flush { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .kpi-label { font-size: 12px; color: var(--muted-foreground); }
+    .kpi-val { font-size: 20px; font-weight: 700; margin: 4px 0; font-variant-numeric: tabular-nums; color: var(--foreground); }
+    .kpi-sub { font-size: 12px; color: var(--muted-foreground); }
+
+    .part-divider {
+      display: flex; align-items: center; gap: 12px; padding-top: 8px;
+    }
+    .part-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; border: 1px solid var(--border); white-space: nowrap;
+    }
+    .part-line { flex: 1; height: 1px; background: var(--border); }
+
+    .section-wrap { display: flex; flex-direction: column; gap: 16px; }
+    .section-hidden { display: none !important; }
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .section-title { margin: 0; font-size: 16px; font-weight: 600; color: var(--foreground); }
+    .section-sub { margin: 2px 0 0 0; font-size: 12px; color: var(--muted-foreground); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 500;
+      cursor: pointer; border: 1px solid var(--border); transition: all 0.15s ease;
+    }
+    .tab-btn-active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    .tab-btn-idle { background: var(--card); color: var(--muted-foreground); border-color: var(--border); }
+    .tab-btn-idle:hover { color: var(--foreground); border-color: var(--foreground); }
+
+    .legend-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+      font-size: 12px; color: var(--muted-foreground); padding: 10px 0 12px 0; border-top: 1px solid var(--card-border);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch-sq { width: 11px; height: 11px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+    .swatch-dot { width: 11px; height: 11px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+    .swatch-dash { width: 16px; height: 0; border-top: 2px dashed var(--muted-foreground); display: inline-block; }
+
+    .scroll-x { width: 100%; overflow-x: auto; }
+    .svg-wrap { min-width: 680px; width: 100%; }
+
+    .banner {
+      margin-top: 12px; border-radius: 10px; border: 1px solid var(--border); padding: 12px 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px;
+    }
+    .banner-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .stat-chip { padding: 4px 10px; border-radius: 6px; background: var(--card); border: 1px solid var(--border); }
+    .jump-btn {
+      padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+      background: var(--primary); color: var(--primary-foreground); border: none; font-family: inherit;
+    }
+    .jump-btn:hover { opacity: 0.9; }
+
+    .detail-box {
+      margin-top: 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--content); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .detail-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .seg-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); font-size: 12px;
+    }
+
+    .table-head-bar { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    table.data-table { width: 100%; min-width: 860px; border-collapse: collapse; text-align: left; }
+    table.data-table th {
+      padding: 12px 14px; font-size: 12px; font-weight: 600; color: var(--muted-foreground);
+      border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 13px 14px; font-size: 13px; vertical-align: top;
+      border-bottom: 1px solid var(--card-border);
+    }
+    table.data-table tbody tr { cursor: pointer; transition: background 0.15s ease; }
+    table.data-table tbody tr:hover { background: var(--content); }
+    table.data-table tbody tr.row-active { background: color-mix(in srgb, var(--primary) 11%, transparent); }
+
+    .num { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .progress-track { width: 64px; height: 6px; border-radius: 999px; background: var(--card-border); overflow: hidden; margin-left: auto; margin-top: 6px; }
+    .progress-fill { height: 100%; border-radius: 999px; }
+    .orig-chip {
+      display: inline-block; margin: 0 6px 5px 0; padding: 2px 7px; border-radius: 5px; font-size: 12px;
+      background: var(--content); border: 1px solid var(--card-border);
+    }
+    .spread-tag { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 4px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); }
+
+    .tint-1 { background: color-mix(in srgb, var(--chart-1) 12%, transparent); border-color: color-mix(in srgb, var(--chart-1) 35%, transparent); }
+    .tint-warn { background: color-mix(in srgb, var(--warning) 12%, transparent); border-color: color-mix(in srgb, var(--warning) 35%, transparent); }
+    .tint-err { background: color-mix(in srgb, var(--error) 12%, transparent); border-color: color-mix(in srgb, var(--error) 35%, transparent); }
+    .bar-group, .col-hit { cursor: pointer; }
+    .footnote { font-size: 12px; color: var(--muted-foreground); line-height: 1.65; padding: 0 4px 12px 4px; }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- Unified Header -->
+    <header class="header-box">
+      <div style="min-width: 0; flex: 1;">
+        <div class="badge-row">
+          <span class="pill tint-1">U.S. Treasury · MSPD Table 3 逐笔官方汇总</span>
+          <span class="muted" style="font-size: 12px;">存量基准：2026-11-30 · 官方均息：2026-10-31 · 市场新发收益率：2026-12 初</span>
+        </div>
+        <h1 class="page-title">美国存量国债结构全景与 1–5 年逐年拆解报告</h1>
+        <p class="muted" style="margin: 0; font-size: 13px;">
+          联邦总债务 <strong style="color: var(--foreground);">40.91 万亿美元</strong>（可流通国债 <strong style="color: var(--foreground);">32.49 万亿 · 79.4%</strong>），下含全景期限/品种视图与 1–5 年核心重定价区逐年拆解。
+        </p>
+      </div>
+      <div class="top-controls">
+        <button id="view-all" type="button" class="tab-btn tab-btn-active">完整报告（全部展开）</button>
+        <button id="view-p1" type="button" class="tab-btn tab-btn-idle">仅看全景结构</button>
+        <button id="view-p2" type="button" class="tab-btn tab-btn-idle">仅看 1–5 年深拆</button>
+        <button id="theme-toggle" type="button" class="tab-btn tab-btn-idle" style="display:none;">切换深/浅色</button>
+      </div>
+    </header>
+
+    <!-- Global KPI Strip -->
+    <section class="kpi-grid">
+      <div class="card-box">
+        <div class="kpi-label">可流通存量国债</div>
+        <div class="kpi-val">32.49 万亿</div>
+        <div class="kpi-sub">另含政府内部/非流通 8.42 万亿</div>
+      </div>
+      <div class="card-box">
+        <div class="kpi-label">未来 5 年集中到期</div>
+        <div class="kpi-val" style="color: var(--error);">68.7%（22.33 万亿）</div>
+        <div class="kpi-sub">1年内 11.21 万亿 · 1–5年 11.13 万亿</div>
+      </div>
+      <div class="card-box">
+        <div class="kpi-label">存量综合均息 / 1–5年名义</div>
+        <div class="kpi-val" style="color: var(--chart-1);">3.57% / 3.33%</div>
+        <div class="kpi-sub">1–5年含 2.23 万亿 &lt;2% 疫情老债</div>
+      </div>
+      <div class="card-box">
+        <div class="kpi-label">当前新发长债收益率</div>
+        <div class="kpi-val" style="color: var(--warning);">4.8% – 5.4%</div>
+        <div class="kpi-sub">借新还旧利差 +1.2% ~ +2.0%</div>
+      </div>
+    </section>
+
+    <!-- ==================== PART 1: OVERVIEW ==================== -->
+    <div id="part-1" class="section-wrap">
+      <div class="part-divider">
+        <span class="part-badge tint-1">第一部分 · 全景结构（32.49 万亿美元可流通美债）</span>
+        <div class="part-line"></div>
+      </div>
+
+      <section class="card-box">
+        <div class="section-head">
+          <div>
+            <h2 id="p1-chart-title" class="section-title">按剩余到期期限分布：存量规模、流通比例 vs 存量/新发利率</h2>
+            <p class="section-sub">点击或悬停任意柱体，下方明细表自动高亮联动；选中“1 – 5 年”可直接下钻至第二部分</p>
+          </div>
+          <div class="btn-row">
+            <button id="p1-btn-maturity" type="button" class="tab-btn tab-btn-active">按剩余期限（到期年份）</button>
+            <button id="p1-btn-instrument" type="button" class="tab-btn tab-btn-idle">按国债品种（官方口径）</button>
+          </div>
+        </div>
+
+        <div class="legend-bar">
+          <span class="legend-item"><span class="swatch-sq" style="background: var(--chart-1);"></span>下层柱体：存量规模与流通比例</span>
+          <span class="legend-item"><span class="swatch-dot" style="background: var(--card); border: 2.5px solid var(--chart-2);"></span>上层实线：存量名义均息（剔除 TIPS 固定票息）</span>
+          <span class="legend-item"><span class="swatch-dot" style="background: var(--error);"></span>上层红线：当前新发替代利率中枢（%）</span>
+          <span class="legend-item"><span class="swatch-dash"></span>官方全部可流通均值 3.57%</span>
+        </div>
+
+        <div class="scroll-x">
+          <div id="p1-svg-host" class="svg-wrap"></div>
+        </div>
+
+        <div id="p1-banner" class="banner tint-warn"></div>
+      </section>
+
+      <section class="card-box-flush">
+        <div class="table-head-bar">
+          <div>
+            <h2 id="p1-table-title" class="section-title">可流通美债完整期限结构与利率明细表</h2>
+            <p class="section-sub">涵盖：债务结构期限 · 流通比例 · 对应到期年份 · 存量规模 · 主要债种构成 · 存量债务利率与新发对比</p>
+          </div>
+          <span class="muted" style="font-size: 12px; font-family: ui-monospace, monospace;">合计：100% · 32.49 万亿美元</span>
+        </div>
+        <div class="scroll-x">
+          <table class="data-table">
+            <thead><tr id="p1-table-head"></tr></thead>
+            <tbody id="p1-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PART 2: 1-5Y DEEP DIVE ==================== -->
+    <div id="part-2" class="section-wrap">
+      <div class="part-divider">
+        <span class="part-badge tint-err">第二部分 · 1–5 年核心重定价区逐年拆解（11.13 万亿美元 · 占全流通 34.25%）</span>
+        <div class="part-line"></div>
+      </div>
+
+      <section class="card-box">
+        <div class="section-head">
+          <div>
+            <h2 id="p2-chart-title" class="section-title">1–5 年逐年利率利差 vs 存量规模堆叠（按利率分层）</h2>
+            <p class="section-sub">按 1–2 年、2–3 年、3–4 年、4–5 年精确汇总；点击或悬停任意年份列查看代表性超低息 CUSIP</p>
+          </div>
+          <div class="btn-row">
+            <button id="p2-btn-rate" type="button" class="tab-btn tab-btn-active">按利率分层堆叠（看 &lt;2% 低息老债）</button>
+            <button id="p2-btn-orig" type="button" class="tab-btn tab-btn-idle">按首发品种堆叠（看 2Y–10Y 来源）</button>
+          </div>
+        </div>
+
+        <div id="p2-legend" class="legend-bar"></div>
+
+        <div class="scroll-x">
+          <div id="p2-svg-host" class="svg-wrap"></div>
+        </div>
+
+        <div id="p2-detail-panel" class="detail-box"></div>
+      </section>
+
+      <section class="card-box-flush">
+        <div class="table-head-bar">
+          <div>
+            <h2 class="section-title">1–5 年存量美债逐年精确明细表（2027.12 – 2031.11）</h2>
+            <p class="section-sub">点击任意行与上方图表联动；“名义均息”为剔除 TIPS 固定票息后的固息/浮息加权利率</p>
+          </div>
+          <span class="muted" style="font-size: 12px; font-family: ui-monospace, monospace;">小计：11.13 万亿 · 其中 &lt;2% 老债 2.23 万亿 (20.1%)</span>
+        </div>
+        <div class="scroll-x">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>细分期限 / 到期窗口</th>
+                <th style="text-align:right;">占比（全流通 / 1–5年）</th>
+                <th style="text-align:right;">存量规模</th>
+                <th>首发品种与发行年份构成</th>
+                <th style="text-align:right;">&lt;2% 超低息老债</th>
+                <th style="text-align:right;">存量利率 / 新发利差</th>
+              </tr>
+            </thead>
+            <tbody id="p2-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="two-col">
+        <div class="card-box">
+          <div style="font-size: 12px; font-weight: 700; color: var(--chart-1); margin-bottom: 6px;">结构洞见 1 · 为什么 1–5 年存量呈“前高后低”？</div>
+          <p class="muted" style="margin: 0; font-size: 12px; line-height: 1.65;">
+            当前 1–2 年（<strong style="color: var(--foreground);">3.82 万亿</strong>）远高于 3–4 年（<strong style="color: var(--foreground);">2.16 万亿</strong>），并非 2030–2031 年真的轻松，而是<strong style="color: var(--foreground);">发行时间差（阶梯效应）</strong>：2028 年已装满全部 2Y/3Y/5Y/7Y/10Y 与 2Y FRN；而 2029–2031 年尚未计入 2027–2029 年还将持续新发的 2 年期（约 0.83 万亿/年）与 3 年期（约 0.70 万亿/年）新债，届时后两年的实际到期墙还会大幅增厚。
+          </p>
+        </div>
+        <div class="card-box">
+          <div style="font-size: 12px; font-weight: 700; color: var(--error); margin-bottom: 6px;">结构洞见 2 · 2020–2021 零利率老债的“两波重定价冲击”</div>
+          <p class="muted" style="margin: 0; font-size: 12px; line-height: 1.65;">
+            1–5 年段内共有 <strong style="color: var(--foreground);">2.23 万亿</strong> 票息低于 2% 的疫情老债，形成两波低息换高息冲击：第一波在 <strong style="color: var(--foreground);">2028 年</strong>（2020–2021 年发的 7,730 亿 7 年期老债，均息仅 <strong style="color: var(--foreground);">1.12%</strong>）；第二波在 <strong style="color: var(--foreground);">2030–2031 年</strong>（2020–2021 年发的 1.04 万亿 10 年期老债，均息仅 <strong style="color: var(--foreground);">0.86%–1.35%</strong>，最低单只仅 0.625%），按当前约 4.85% 滚续，单笔利息成本直接翻 3.5 到 7 倍。
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Unified Footnote -->
+    <footer class="footnote">
+      <strong style="color: var(--foreground);">数据来源与口径说明：</strong>
+      ① 全部规模、期限分布、首发品种、利率分层及代表性 CUSIP 均直接汇总自美国财政部官方 API《Monthly Statement of the Public Debt (MSPD) — Table 3 Marketable Securities》（基准日 2026-11-30，全流通 32.494 万亿美元）；
+      ② 分品种官方均值取自 U.S. Treasury Fiscal Data（2026-10-31：可流通总均值 3.570%、T-Bills 4.014%、T-Notes 3.399%、T-Bonds 3.483%、FRNs 4.170%、TIPS 基础票息 1.227%）；
+      ③ 浮息债 (FRN) 按官方均值 4.17% 计入名义利率；TIPS 固定票息不含随 CPI 上调的本金通胀补偿（叠加通胀后实际综合成本约 5%）；新发替代利率取 2026 年 12 月初二级市场美债收益率曲线（2Y 4.79%、3Y 4.81%、5Y 4.85%、10Y 5.01%、30Y 5.37%）。
+    </footer>
+  </div>
+
+  <script>
+    // External browser fallback theme + optional Light/Dark toggle (dormant inside host viewer)
+    let externalDark = false;
+    (function setupExternalTheme() {
+      const LIGHT = {
+        '--background': '#f8fafc', '--content': '#f1f5f9', '--card': '#ffffff',
+        '--border': '#e2e8f0', '--card-border': '#e2e8f0',
+        '--foreground': '#0f172a', '--muted-foreground': '#475569',
+        '--primary': '#2563eb', '--primary-foreground': '#ffffff',
+        '--chart-1': '#2563eb', '--chart-2': '#0d9488', '--chart-3': '#6366f1',
+        '--chart-4': '#8b5cf6', '--chart-5': '#0891b2', '--chart-6': '#4f46e5',
+        '--success': '#16a34a', '--warning': '#d97706', '--error': '#dc2626'
+      };
+      const DARK = {
+        '--background': '#0b1120', '--content': '#111827', '--card': '#151e31',
+        '--border': '#263248', '--card-border': '#1f2a3e',
+        '--foreground': '#f1f5f9', '--muted-foreground': '#94a3b8',
+        '--primary': '#3b82f6', '--primary-foreground': '#ffffff',
+        '--chart-1': '#3b82f6', '--chart-2': '#2dd4bf', '--chart-3': '#818cf8',
+        '--chart-4': '#a78bfa', '--chart-5': '#22d3ee', '--chart-6': '#6366f1',
+        '--success': '#22c55e', '--warning': '#f59e0b', '--error': '#f87171'
+      };
+      const hasHostTheme = getComputedStyle(document.documentElement).getPropertyValue('--background').trim() !== '';
+      if (!hasHostTheme) {
+        const mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+        externalDark = Boolean(mq && mq.matches);
+        const btn = document.getElementById('theme-toggle');
+        const apply = () => {
+          const palette = externalDark ? DARK : LIGHT;
+          Object.entries(palette).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+          btn.textContent = externalDark ? '切浅色' : '切深色';
+        };
+        btn.style.display = 'inline-block';
+        apply();
+        btn.addEventListener('click', () => { externalDark = !externalDark; apply(); renderAll(); });
+        if (mq && mq.addEventListener) {
+          mq.addEventListener('change', (e) => { externalDark = e.matches; apply(); renderAll(); });
+        }
+      }
+    })();
+
+    // ==================== PART 1 DATA ====================
+    const P1_MATURITY = [
+      {
+        id: 'm1', term: '1 年以内', tag: '高频滚动', share: 34.5, years: '2026.12 – 2027.11', amount: 11.21,
+        structure: '全部 7.61 万亿短期国库券 (T-Bills，近一年刚借) + 1.91 万亿 2023–25 年借的 2Y/3Y/FRN + 0.60 万亿 2019–20 年低息 7Y 老债 (0.77%) + 其余 5Y/10Y/TIPS',
+        existingRate: 3.62, existingRateNote: '含 TIPS 全口径票息 3.56%（T-Bills 官方均值 4.01%）',
+        newRate: 4.15, newRateRange: '3.9% – 4.8%',
+        risk: '对美联储政策利率最敏感，85% 为近三年高利率期新借短债，未来 12 个月滚动超 11 万亿。',
+        colorVar: '--chart-1'
+      },
+      {
+        id: 'm2', term: '1 – 5 年', tag: '核心重定价区', share: 34.3, years: '2027.12 – 2031.11', amount: 11.13,
+        structure: '中期国债 (T-Notes) 绝对主力 + 0.33 万亿 FRN + 0.93 万亿 TIPS；集中包含 2.23 万亿 2020–2021 年零利率时代发行的 7Y/10Y 超低息老债 (<2%)',
+        existingRate: 3.33, existingRateNote: '含 TIPS 全口径票息 3.16%（2020 年 10Y 均息仅 0.86%）',
+        newRate: 4.85, newRateRange: '4.79% – 4.85%',
+        risk: '存量与新发利差达 +1.52%，2028 与 2030–31 两波疫情低息老债到期是利息跳升主推手。',
+        colorVar: '--chart-3', canDrill: true
+      },
+      {
+        id: 'm3', term: '5 – 10 年', tag: '高息新债占比高', share: 13.2, years: '2031.12 – 2036.11', amount: 4.28,
+        structure: '2022–2026 年加息周期内发行的 7–10 年期 T-Notes 为主，叠加少量早年发行的 30 年期长债与 10 年期 TIPS',
+        existingRate: 4.00, existingRateNote: '含 TIPS 全口径票息 3.65%（近四年高息新发居多）',
+        newRate: 4.96, newRateRange: '4.91% – 5.01%',
+        risk: '该段存量均息已升至 4.00%，但当前新发 10 年期收益率已站上 5.0%。',
+        colorVar: '--chart-4'
+      },
+      {
+        id: 'm4', term: '10 – 20 年', tag: '久期缓冲垫', share: 9.2, years: '2036.12 – 2046.11', amount: 2.99,
+        structure: '20 年期 T-Bonds + 2007–2016 年发行的 30 年期 T-Bonds 剩余部分 + 长期 TIPS',
+        existingRate: 3.42, existingRateNote: '含 TIPS 全口径票息 3.25%（2010 年代中低息长债为主）',
+        newRate: 5.25, newRateRange: '5.0% – 5.42%',
+        risk: '短期无再融资压力，但当前新发 20 年期收益率已达 ~5.42%。',
+        colorVar: '--chart-5'
+      },
+      {
+        id: 'm5', term: '20 年以上', tag: '超长锁息', share: 8.9, years: '2046.12 – 2056.11', amount: 2.89,
+        structure: '20 年与 30 年期 T-Bonds 主力 + 30 年期 TIPS（含 2020–2021 年以 1.2%–2.3% 锁定至 2050 年后的超低息长债）',
+        existingRate: 3.33, existingRateNote: '含 TIPS 全口径票息 3.16%（疫情低息超长债大幅压低均值）',
+        newRate: 5.37, newRateRange: '5.37% – 5.42%',
+        risk: '虽然存量锁息最稳，但当下新发 30 年期成本高达 5.37%（利差超 2%）。',
+        colorVar: '--chart-6'
+      }
+    ];
+
+    const P1_INSTRUMENT = [
+      {
+        id: 'i1', term: '短期国库券 (T-Bills)', tag: '4周–1年', share: 23.4, years: '2026.12 – 2027.11', amount: 7.61,
+        structure: '零息贴现短债（4/8/13/17/26/52 周），占比高于 TBAC 历史建议的 15%–20% 舒适区',
+        existingRate: 4.01, existingRateNote: '官方精确均值 4.014%', newRate: 4.00, newRateRange: '3.8% – 4.1%',
+        risk: '几周到数月即重定价一次，直接传导美联储政策利率。', colorVar: '--chart-1'
+      },
+      {
+        id: 'i2', term: '中期国债 (T-Notes)', tag: '2–10年', share: 50.5, years: '2026.12 – 2036.11', amount: 16.42,
+        structure: '可流通美债半壁江山（2/3/5/7/10 年期固定附息债），包含大量 2020–2021 年低息旧债',
+        existingRate: 3.40, existingRateNote: '官方精确均值 3.399%', newRate: 4.88, newRateRange: '4.79% – 5.01%',
+        risk: '体量最大且存量与新发倒挂近 1.5%，再融资成本上行主战场。', colorVar: '--chart-3'
+      },
+      {
+        id: 'i3', term: '长期国债 (T-Bonds)', tag: '20–30年', share: 17.2, years: '2027 – 2056', amount: 5.59,
+        structure: '20 年与 30 年期固定附息超长期国债，用于拉长整体债务久期',
+        existingRate: 3.48, existingRateNote: '官方精确均值 3.483%', newRate: 5.39, newRateRange: '5.37% – 5.42%',
+        risk: '新发利率比存量高出近 1.9 个百分点，长端供给敏感度高。', colorVar: '--chart-5'
+      },
+      {
+        id: 'i4', term: '通胀保值债 (TIPS)', tag: '5/10/30年', share: 6.7, years: '2027 – 2056', amount: 2.19,
+        structure: '本金随美国 CPI 同比上调，财政部另付固定基础票息；高通胀期真实偿债成本大增',
+        existingRate: 1.23, existingRateNote: '官方基础票息 1.227%（未含 CPI 本金上调）', newRate: 5.00, newRateRange: '实际利率 ~2.9% + 通胀预期 ~2.1%',
+        risk: '名义基础票息看似很低，叠加 3.7%–3.8% 通胀后实际综合成本约 5%。', colorVar: '--chart-4'
+      },
+      {
+        id: 'i5', term: '浮息债 (FRNs)', tag: '2年期浮息', share: 2.1, years: '2027 – 2028', amount: 0.68,
+        structure: '锚定 13 周国库券拍卖利率每周重置，季度付息',
+        existingRate: 4.17, existingRateNote: '官方精确均值 4.170%', newRate: 4.15, newRateRange: '锚定 13 周 T-Bill + 利差',
+        risk: '规模最小，但利率几乎零延迟跟随短端利率波动。', colorVar: '--chart-6'
+      }
+    ];
+
+    // ==================== PART 2 DATA ====================
+    const P2_YEARS = [
+      {
+        id: 'y1', label: '1 – 2 年', window: '2027.12 – 2028.11',
+        amount: 3.823, shareTotal: 11.76, share15: 34.4,
+        nominalRate: 3.27, allCouponRate: 3.16, newRate: 4.79,
+        low2Amt: 0.773, low2Pct: 20.2,
+        summary: '到期体量最大的一年（占 1–5 年段超三分之一），已装满 2Y/3Y/5Y/7Y/10Y 全谱系债券，叠加 2020–2021 年发行的 7,730 亿 7 年期超低息老债集中到期。',
+        examples: [
+          'CUSIP 91282CBJ9 · 2021-02 发行的 7年期 · 票息 0.750% · 规模 698 亿美元（2028-01 到期）',
+          'CUSIP 91282CCR0 · 2021-08 发行的 7年期 · 票息 1.000% · 规模 651 亿美元（2028-07 到期）'
+        ],
+        origBreakdown: [
+          { name: '3年期 (2024–25)', amt: 0.789, rate: '3.81%' },
+          { name: '2年期 (2025–26)', amt: 0.776, rate: '4.03%' },
+          { name: '7年期 (2020–21低息)', amt: 0.773, rate: '1.12%', highlight: true },
+          { name: '5年期 (2023)', amt: 0.586, rate: '3.96%' },
+          { name: '2Y浮息 FRN (2026)', amt: 0.329, rate: '~4.17%' },
+          { name: '10年期 (2018)', amt: 0.295, rate: '2.91%' },
+          { name: 'TIPS', amt: 0.252, rate: '1.56%基息' },
+          { name: '30Y老债 (1998)', amt: 0.023, rate: '5.38%' }
+        ],
+        rateStacks: { lt2: 0.773, r2_35: 0.507, r35_45: 1.683, ge45: 0.280, FRN: 0.329, TIPS: 0.252 },
+        origStacks: { n10: 0.295, n7: 0.773, n5: 0.586, n3: 0.789, n2: 0.776, other: 0.604 }
+      },
+      {
+        id: 'y2', label: '2 – 3 年', window: '2028.12 – 2029.11',
+        amount: 2.891, shareTotal: 8.90, share15: 26.0,
+        nominalRate: 3.46, allCouponRate: 3.31, newRate: 4.81,
+        low2Amt: 0.425, low2Pct: 14.7,
+        summary: '本段内存量票息相对较高的一年（名义均息 3.46%），主要由 2023–2026 年发行的 3Y/5Y 中高息债主导，但仍夹杂 2019 年 10Y 和 2021–22 年 7Y 低息债；未来还将被 2027 年新发的 2Y 债增厚。',
+        examples: [
+          'CUSIP 912828YB0 · 2019-08 发行的 10年期 · 票息 1.625% · 规模 926 亿美元（2029-08 到期）',
+          'CUSIP 912828YS3 · 2019-11 发行的 10年期 · 票息 1.750% · 规模 886 亿美元（2029-11 到期）'
+        ],
+        origBreakdown: [
+          { name: '5年期 (2023–24)', amt: 0.814, rate: '4.09%' },
+          { name: '3年期 (2025–26)', amt: 0.787, rate: '4.00%' },
+          { name: '7年期 (2021–22)', amt: 0.587, rate: '2.45%', highlight: true },
+          { name: '10年期 (2019)', amt: 0.346, rate: '2.07%', highlight: true },
+          { name: 'TIPS', amt: 0.258, rate: '1.70%基息' },
+          { name: '2年期 (2026年末)', amt: 0.076, rate: '4.62%' },
+          { name: '30Y老债 (1999)', amt: 0.023, rate: '5.68%' }
+        ],
+        rateStacks: { lt2: 0.425, r2_35: 0.438, r35_45: 1.399, ge45: 0.371, FRN: 0, TIPS: 0.258 },
+        origStacks: { n10: 0.346, n7: 0.587, n5: 0.814, n3: 0.787, n2: 0.076, other: 0.281 }
+      },
+      {
+        id: 'y3', label: '3 – 4 年', window: '2029.12 – 2030.11',
+        amount: 2.159, shareTotal: 6.65, share15: 19.4,
+        nominalRate: 3.22, allCouponRate: 2.97, newRate: 4.85,
+        low2Amt: 0.463, low2Pct: 21.4,
+        summary: '四个年份里存量票息最低的一年（全口径仅 2.97%，剔除 TIPS 3.22%），重定价利差高达 +1.63%！原因正是 2020 年零利率大放水期发行的 4,630 亿 10 年期国债（均息 0.86%）集中到期。',
+        examples: [
+          'CUSIP 912828ZQ6 · 2020-05 发行的 10年期 · 票息 0.625% · 规模 1,096 亿美元（2030-05 到期）',
+          'CUSIP 91282CAE1 · 2020-08 发行的 10年期 · 票息 0.625% · 规模 1,324 亿美元（2030-08 到期）'
+        ],
+        origBreakdown: [
+          { name: '5年期 (2024–25)', amt: 0.900, rate: '3.89%' },
+          { name: '7年期 (2022–23)', amt: 0.560, rate: '4.00%' },
+          { name: '10年期 (2020零利率!)', amt: 0.463, rate: '0.86%', highlight: true },
+          { name: 'TIPS (含2020年10Y)', amt: 0.219, rate: '0.75%基息' },
+          { name: '30Y老债 (2000)', amt: 0.017, rate: '6.25%' }
+        ],
+        rateStacks: { lt2: 0.463, r2_35: 0, r35_45: 1.386, ge45: 0.091, FRN: 0, TIPS: 0.219 },
+        origStacks: { n10: 0.463, n7: 0.560, n5: 0.900, n3: 0, n2: 0, other: 0.236 }
+      },
+      {
+        id: 'y4', label: '4 – 5 年', window: '2030.12 – 2031.11',
+        amount: 2.255, shareTotal: 6.94, share15: 20.3,
+        nominalRate: 3.38, allCouponRate: 3.15, newRate: 4.85,
+        low2Amt: 0.574, low2Pct: 25.4,
+        summary: '超低息老债占比最高的一年（25.4%！），2021 年发行的 5,740 亿 10 年期疫情国债（均息仅 1.35%，单只均超 1,400 亿）与 1,130 亿 0.12% 票息 10Y TIPS 扎堆到期。',
+        examples: [
+          'CUSIP 91282CBL4 · 2021-02 发行的 10年期 · 票息 1.125% · 规模 1,401 亿美元（2031-02 到期）',
+          'CUSIP 91282CDJ7 · 2021-11 发行的 10年期 · 票息 1.375% · 规模 1,446 亿美元（2031-11 到期）'
+        ],
+        origBreakdown: [
+          { name: '5年期 (2025–26)', amt: 0.940, rate: '4.17%' },
+          { name: '10年期 (2021低息天量!)', amt: 0.574, rate: '1.35%', highlight: true },
+          { name: '7年期 (2024)', amt: 0.527, rate: '4.12%' },
+          { name: 'TIPS (含2021年10Y)', amt: 0.198, rate: '0.74%基息' },
+          { name: '30Y老债 (2001)', amt: 0.016, rate: '5.38%' }
+        ],
+        rateStacks: { lt2: 0.574, r2_35: 0, r35_45: 1.142, ge45: 0.341, FRN: 0, TIPS: 0.198 },
+        origStacks: { n10: 0.574, n7: 0.527, n5: 0.940, n3: 0, n2: 0, other: 0.214 }
+      }
+    ];
+
+    const P2_RATE_SERIES = [
+      { key: 'lt2', label: '<2.0% 疫情超低息老债', colorVar: '--error' },
+      { key: 'r2_35', label: '2.0% – 3.5% 中低息老债', colorVar: '--warning' },
+      { key: 'r35_45', label: '3.5% – 4.5% 中高息债', colorVar: '--chart-1' },
+      { key: 'ge45', label: '≥4.5% 高息新债', colorVar: '--chart-5' },
+      { key: 'FRN', label: 'FRN 浮息债 (~4.17%)', colorVar: '--chart-3' },
+      { key: 'TIPS', label: 'TIPS 通胀保值债', colorVar: '--chart-4' }
+    ];
+
+    const P2_ORIG_SERIES = [
+      { key: 'n10', label: '10年期 (2018–21发行)', colorVar: '--error' },
+      { key: 'n7', label: '7年期 (2020–24发行)', colorVar: '--warning' },
+      { key: 'n5', label: '5年期 (2023–26发行)', colorVar: '--chart-1' },
+      { key: 'n3', label: '3年期 (2024–26发行)', colorVar: '--chart-2' },
+      { key: 'n2', label: '2年期 (2025–26发行)', colorVar: '--chart-5' },
+      { key: 'other', label: 'FRN / TIPS / 30Y老债', colorVar: '--chart-4' }
+    ];
+
+    // State
+    let pageView = 'all'; // 'all' | 'p1' | 'p2'
+    let p1Mode = 'maturity'; // 'maturity' | 'instrument'
+    let p1Idx = 1;
+    let p2Mode = 'rate'; // 'rate' | 'orig'
+    let p2Idx = 2;
+
+    function setPageView(v) {
+      pageView = v;
+      document.getElementById('part-1').classList.toggle('section-hidden', v === 'p2');
+      document.getElementById('part-2').classList.toggle('section-hidden', v === 'p1');
+      document.getElementById('view-all').className = `tab-btn ${v === 'all' ? 'tab-btn-active' : 'tab-btn-idle'}`;
+      document.getElementById('view-p1').className = `tab-btn ${v === 'p1' ? 'tab-btn-active' : 'tab-btn-idle'}`;
+      document.getElementById('view-p2').className = `tab-btn ${v === 'p2' ? 'tab-btn-active' : 'tab-btn-idle'}`;
+    }
+
+    function jumpToPart2() {
+      if (pageView === 'p1') setPageView('all');
+      document.getElementById('part-2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ==================== RENDER PART 1 ====================
+    function renderPart1() {
+      const data = p1Mode === 'maturity' ? P1_MATURITY : P1_INSTRUMENT;
+      if (p1Idx >= data.length) p1Idx = 0;
+
+      document.getElementById('p1-btn-maturity').className = `tab-btn ${p1Mode === 'maturity' ? 'tab-btn-active' : 'tab-btn-idle'}`;
+      document.getElementById('p1-btn-instrument').className = `tab-btn ${p1Mode === 'instrument' ? 'tab-btn-active' : 'tab-btn-idle'}`;
+      document.getElementById('p1-chart-title').textContent = p1Mode === 'maturity'
+        ? '按剩余到期期限分布：存量规模、流通比例 vs 存量/新发利率'
+        : '按国债发行品种分布（官方精确口径）：规模、占比 vs 官方存量/新发利率';
+      document.getElementById('p1-table-title').textContent = p1Mode === 'maturity'
+        ? '可流通美债完整期限结构与利率明细表（按剩余到期期限）'
+        : '可流通美债分品种官方结构与利率明细表';
+
+      // SVG
+      const W = 840, H = 418, padL = 62, padR = 76, chartW = W - padL - padR;
+      const topY1 = 40, botY1 = 172, h1 = botY1 - topY1, maxRate = 6.0;
+      const yRate = (v) => botY1 - (v / maxRate) * h1;
+      const topY2 = 244, botY2 = 364, h2 = botY2 - topY2;
+      const maxAmt = p1Mode === 'maturity' ? 14 : 18;
+      const yAmt = (v) => botY2 - (v / maxAmt) * h2;
+      const xStep = chartW / data.length, barW = Math.min(76, xStep * 0.50);
+      const amtTicks = p1Mode === 'maturity' ? [0, 4, 8, 12] : [0, 6, 12, 18];
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;user-select:none;" role="img" aria-label="美国存量国债全景图表">`;
+      data.forEach((d, i) => {
+        if (i === p1Idx) {
+          svg += `<rect x="${padL + xStep * i + 6}" y="${topY1 - 6}" width="${xStep - 12}" height="${botY2 - topY1 + 12}" rx="10" fill="var(--primary)" opacity="0.08" />`;
+        }
+      });
+
+      svg += `<text x="${padL}" y="18" font-size="12" font-weight="700" fill="var(--foreground)">上层 · 利率结构：存量名义均息 vs 当前新发市场利率（%）</text>`;
+      [0, 2, 4, 6].forEach((t) => {
+        const y = yRate(t);
+        svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--card-border)" stroke-width="1" />`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${t}%</text>`;
+      });
+
+      const avgY = yRate(3.57);
+      svg += `<line x1="${padL}" y1="${avgY}" x2="${W - padR}" y2="${avgY}" stroke="var(--muted-foreground)" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.75" />`;
+      svg += `<text x="${W - padR + 8}" y="${avgY + 4}" font-size="12" font-weight="600" fill="var(--muted-foreground)">均 3.57%</text>`;
+
+      const existingPts = [], newPts = [];
+      data.forEach((d, i) => {
+        const cx = padL + xStep * (i + 0.5);
+        existingPts.push({ x: cx, y: yRate(d.existingRate) });
+        newPts.push({ x: cx, y: yRate(d.newRate) });
+      });
+
+      data.forEach((d, i) => {
+        const ep = existingPts[i], np = newPts[i];
+        if (Math.abs(np.y - ep.y) > 4) {
+          svg += `<line x1="${ep.x}" y1="${ep.y}" x2="${np.x}" y2="${np.y}" stroke="var(--error)" stroke-width="2.2" stroke-dasharray="3 2" opacity="0.65" />`;
+        }
+        if (Math.abs(ep.y - np.y) >= 20) {
+          const diff = (d.newRate - d.existingRate).toFixed(2);
+          svg += `<text x="${ep.x + 10}" y="${(ep.y + np.y) / 2 + 4}" font-size="12" font-weight="600" fill="var(--error)">+${diff}%</text>`;
+        }
+      });
+
+      svg += `<path d="${newPts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ')}" fill="none" stroke="var(--error)" stroke-width="2.2" opacity="0.88" />`;
+      svg += `<path d="${existingPts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ')}" fill="none" stroke="var(--chart-2)" stroke-width="2.4" />`;
+
+      data.forEach((d, i) => {
+        const ep = existingPts[i], np = newPts[i], isActive = i === p1Idx;
+        const newAbove = d.newRate >= d.existingRate;
+        const nLabelY = newAbove ? Math.max(topY1 - 4, np.y - 10) : Math.min(botY1 - 2, np.y + 19);
+        const eLabelY = newAbove ? Math.min(botY1 - 2, ep.y + 19) : Math.max(topY1 - 4, ep.y - 10);
+
+        svg += `<circle cx="${np.x}" cy="${np.y}" r="${isActive ? 6 : 4.5}" fill="var(--error)" stroke="var(--card)" stroke-width="2" />`;
+        svg += `<text x="${np.x}" y="${nLabelY}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--error)">新 ${d.newRate.toFixed(2)}%</text>`;
+        svg += `<circle cx="${ep.x}" cy="${ep.y}" r="${isActive ? 6 : 4.5}" fill="var(--card)" stroke="var(--chart-2)" stroke-width="2.5" />`;
+        svg += `<text x="${ep.x}" y="${eLabelY}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-2)">存 ${d.existingRate.toFixed(2)}%</text>`;
+      });
+
+      svg += `<line x1="${padL}" y1="194" x2="${W - padR}" y2="194" stroke="var(--border)" stroke-width="1" opacity="0.7" />`;
+      svg += `<text x="${padL}" y="214" font-size="12" font-weight="700" fill="var(--foreground)">下层 · 存量规模（万亿美元）与流通比例（%）</text>`;
+
+      if (p1Mode === 'maturity') {
+        const xStart = padL + xStep * 0.14, xEnd = padL + xStep * 1.86, xMid = (xStart + xEnd) / 2, bY = 235;
+        svg += `<path d="M ${xStart} ${bY + 8} L ${xStart} ${bY} L ${xEnd} ${bY} L ${xEnd} ${bY + 8}" fill="none" stroke="var(--error)" stroke-width="1.5" />`;
+        svg += `<rect x="${xMid - 128}" y="${bY - 11}" width="256" height="22" rx="11" fill="var(--card)" stroke="var(--error)" stroke-width="1" />`;
+        svg += `<text x="${xMid}" y="${bY + 4}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--error)">未来 5 年到期 68.7%（22.33 万亿）</text>`;
+      }
+
+      amtTicks.forEach((t) => {
+        const y = yAmt(t);
+        svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--card-border)" stroke-width="1" />`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${t}万亿</text>`;
+      });
+
+      data.forEach((d, i) => {
+        const cx = padL + xStep * (i + 0.5), bx = cx - barW / 2, by = yAmt(d.amount), bh = Math.max(4, botY2 - by);
+        const isActive = i === p1Idx;
+        svg += `<rect x="${bx}" y="${by}" width="${barW}" height="${bh}" rx="6" fill="var(${d.colorVar})" opacity="${isActive ? '0.94' : '0.72'}" stroke="${isActive ? 'var(--foreground)' : 'none'}" stroke-width="${isActive ? '1.5' : '0'}" />`;
+        svg += `<text x="${cx}" y="${by - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">${d.amount}万亿 (${d.share}%)</text>`;
+        svg += `<text x="${cx}" y="${botY2 + 22}" text-anchor="middle" font-size="12" font-weight="${isActive ? '700' : '600'}" fill="var(--foreground)">${d.term}</text>`;
+        svg += `<text x="${cx}" y="${botY2 + 40}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${d.years}</text>`;
+        svg += `<rect class="bar-group" data-idx="${i}" x="${padL + xStep * i}" y="${topY1 - 6}" width="${xStep}" height="${H - topY1}" fill="transparent" />`;
+      });
+
+      svg += `</svg>`;
+      const host = document.getElementById('p1-svg-host');
+      host.innerHTML = svg;
+      host.querySelectorAll('.bar-group').forEach((el) => {
+        const idx = Number(el.getAttribute('data-idx'));
+        el.addEventListener('click', () => { p1Idx = idx; renderPart1(); });
+        el.addEventListener('mouseenter', () => { if (p1Idx !== idx) { p1Idx = idx; renderPart1(); } });
+      });
+
+      // Banner
+      const item = data[p1Idx];
+      const spread = (item.newRate - item.existingRate).toFixed(2);
+      const sign = Number(spread) >= 0 ? '+' : '';
+      const banner = document.getElementById('p1-banner');
+      banner.className = `banner ${Number(spread) >= 1.2 ? 'tint-err' : 'tint-warn'}`;
+      const drillBtn = item.canDrill
+        ? `<button type="button" class="jump-btn" onclick="jumpToPart2()">↓ 查看下方 1–5 年逐年深拆</button>`
+        : '';
+      banner.innerHTML = `
+        <div style="min-width:0;flex:1;">
+          <div style="font-weight:600;color:var(--foreground);">当前聚焦：${item.term}（${item.years}）· 占流通盘 ${item.share}% / ${item.amount} 万亿美元</div>
+          <div class="muted" style="margin-top:2px;">${item.risk}</div>
+        </div>
+        <div class="banner-pills">
+          <div class="stat-chip"><span class="muted">存量 </span><strong style="color:var(--chart-2);">${item.existingRate.toFixed(2)}%</strong></div>
+          <div class="stat-chip"><span class="muted">重定价利差 </span><strong style="color:var(--error);">${sign}${spread}%</strong></div>
+          ${drillBtn}
+        </div>
+      `;
+
+      // Table
+      const firstColLabel = p1Mode === 'maturity' ? '债务结构期限' : '国债发行品种';
+      document.getElementById('p1-table-head').innerHTML = `
+        <th>${firstColLabel}</th>
+        <th style="text-align:right;">流通比例</th>
+        <th>对应到期年份</th>
+        <th style="text-align:right;">存量规模</th>
+        <th>债务结构（里面主要是什么债）</th>
+        <th style="text-align:right;">存量债务利率 / 新发参考</th>
+      `;
+      const tbody = document.getElementById('p1-table-body');
+      tbody.innerHTML = data.map((d, i) => {
+        const sp = (d.newRate - d.existingRate).toFixed(2);
+        const badge = Number(sp) > 0.05
+          ? `<span class="spread-tag tint-err" style="color:var(--error);">+${sp}%</span>`
+          : `<span class="spread-tag muted">基本持平</span>`;
+        return `
+          <tr data-idx="${i}" class="${i === p1Idx ? 'row-active' : ''}">
+            <td style="white-space:nowrap;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="swatch-sq" style="width:10px;height:10px;background:var(${d.colorVar});"></span>
+                <strong style="color:var(--foreground);">${d.term}</strong>
+              </div>
+              <div class="muted" style="font-size:12px;margin-top:4px;padding-left:18px;">${d.tag}</div>
+            </td>
+            <td class="num">
+              <strong>${d.share}%</strong>
+              <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, d.share * 1.9)}%;background:var(${d.colorVar});"></div></div>
+            </td>
+            <td style="white-space:nowrap;font-family:ui-monospace,monospace;font-size:12px;">${d.years}</td>
+            <td class="num"><strong>${d.amount} 万亿</strong></td>
+            <td style="font-size:12px;line-height:1.6;max-width:380px;">${d.structure}</td>
+            <td class="num">
+              <div style="font-weight:700;color:var(--chart-2);">存量 ${d.existingRate.toFixed(2)}%</div>
+              <div class="muted" style="font-size:12px;margin-top:2px;">新发 ${d.newRateRange} ${badge}</div>
+              <div class="muted" style="font-size:12px;margin-top:2px;font-family:inherit;">${d.existingRateNote}</div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      tbody.querySelectorAll('tr').forEach((tr) => {
+        tr.addEventListener('click', () => { p1Idx = Number(tr.getAttribute('data-idx')); renderPart1(); });
+      });
+    }
+
+    // ==================== RENDER PART 2 ====================
+    function renderPart2() {
+      document.getElementById('p2-btn-rate').className = `tab-btn ${p2Mode === 'rate' ? 'tab-btn-active' : 'tab-btn-idle'}`;
+      document.getElementById('p2-btn-orig').className = `tab-btn ${p2Mode === 'orig' ? 'tab-btn-active' : 'tab-btn-idle'}`;
+      document.getElementById('p2-chart-title').textContent = p2Mode === 'rate'
+        ? '1–5 年逐年利率利差 vs 存量规模堆叠（按利率分层：直观识别 <2% 疫情超低息老债）'
+        : '1–5 年逐年利率利差 vs 存量规模堆叠（按首发品种：看 2Y/3Y/5Y/7Y/10Y 出身）';
+
+      const series = p2Mode === 'rate' ? P2_RATE_SERIES : P2_ORIG_SERIES;
+
+      // Legend
+      document.getElementById('p2-legend').innerHTML = `
+        <span class="legend-item" style="font-weight:600;color:var(--foreground);"><span class="swatch-dot" style="background:var(--error);"></span>新发替代利率（上层红线）</span>
+        <span class="legend-item" style="font-weight:600;color:var(--foreground);"><span class="swatch-dot" style="background:var(--card);border:2.5px solid var(--chart-2);"></span>存量名义均息（上层实线）</span>
+        <span style="color:var(--border);">|</span>
+        ${series.map((s) => `<span class="legend-item"><span class="swatch-sq" style="background:var(${s.colorVar});"></span>${s.label}</span>`).join('')}
+      `;
+
+      // SVG
+      const W = 840, H = 438, padL = 62, padR = 86, chartW = W - padL - padR;
+      const topY1 = 42, botY1 = 174, h1 = botY1 - topY1, maxRate = 6.0;
+      const yRate = (v) => botY1 - (v / maxRate) * h1;
+      const topY2 = 236, botY2 = 380, h2 = botY2 - topY2, maxAmt = 4.5;
+      const yAmt = (v) => botY2 - (v / maxAmt) * h2;
+      const xStep = chartW / P2_YEARS.length, barW = 88;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;user-select:none;" role="img" aria-label="美国1至5年存量美债逐年拆解图表">`;
+      P2_YEARS.forEach((d, i) => {
+        if (i === p2Idx) {
+          svg += `<rect x="${padL + xStep * i + 10}" y="${topY1 - 8}" width="${xStep - 20}" height="${botY2 - topY1 + 14}" rx="10" fill="var(--primary)" opacity="0.08" />`;
+        }
+      });
+
+      svg += `<text x="${padL}" y="18" font-size="12" font-weight="700" fill="var(--foreground)">上层 · 利率对比：存量名义均息 (剔除TIPS) vs 当前新发市场收益率（%）</text>`;
+      [0, 2, 4, 6].forEach((t) => {
+        const y = yRate(t);
+        svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--card-border)" stroke-width="1" />`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${t}%</text>`;
+      });
+
+      const avgY = yRate(3.33);
+      svg += `<line x1="${padL}" y1="${avgY}" x2="${W - padR}" y2="${avgY}" stroke="var(--muted-foreground)" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.7" />`;
+      svg += `<text x="${W - padR + 8}" y="${avgY + 4}" font-size="12" font-weight="600" fill="var(--muted-foreground)">段均 3.33%</text>`;
+
+      const newPts = [], nomPts = [];
+      P2_YEARS.forEach((d, i) => {
+        const cx = padL + xStep * (i + 0.5);
+        newPts.push({ x: cx, y: yRate(d.newRate) });
+        nomPts.push({ x: cx, y: yRate(d.nominalRate) });
+      });
+
+      P2_YEARS.forEach((d, i) => {
+        const np = newPts[i], ep = nomPts[i], diff = (d.newRate - d.nominalRate).toFixed(2);
+        svg += `<line x1="${np.x}" y1="${np.y}" x2="${ep.x}" y2="${ep.y}" stroke="var(--error)" stroke-width="2.2" stroke-dasharray="3 2" opacity="0.7" />`;
+        svg += `<text x="${np.x + 12}" y="${(np.y + ep.y) / 2 + 4}" font-size="12" font-weight="700" fill="var(--error)">+${diff}%</text>`;
+      });
+
+      svg += `<path d="${newPts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ')}" fill="none" stroke="var(--error)" stroke-width="2.2" opacity="0.88" />`;
+      svg += `<path d="${nomPts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ')}" fill="none" stroke="var(--chart-2)" stroke-width="2.4" />`;
+
+      P2_YEARS.forEach((d, i) => {
+        const np = newPts[i], ep = nomPts[i], isActive = i === p2Idx;
+        svg += `<circle cx="${np.x}" cy="${np.y}" r="${isActive ? 6 : 4.5}" fill="var(--error)" stroke="var(--card)" stroke-width="2" />`;
+        svg += `<text x="${np.x}" y="${np.y - 10}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--error)">新 ${d.newRate.toFixed(2)}%</text>`;
+        svg += `<circle cx="${ep.x}" cy="${ep.y}" r="${isActive ? 6 : 4.5}" fill="var(--card)" stroke="var(--chart-2)" stroke-width="2.5" />`;
+        svg += `<text x="${ep.x}" y="${ep.y + 19}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-2)">存 ${d.nominalRate.toFixed(2)}%</text>`;
+      });
+
+      svg += `<line x1="${padL}" y1="196" x2="${W - padR}" y2="196" stroke="var(--border)" stroke-width="1" opacity="0.7" />`;
+      svg += `<text x="${padL}" y="216" font-size="12" font-weight="700" fill="var(--foreground)">下层 · 逐年到期规模（万亿美元）与结构堆叠</text>`;
+      [0, 1.5, 3.0, 4.5].forEach((t) => {
+        const y = yAmt(t);
+        svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--card-border)" stroke-width="1" />`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${t}万亿</text>`;
+      });
+
+      P2_YEARS.forEach((d, i) => {
+        const cx = padL + xStep * (i + 0.5), bx = cx - barW / 2, isActive = i === p2Idx;
+        const stacks = p2Mode === 'rate' ? d.rateStacks : d.origStacks;
+        let cum = 0;
+        const nonZero = series.filter((s) => (stacks[s.key] || 0) > 0);
+        nonZero.forEach((s, sIdx) => {
+          const val = stacks[s.key], yBottom = yAmt(cum);
+          cum += val;
+          const yTop = yAmt(cum), sh = Math.max(2, yBottom - yTop), isTop = sIdx === nonZero.length - 1;
+          svg += `<rect x="${bx}" y="${yTop}" width="${barW}" height="${sh}" rx="${isTop ? 4 : 0}" fill="var(${s.colorVar})" opacity="${isActive ? '0.95' : '0.75'}" stroke="var(--card)" stroke-width="1" />`;
+        });
+        const totalTop = yAmt(cum);
+        if (isActive) {
+          svg += `<rect x="${bx - 1}" y="${totalTop - 1}" width="${barW + 2}" height="${botY2 - totalTop + 2}" rx="5" fill="none" stroke="var(--foreground)" stroke-width="1.6" />`;
+        }
+        svg += `<text x="${cx}" y="${totalTop - 9}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">${d.amount.toFixed(2)}万亿 (${d.shareTotal.toFixed(1)}%)</text>`;
+        svg += `<text x="${cx}" y="${botY2 + 22}" text-anchor="middle" font-size="12" font-weight="${isActive ? '700' : '600'}" fill="var(--foreground)">${d.label}</text>`;
+        svg += `<text x="${cx}" y="${botY2 + 40}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${d.window}</text>`;
+        svg += `<rect class="col-hit" data-idx="${i}" x="${padL + xStep * i}" y="${topY1 - 8}" width="${xStep}" height="${H - topY1}" fill="transparent" />`;
+      });
+
+      svg += `</svg>`;
+      const host = document.getElementById('p2-svg-host');
+      host.innerHTML = svg;
+      host.querySelectorAll('.col-hit').forEach((el) => {
+        const idx = Number(el.getAttribute('data-idx'));
+        el.addEventListener('click', () => { p2Idx = idx; renderPart2(); });
+        el.addEventListener('mouseenter', () => { if (p2Idx !== idx) { p2Idx = idx; renderPart2(); } });
+      });
+
+      // Detail Panel
+      const d = P2_YEARS[p2Idx];
+      const spread = (d.newRate - d.nominalRate).toFixed(2);
+      const stacks = p2Mode === 'rate' ? d.rateStacks : d.origStacks;
+      const pills = series.filter((s) => (stacks[s.key] || 0) > 0).map((s) => {
+        const val = stacks[s.key], pct = ((val / d.amount) * 100).toFixed(1);
+        return `
+          <div class="seg-card">
+            <span style="display:inline-flex;align-items:center;gap:6px;min-width:0;">
+              <span class="swatch-sq" style="background:var(${s.colorVar});"></span>
+              <span>${s.label}</span>
+            </span>
+            <span style="font-family:ui-monospace,monospace;font-weight:700;white-space:nowrap;">
+              ${val.toFixed(2)}万亿 <span class="muted" style="font-weight:400;">(${pct}%)</span>
+            </span>
+          </div>
+        `;
+      }).join('');
+      const exList = d.examples.map((ex) => `<li style="font-family:ui-monospace,monospace;font-size:12px;color:var(--muted-foreground);">${ex}</li>`).join('');
+
+      document.getElementById('p2-detail-panel').innerHTML = `
+        <div class="detail-head">
+          <div>
+            <strong style="font-size:14px;">聚焦 ${d.label}（${d.window}）</strong>
+            <span class="muted" style="margin-left:8px;font-size:12px;font-family:ui-monospace,monospace;">${d.amount.toFixed(3)} 万亿 · 占全流通 ${d.shareTotal}% · 占 1–5 年 ${d.share15}%</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;font-family:ui-monospace,monospace;">
+            <span style="padding:3px 8px;border-radius:6px;background:var(--card);border:1px solid var(--border);">存量名义 <strong style="color:var(--chart-2);">${d.nominalRate.toFixed(2)}%</strong></span>
+            <span class="tint-err" style="padding:3px 8px;border-radius:6px;border:1px solid;">重定价利差 <strong style="color:var(--error);">+${spread}%</strong></span>
+          </div>
+        </div>
+        <p class="muted" style="margin:0;font-size:12px;line-height:1.6;">${d.summary}</p>
+        <div class="pill-grid">${pills}</div>
+        <div style="padding-top:8px;border-top:1px solid var(--card-border);">
+          <div style="font-size:12px;font-weight:600;margin-bottom:4px;">代表性超低息到期老债（MSPD 真实记录）：</div>
+          <ul style="margin:0;padding-left:18px;line-height:1.6;">${exList}</ul>
+        </div>
+      `;
+
+      // Table
+      const tbody = document.getElementById('p2-table-body');
+      tbody.innerHTML = P2_YEARS.map((yr, i) => {
+        const sp = (yr.newRate - yr.nominalRate).toFixed(2);
+        const origHtml = yr.origBreakdown.map((o) => `
+          <span class="orig-chip ${o.highlight ? 'tint-err' : ''}" style="${o.highlight ? 'font-weight:600;' : ''}">
+            ${o.name} <span style="font-family:ui-monospace,monospace;">${o.amt.toFixed(2)}万亿 (${o.rate})</span>
+          </span>
+        `).join('');
+        return `
+          <tr data-idx="${i}" class="${i === p2Idx ? 'row-active' : ''}">
+            <td style="white-space:nowrap;">
+              <strong>${yr.label}</strong>
+              <div class="muted" style="font-size:12px;font-family:ui-monospace,monospace;margin-top:2px;">${yr.window}</div>
+            </td>
+            <td class="num">
+              <strong>${yr.shareTotal.toFixed(2)}%</strong>
+              <div class="muted" style="font-size:12px;margin-top:2px;">段内 ${yr.share15.toFixed(1)}%</div>
+            </td>
+            <td class="num"><strong>${yr.amount.toFixed(2)} 万亿</strong></td>
+            <td style="max-width:420px;line-height:1.5;">${origHtml}</td>
+            <td class="num">
+              <strong style="color:var(--error);">${yr.low2Amt.toFixed(2)} 万亿</strong>
+              <div class="muted" style="font-size:12px;margin-top:2px;">占比 ${yr.low2Pct.toFixed(1)}%</div>
+            </td>
+            <td class="num">
+              <strong style="color:var(--chart-2);">名义 ${yr.nominalRate.toFixed(2)}%</strong>
+              <div class="muted" style="font-size:12px;margin-top:2px;">含TIPS票息 ${yr.allCouponRate.toFixed(2)}%</div>
+              <div style="margin-top:4px;"><span class="tint-err" style="padding:1px 6px;border-radius:4px;font-size:12px;font-weight:600;border:1px solid;color:var(--error);">利差 +${sp}%</span></div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      tbody.querySelectorAll('tr').forEach((tr) => {
+        tr.addEventListener('click', () => { p2Idx = Number(tr.getAttribute('data-idx')); renderPart2(); });
+      });
+    }
+
+    function renderAll() {
+      renderPart1();
+      renderPart2();
+    }
+
+    document.getElementById('view-all').addEventListener('click', () => setPageView('all'));
+    document.getElementById('view-p1').addEventListener('click', () => setPageView('p1'));
+    document.getElementById('view-p2').addEventListener('click', () => setPageView('p2'));
+    document.getElementById('p1-btn-maturity').addEventListener('click', () => { p1Mode = 'maturity'; p1Idx = 1; renderPart1(); });
+    document.getElementById('p1-btn-instrument').addEventListener('click', () => { p1Mode = 'instrument'; p1Idx = 1; renderPart1(); });
+    document.getElementById('p2-btn-rate').addEventListener('click', () => { p2Mode = 'rate'; renderPart2(); });
+    document.getElementById('p2-btn-orig').addEventListener('click', () => { p2Mode = 'orig'; renderPart2(); });
+    window.addEventListener('themechange', renderAll);
+
+    renderAll();
+  </script>
+</body>
+</html>
