@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HARMONi-3 vs HARMONi-6 鳞癌 PFS 曲线形态与 HR/OS 转化示意</title>
+  <script>
+    (function ensureStandaloneTheme() {
+      const hasHostTokens = Boolean(
+        getComputedStyle(document.documentElement).getPropertyValue('--foreground').trim()
+      );
+      if (!hasHostTokens) {
+        const style = document.createElement('style');
+        style.id = 'standalone-theme-fallback';
+        style.textContent = `
+          :root {
+            --background: #ffffff;
+            --content: #f8fafc;
+            --card: #f8fafc;
+            --sidebar: #f1f5f9;
+            --border: #e2e8f0;
+            --card-border: #e2e8f0;
+            --foreground: #0f172a;
+            --muted-foreground: #475569;
+            --placeholder: #94a3b8;
+            --code-foreground: #1e293b;
+            --primary: #2563eb;
+            --primary-foreground: #ffffff;
+            --secondary: #e2e8f0;
+            --secondary-foreground: #0f172a;
+            --accent: #eff6ff;
+            --link: #2563eb;
+            --success: #16a34a;
+            --warning: #d97706;
+            --error: #dc2626;
+            --chart-1: #ef4444;
+            --chart-2: #16a34a;
+            --chart-3: #2563eb;
+            --chart-4: #d97706;
+            --chart-5: #7c3aed;
+            --chart-6: #0891b2;
+          }
+          @media (prefers-color-scheme: dark) {
+            :root {
+              --background: #0f172a;
+              --content: #1e293b;
+              --card: #1e293b;
+              --sidebar: #111827;
+              --border: #334155;
+              --card-border: #334155;
+              --foreground: #f1f5f9;
+              --muted-foreground: #94a3b8;
+              --placeholder: #64748b;
+              --code-foreground: #e2e8f0;
+              --primary: #60a5fa;
+              --primary-foreground: #0f172a;
+              --secondary: #334155;
+              --secondary-foreground: #f1f5f9;
+              --accent: #1e3a5f;
+              --link: #60a5fa;
+              --success: #22c55e;
+              --warning: #f59e0b;
+              --error: #f87171;
+              --chart-1: #f87171;
+              --chart-2: #22c55e;
+              --chart-3: #60a5fa;
+              --chart-4: #fbbf24;
+              --chart-5: #a78bfa;
+              --chart-6: #22d3ee;
+            }
+          }
+          body {
+            background: var(--background) !important;
+            color: var(--foreground);
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+            max-width: 960px;
+            margin: 24px auto !important;
+            padding: 0 20px !important;
+          }
+        `;
+        document.head.appendChild(style);
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        const onSchemeChange = () => window.dispatchEvent(new Event('themechange'));
+        if (mq.addEventListener) mq.addEventListener('change', onSchemeChange);
+        else if (mq.addListener) mq.addListener(onSchemeChange);
+      }
+    })();
+  </script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--foreground);
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .widget-root {
+      padding: 6px 0 8px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .tab-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--card-border);
+      scrollbar-width: none;
+    }
+    .tab-strip::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted-foreground);
+      padding: 5px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      color: var(--foreground);
+      border-color: var(--primary);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .chart-svg {
+      display: block;
+      width: 100%;
+      min-width: 500px;
+      height: auto;
+    }
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--card-border);
+    }
+    @media (max-width: 520px) {
+      .metrics-bar {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+    .metric-cell {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      min-width: 0;
+    }
+    .metric-label {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      margin-bottom: 2px;
+    }
+    .metric-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--foreground);
+      font-variant-numeric: tabular-nums;
+    }
+    .takeaway {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      line-height: 1.5;
+      padding: 0 2px;
+    }
+    .takeaway strong {
+      color: var(--foreground);
+    }
+  </style>
+</head>
+<body>
+  <div class="widget-root">
+    <!-- Single compact control row -->
+    <div class="tab-strip" id="tabs" role="tablist" aria-label="曲线情景切换">
+      <button class="tab-btn active" data-id="h6" role="tab" aria-selected="true">HARMONi-6 基准 (HR 0.60)</button>
+      <button class="tab-btn" data-id="h3a" role="tab" aria-selected="false">H-3 情景A：前段拖累+长尾硬 (HR 0.70)</button>
+      <button class="tab-btn" data-id="h3b" role="tab" aria-selected="false">H-3 情景B：基准折中 (HR 0.70)</button>
+      <button class="tab-btn" data-id="h3c" role="tab" aria-selected="false">H-3 情景C：胖肚子瘦尾巴 (HR 0.70)</button>
+    </div>
+
+    <!-- Main SVG Kaplan-Meier Diagram -->
+    <div class="chart-wrap">
+      <svg id="km-svg" class="chart-svg" viewBox="0 0 640 264" role="img" aria-label="HARMONi-3与HARMONi-6 PFS生存曲线形态示意图"></svg>
+    </div>
+
+    <!-- Compact 3-column readout -->
+    <div class="metrics-bar">
+      <div class="metric-cell">
+        <div class="metric-label">中位 PFS（依沃西 vs 对照）</div>
+        <div class="metric-val" id="m-pfs">11.1 vs 6.9 月（+4.2 月）</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-label">实测 PFS HR vs 理论比值</div>
+        <div class="metric-val" id="m-hr">0.60（理论 0.62，贴合）</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-label">OS HR 结果 / 预判</div>
+        <div class="metric-val" id="m-os">已证实 0.66（高转化）</div>
+      </div>
+    </div>
+
+    <div class="takeaway" id="m-note"></div>
+  </div>
+
+  <script>
+    const SCENARIOS = {
+      h6: {
+        expName: '依沃西 + 化疗',
+        ctrlName: '替雷利珠 + 化疗',
+        expMedian: 11.1,
+        ctrlMedian: 6.9,
+        delta: '+4.2 月',
+        pfsText: '11.1 vs 6.9 月（+4.2 月）',
+        hrText: '0.60（理论 0.62，几乎一致）',
+        osText: '已证实 0.66（转化极佳）',
+        osTone: 'success',
+        zone: { x1: 2, x2: 24, label: '全段均匀拉开 + 24月长尾差 +17%', sub: '等比例风险 → 中位与HR高度匹配', tone: 'success' },
+        expPts: [[0,100],[2,92],[4,82],[6,72],[9,58],[11.1,50],[12,47],[15,39],[18,35],[21,33],[24,32]],
+        ctrlPts: [[0,100],[2,86],[4,70],[6,55],[6.9,50],[9,39],[12,28],[15,22],[18,18],[21,16],[24,15]],
+        note: '<strong>HARMONi-6 基准形态：</strong>从第 2 个月起持续拉开，中位差 +4.2 月，且 12–24 个月长尾保持宽平台（32% vs 15%），早期致命毒性（3.8% vs 4.2%）无额外拖累，因此 PFS HR 0.60 几乎无衰减转化为 OS HR 0.66。'
+      },
+      h3a: {
+        expName: '依沃西 + 化疗',
+        ctrlName: 'K药 + 化疗',
+        expMedian: 10.4,
+        ctrlMedian: 6.4,
+        delta: '+4.0 月',
+        pfsText: '10.4 vs 6.4 月（+4.0 月）',
+        hrText: '0.70（理论 0.62，前段拉高）',
+        osText: '预期 0.68–0.73（类似 H-6）',
+        osTone: 'success',
+        zone: { x1: 0, x2: 4.2, label: '0–4月前段粘连/早期毒性拖拽', sub: 'Grade 5 TRAE 5.1% vs 4.1%，但尾段宽距未收拢', tone: 'warning' },
+        expPts: [[0,100],[1.5,87],[3,76],[4.2,71],[6,66],[9,55.5],[10.4,50],[12,45],[15,38],[18,33],[21,30],[24,29]],
+        ctrlPts: [[0,100],[1.5,88],[3,76],[4.2,66],[6,52.5],[6.4,50],[9,36],[12,25],[15,20],[18,17],[21,15],[24,14]],
+        note: '<strong>乐观情景（最利好 OS）：</strong>HR 升至 0.70 仅因前 3–4 个月欧美高龄患者化疗期早期毒性/事件粘连；一旦熬过前段，中后段与 24 月长尾（29% vs 14%）保持宽距。叠加欧美鳞癌 PPS 极短，OS HR 有望紧贴甚至接近 HARMONi-6。'
+      },
+      h3b: {
+        expName: '依沃西 + 化疗',
+        ctrlName: 'K药 + 化疗',
+        expMedian: 10.4,
+        ctrlMedian: 6.4,
+        delta: '+4.0 月',
+        pfsText: '10.4 vs 6.4 月（+4.0 月）',
+        hrText: '0.70（理论 0.62，前后轻度收窄）',
+        osText: '预期 0.74–0.78（大概率过线）',
+        osTone: 'primary',
+        zone: { x1: 12, x2: 24, label: '前段略慢 + 12月后尾段轻度收敛', sub: '24月长尾仍保留约 +8% 净优势', tone: 'primary' },
+        expPts: [[0,100],[2,87],[4,75],[6,68],[9,56],[10.4,50],[12,40],[15,31],[18,26],[21,24],[24,23]],
+        ctrlPts: [[0,100],[2,85],[4,68],[6,53],[6.4,50],[9,36],[12,26],[15,21],[18,18],[21,16],[24,15]],
+        note: '<strong>基准情景（概率最高）：</strong>前段分离略缓，6–10 月中段最宽（撑出 +4.0 月中位差），12 个月后 K 药免疫长尾略微追近但未贴合。OS HR 弱于 HARMONi-6 约 0.08–0.12，但在 603 例样本+欧美短分母下仍大概率统计显著获批。'
+      },
+      h3c: {
+        expName: '依沃西 + 化疗',
+        ctrlName: 'K药 + 化疗',
+        expMedian: 10.4,
+        ctrlMedian: 6.4,
+        delta: '+4.0 月',
+        pfsText: '10.4 vs 6.4 月（+4.0 月）',
+        hrText: '0.70（理论 0.62，尾段拖累）',
+        osText: '风险 ≥ 0.80–0.85（差距大）',
+        osTone: 'error',
+        zone: { x1: 12, x2: 24, label: '12月后尾段快速收拢（胖肚子瘦尾巴）', sub: '中段靠VEGF压瘤，但长尾未能甩开K药', tone: 'error' },
+        expPts: [[0,100],[2,91],[4,81],[6,72],[9,58],[10.4,50],[12,34],[15,26],[18,23],[21,21],[24,20]],
+        ctrlPts: [[0,100],[2,86],[4,68],[6,53],[6.4,50],[9,36],[12,27],[15,23],[18,21],[21,20],[24,19]],
+        note: '<strong>风险情景（OS 明显弱于 H-6）：</strong>典型的“胖肚子、瘦尾巴”——50% 中位处刚好卡在最宽位置（+4.0 月），但 12 个月后红线陡降并与 K 药 19% 平台贴合，导致整体 HR 恶化至 0.70 且难以转化为显著长期 OS 获益。'
+      }
+    };
+
+    const W = 640, H = 264;
+    const padL = 48, padR = 54, padT = 22, padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const xPos = m => padL + (m / 24) * plotW;
+    const yPos = p => padT + ((100 - p) / 100) * plotH;
+
+    // Monotonic Catmull-Rom-like smooth cubic path clamped to avoid overshoot
+    function smoothPath(pts) {
+      const coords = pts.map(([m, p]) => [xPos(m), yPos(p)]);
+      if (coords.length < 2) return '';
+      let d = `M ${coords[0][0].toFixed(1)} ${coords[0][1].toFixed(1)}`;
+      for (let i = 0; i < coords.length - 1; i++) {
+        const p0 = coords[Math.max(0, i - 1)];
+        const p1 = coords[i];
+        const p2 = coords[i + 1];
+        const p3 = coords[Math.min(coords.length - 1, i + 2)];
+        const t = 0.22;
+        const cp1x = p1[0] + (p2[0] - p0[0]) * t;
+        let cp1y = p1[1] + (p2[1] - p0[1]) * t;
+        const cp2x = p2[0] - (p3[0] - p1[0]) * t;
+        let cp2y = p2[1] - (p3[1] - p1[1]) * t;
+        // Clamp Y strictly between p1 and p2 so survival curve stays monotonic
+        const minY = Math.min(p1[1], p2[1]);
+        const maxY = Math.max(p1[1], p2[1]);
+        cp1y = Math.max(minY, Math.min(maxY, cp1y));
+        cp2y = Math.max(minY, Math.min(maxY, cp2y));
+        d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+      }
+      return d;
+    }
+
+    function getToneVar(tone) {
+      if (tone === 'success') return 'var(--success, #16a34a)';
+      if (tone === 'warning') return 'var(--warning, #d97706)';
+      if (tone === 'error') return 'var(--error, #dc2626)';
+      return 'var(--primary, #2563eb)';
+    }
+
+    let currentId = 'h6';
+
+    function render(id) {
+      currentId = id;
+      const s = SCENARIOS[id];
+      const svg = document.getElementById('km-svg');
+
+      const expColor = 'var(--error, #ef4444)';
+      const ctrlColor = 'var(--success, #16a34a)';
+      const axisColor = 'var(--foreground, #0f172a)';
+      const mutedColor = 'var(--muted-foreground, #64748b)';
+      const gridColor = 'var(--border, #e2e8f0)';
+      const zoneColor = getToneVar(s.zone.tone);
+
+      const xExpM = xPos(s.expMedian);
+      const xCtrlM = xPos(s.ctrlMedian);
+      const y50 = yPos(50);
+      const y0 = yPos(0);
+      const y100 = yPos(100);
+
+      const expTailP = s.expPts[s.expPts.length - 1][1];
+      const ctrlTailP = s.ctrlPts[s.ctrlPts.length - 1][1];
+      let expTailY = yPos(expTailP);
+      let ctrlTailY = yPos(ctrlTailP);
+      // Prevent overlap if tail rates are close (Scenario C: 20% vs 19%)
+      if (Math.abs(ctrlTailY - expTailY) < 15) {
+        expTailY -= 6;
+        ctrlTailY += 8;
+      }
+
+      const zx1 = xPos(s.zone.x1);
+      const zx2 = xPos(s.zone.x2);
+
+      // Build X ticks
+      const xTicks = [0, 3, 6, 9, 12, 15, 18, 21, 24].map(m => {
+        const x = xPos(m);
+        return `
+          <line x1="${x.toFixed(1)}" y1="${y0}" x2="${x.toFixed(1)}" y2="${y0 + 5}" stroke="${axisColor}" stroke-width="1.2" opacity="0.6" />
+          <text x="${x.toFixed(1)}" y="${y0 + 19}" text-anchor="middle" font-size="12" fill="${mutedColor}">${m}</text>
+        `;
+      }).join('');
+
+      // Midpoint for delta arrow below green curve
+      const midX = (xCtrlM + xExpM) / 2;
+      const arrowY = y0 - 24;
+
+      // Callout box always positioned safely in open upper-right quadrant
+      const boxX = 314;
+      const boxY = 26;
+      const boxW = 272;
+      const boxH = 50;
+
+      svg.innerHTML = `
+        <defs>
+          <marker id="arr-l" markerWidth="6" markerHeight="6" refX="1" refY="3" orient="auto">
+            <path d="M6,0 L0,3 L6,6" fill="none" stroke="${axisColor}" stroke-width="1.3" />
+          </marker>
+          <marker id="arr-r" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6" fill="none" stroke="${axisColor}" stroke-width="1.3" />
+          </marker>
+        </defs>
+
+        <!-- Highlighted key region band -->
+        <rect x="${zx1.toFixed(1)}" y="${y100}" width="${(zx2 - zx1).toFixed(1)}" height="${plotH}" fill="${zoneColor}" opacity="0.08" rx="4" />
+
+        <!-- Subtle horizontal grid at 100% and 50% -->
+        <line x1="${padL}" y1="${y100}" x2="${xPos(24)}" y2="${y100}" stroke="${gridColor}" stroke-width="1" stroke-dasharray="3,4" />
+        <line x1="${padL}" y1="${y50}" x2="${xPos(24)}" y2="${y50}" stroke="${axisColor}" stroke-width="1.5" stroke-dasharray="7,6" opacity="0.55" />
+
+        <!-- Axes -->
+        <line x1="${padL}" y1="${y100 - 4}" x2="${padL}" y2="${y0}" stroke="${axisColor}" stroke-width="1.8" />
+        <line x1="${padL}" y1="${y0}" x2="${xPos(24) + 6}" y2="${y0}" stroke="${axisColor}" stroke-width="1.8" />
+
+        <!-- Y-axis labels -->
+        <text x="${padL - 8}" y="${y100 + 4}" text-anchor="end" font-size="12" font-weight="600" fill="${axisColor}">100%</text>
+        <text x="${padL - 8}" y="${y50 + 4}" text-anchor="end" font-size="12" font-weight="600" fill="${axisColor}">50%</text>
+        <text x="${padL - 8}" y="${y0 + 4}" text-anchor="end" font-size="12" font-weight="600" fill="${axisColor}">0%</text>
+
+        <!-- X-axis ticks & unit -->
+        ${xTicks}
+        <text x="${xPos(24) + 26}" y="${y0 + 19}" text-anchor="middle" font-size="12" fill="${mutedColor}">(月)</text>
+
+        <!-- Vertical dotted median drop lines -->
+        <line x1="${xCtrlM.toFixed(1)}" y1="${y50}" x2="${xCtrlM.toFixed(1)}" y2="${y0}" stroke="${ctrlColor}" stroke-width="2" stroke-dasharray="3,4" />
+        <line x1="${xExpM.toFixed(1)}" y1="${y50}" x2="${xExpM.toFixed(1)}" y2="${y0}" stroke="${expColor}" stroke-width="2" stroke-dasharray="3,4" />
+
+        <!-- Curves (Green control first, Red experimental on top) -->
+        <path d="${smoothPath(s.ctrlPts)}" fill="none" stroke="${ctrlColor}" stroke-width="3" stroke-linecap="round" />
+        <path d="${smoothPath(s.expPts)}" fill="none" stroke="${expColor}" stroke-width="3" stroke-linecap="round" />
+
+        <!-- Median intersection dots -->
+        <circle cx="${xCtrlM.toFixed(1)}" cy="${y50}" r="4.5" fill="${ctrlColor}" />
+        <circle cx="${xExpM.toFixed(1)}" cy="${y50}" r="4.5" fill="${expColor}" />
+
+        <!-- Median numeric labels -->
+        <text x="${(xCtrlM - 8).toFixed(1)}" y="${y50 + 18}" text-anchor="end" font-size="13" font-weight="700" fill="${ctrlColor}">${s.ctrlMedian}</text>
+        <text x="${(xExpM + 8).toFixed(1)}" y="${y50 - 9}" text-anchor="start" font-size="13" font-weight="700" fill="${expColor}">${s.expMedian}</text>
+
+        <!-- Delta median bracket -->
+        <line x1="${(xCtrlM + 4).toFixed(1)}" y1="${arrowY}" x2="${(xExpM - 4).toFixed(1)}" y2="${arrowY}" stroke="${axisColor}" stroke-width="1.3" marker-start="url(#arr-l)" marker-end="url(#arr-r)" opacity="0.75" />
+        <rect x="${(midX - 30).toFixed(1)}" y="${arrowY - 19}" width="60" height="16" rx="4" fill="var(--card, #f8fafc)" opacity="0.92" />
+        <text x="${midX.toFixed(1)}" y="${arrowY - 7}" text-anchor="middle" font-size="12" font-weight="700" fill="${axisColor}">${s.delta}</text>
+
+        <!-- Tail 24m percentage labels -->
+        <text x="${xPos(24) + 7}" y="${(expTailY + 4).toFixed(1)}" text-anchor="start" font-size="12" font-weight="700" fill="${expColor}">${expTailP}%</text>
+        <text x="${xPos(24) + 7}" y="${(ctrlTailY + 4).toFixed(1)}" text-anchor="start" font-size="12" font-weight="700" fill="${ctrlColor}">${ctrlTailP}%</text>
+
+        <!-- Compact Legend (top-left inside chart, clear of curves) -->
+        <g transform="translate(${padL + 132}, ${y100 + 2})">
+          <line x1="0" y1="6" x2="18" y2="6" stroke="${expColor}" stroke-width="3" stroke-linecap="round" />
+          <text x="23" y="10" font-size="12" font-weight="600" fill="${axisColor}">${s.expName}</text>
+          <line x1="0" y1="24" x2="18" y2="24" stroke="${ctrlColor}" stroke-width="3" stroke-linecap="round" />
+          <text x="23" y="28" font-size="12" font-weight="600" fill="${axisColor}">${s.ctrlName}</text>
+        </g>
+
+        <!-- Key mechanism callout card (top-right open space) -->
+        <g>
+          <rect x="${boxX}" y="${boxY}" width="${boxW}" height="${boxH}" rx="8" fill="var(--card, #f8fafc)" stroke="${zoneColor}" stroke-width="1.2" opacity="0.96" />
+          <text x="${boxX + 10}" y="${boxY + 19}" font-size="12" font-weight="700" fill="${zoneColor}">${s.zone.label}</text>
+          <text x="${boxX + 10}" y="${boxY + 37}" font-size="12" fill="${mutedColor}">${s.zone.sub}</text>
+        </g>
+      `;
+
+      // Update metrics
+      document.getElementById('m-pfs').textContent = s.pfsText;
+      document.getElementById('m-hr').textContent = s.hrText;
+      const osEl = document.getElementById('m-os');
+      osEl.textContent = s.osText;
+      osEl.style.color = getToneVar(s.osTone);
+      document.getElementById('m-note').innerHTML = s.note;
+
+      // Update tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.id === id;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    document.getElementById('tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.tab-btn');
+      if (btn && btn.dataset.id) render(btn.dataset.id);
+    });
+
+    window.addEventListener('themechange', () => render(currentId));
+    render('h3a');
+  </script>
+</body>
+</html>
