@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新氧青春诊所季度扩张地图（2025Q1 – 2026Q3）</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script>
+    // Mandatory Standalone Browser Theme Polyfill (RULE[user_global])
+    (function () {
+      const hasHostTokens = Boolean(
+        getComputedStyle(document.documentElement).getPropertyValue('--foreground').trim()
+      );
+      if (!hasHostTokens) {
+        const style = document.createElement('style');
+        style.id = 'standalone-theme-fallback';
+        style.textContent = `
+          :root {
+            --background: #f8fafc;
+            --content: #ffffff;
+            --card: #ffffff;
+            --sidebar: #f1f5f9;
+            --border: #e2e8f0;
+            --card-border: #e2e8f0;
+            --foreground: #0f172a;
+            --muted-foreground: #64748b;
+            --placeholder: #94a3b8;
+            --code-foreground: #334155;
+            --primary: #2563eb;
+            --primary-foreground: #ffffff;
+            --secondary: #e2e8f0;
+            --secondary-foreground: #1e293b;
+            --accent: #eff6ff;
+            --link: #2563eb;
+            --success: #16a34a;
+            --warning: #d97706;
+            --error: #dc2626;
+            --chart-1: #2563eb;
+            --chart-2: #0d9488;
+            --chart-3: #d97706;
+            --chart-4: #7c3aed;
+            --chart-5: #dc2626;
+            --chart-6: #0284c7;
+          }
+          @media (prefers-color-scheme: dark) {
+            :root {
+              --background: #0b1120;
+              --content: #0f172a;
+              --card: #111827;
+              --sidebar: #1e293b;
+              --border: #263248;
+              --card-border: #263248;
+              --foreground: #f1f5f9;
+              --muted-foreground: #94a3b8;
+              --placeholder: #64748b;
+              --code-foreground: #cbd5e1;
+              --primary: #3b82f6;
+              --primary-foreground: #ffffff;
+              --secondary: #1e293b;
+              --secondary-foreground: #e2e8f0;
+              --accent: #1e3a5f;
+              --link: #60a5fa;
+              --success: #22c55e;
+              --warning: #f59e0b;
+              --error: #ef4444;
+              --chart-1: #3b82f6;
+              --chart-2: #14b8a6;
+              --chart-3: #f59e0b;
+              --chart-4: #a78bfa;
+              --chart-5: #f87171;
+              --chart-6: #38bdf8;
+            }
+          }
+          body {
+            background: var(--background);
+            color: var(--foreground);
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
+            padding: 0;
+          }
+          .page-shell {
+            max-width: 1200px;
+            margin: 18px auto 36px;
+            padding: 0 20px;
+          }
+        `;
+        document.head.appendChild(style);
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        const notify = () => window.dispatchEvent(new Event('themechange'));
+        if (mq.addEventListener) mq.addEventListener('change', notify);
+        else if (mq.addListener) mq.addListener(notify);
+      }
+    })();
+  </script>
+  <style>
+    /* Zero-CDN Offline Structural Styles */
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+    }
+    .page-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 18px 36px;
+    }
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .h1-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 4px 0;
+      color: var(--foreground);
+    }
+    .h1-sub {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      margin: 0;
+    }
+    .legend-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 12px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      color: var(--foreground);
+    }
+    .dot-navy {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #1e3a8a;
+      display: inline-block;
+    }
+    .dot-pink {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #ec4899;
+      display: inline-block;
+    }
+    .dot-dual {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #1e3a8a;
+      border: 2.5px solid #ec4899;
+      display: inline-block;
+    }
+    /* Quarter Timeline Control */
+    .timeline-box {
+      background: var(--card);
+      border: 1px solid var(--card-border, var(--border));
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .q-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      align-items: center;
+      flex: 1 1 auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .q-btn {
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--muted-foreground);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .q-btn:hover {
+      border-color: #1e3a8a;
+      color: var(--foreground);
+    }
+    .q-btn.active {
+      background: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+    }
+    .q-btn .q-delta {
+      font-size: 11px;
+      margin-left: 4px;
+      color: #ec4899;
+      font-weight: 700;
+    }
+    .q-btn.active .q-delta {
+      color: #fbcfe8;
+    }
+    .play-btn {
+      flex: 0 0 auto;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid #ec4899;
+      background: color-mix(in srgb, #ec4899 12%, var(--card));
+      color: #ec4899;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .play-btn:hover {
+      background: #ec4899;
+      color: #ffffff;
+    }
+    /* Main Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .main-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--card-border, var(--border));
+      border-radius: 12px;
+      padding: 14px 16px;
+      min-width: 0;
+    }
+    .view-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding-bottom: 4px;
+    }
+    .view-btn {
+      flex: 0 0 auto;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--muted-foreground);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .view-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .map-stage {
+      position: relative;
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      overflow: hidden;
+    }
+    .map-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    /* KPI Mini Row inside Side Panel */
+    .mini-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mini-kpi {
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+    }
+    .mini-kpi-label {
+      font-size: 11px;
+      color: var(--muted-foreground);
+      display: block;
+    }
+    .mini-kpi-val {
+      font-size: 19px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+    .section-h {
+      font-size: 13px;
+      font-weight: 700;
+      margin: 12px 0 6px 0;
+      color: var(--foreground);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .store-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .store-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .store-item.is-pink {
+      border-left: 3.5px solid #ec4899;
+    }
+    .store-item.is-navy {
+      border-left: 3.5px solid #1e3a8a;
+    }
+    .tag-chip {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-right: 5px;
+    }
+    .chip-pink {
+      background: color-mix(in srgb, #ec4899 16%, transparent);
+      color: #ec4899;
+    }
+    .chip-navy {
+      background: color-mix(in srgb, #1d4ed8 16%, transparent);
+      color: #2563eb;
+    }
+    .chip-warn {
+      background: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+    }
+    .honest-banner {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid color-mix(in srgb, var(--warning) 40%, var(--border));
+      background: color-mix(in srgb, var(--warning) 8%, var(--card));
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--foreground);
+    }
+    /* Floating Tooltip */
+    #map-tooltip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.1s ease;
+      background: var(--card);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      font-size: 12px;
+      min-width: 200px;
+      max-width: 300px;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.75; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    .pink-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 2.1s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Header -->
+    <div class="header-bar">
+      <div>
+        <h1 class="h1-title">新氧青春诊所季度扩张地图（2025 Q1 – 2026 Q3）</h1>
+        <p class="h1-sub">基于新氧历季财报（SEC / IR）18 城官方版图 + 公开核实具体商场开业地址绘制 ｜ 点击城市或商圈点位查看明细</p>
+      </div>
+      <div class="legend-pills">
+        <span class="pill"><span class="dot-navy"></span>深蓝：上季存量</span>
+        <span class="pill"><span class="dot-pink"></span>粉色：当季新增</span>
+        <span class="pill"><span class="dot-dual"></span>蓝核粉环：存量城加密</span>
+        <span class="pill"><span style="width:18px;border-top:2px dashed #ec4899;display:inline-block;"></span>虚线：至最近邻门店直线距离 (km)</span>
+      </div>
+    </div>
+
+    <!-- Quarter Timeline -->
+    <div class="timeline-box">
+      <div class="q-strip" id="q-strip"></div>
+      <button class="play-btn" id="play-btn">▶ 播放 7 季扩张动画</button>
+    </div>
+
+    <!-- Main Map + Detail Side Panel -->
+    <div class="main-grid">
+      <!-- Map Panel -->
+      <div class="panel">
+        <div class="view-bar" id="view-bar">
+          <button class="view-btn" data-view="east">18 城核心版图</button>
+          <button class="view-btn" data-view="china">中国全图</button>
+          <button class="view-btn" data-view="yrd">长三角</button>
+          <button class="view-btn" data-view="prd">珠三角</button>
+          <button class="view-btn active" data-view="bj">北京微观 (7店)</button>
+          <button class="view-btn" data-view="sz">深圳微观 (7店)</button>
+          <button class="view-btn" data-view="sh">上海微观 (4店)</button>
+          <button class="view-btn" data-view="gz">广州微观 (3店)</button>
+          <button class="view-btn" data-view="cd">成都微观 (3店)</button>
+          <button class="view-btn" data-view="cs">长沙微观 (3店)</button>
+        </div>
+        <div class="map-stage" id="map-stage"></div>
+        <div style="margin-top:10px; font-size:12px; color:var(--muted-foreground); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+          <span id="map-caption">地图坐标为真实经纬度投影；点击任一标点可锁定城市详情</span>
+          <span style="font-variant-numeric:tabular-nums;" id="map-ratio"></span>
+        </div>
+      </div>
+
+      <!-- Detail Panel -->
+      <div class="panel">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+          <h2 style="font-size:16px; font-weight:700; margin:0;" id="panel-q-title">2025 Q1 扩张复盘</h2>
+          <span id="panel-city-badge" style="font-size:12px; font-weight:700; color:#ec4899;"></span>
+        </div>
+        <div class="mini-kpis">
+          <div class="mini-kpi">
+            <span class="mini-kpi-label">上季存量（深蓝）</span>
+            <span class="mini-kpi-val" style="color:#1d4ed8;" id="kpi-prev">19 店</span>
+          </div>
+          <div class="mini-kpi">
+            <span class="mini-kpi-label">当季净增（粉色）</span>
+            <span class="mini-kpi-val" style="color:#ec4899;" id="kpi-add">+4 店</span>
+          </div>
+          <div class="mini-kpi">
+            <span class="mini-kpi-label">期末合计 / 城市</span>
+            <span class="mini-kpi-val" id="kpi-tot">23 店</span>
+          </div>
+        </div>
+
+        <div id="panel-insight" style="padding:9px 11px; border-radius:8px; background:var(--background); border:1px solid var(--border); font-size:12px; line-height:1.55; margin-bottom:10px;"></div>
+
+        <div class="section-h">
+          <span id="list-header">当季新增城市与已核实具体门店地址</span>
+          <button id="clear-city-btn" style="display:none; font-size:11px; border:1px solid var(--border); background:var(--background); color:var(--primary); border-radius:6px; padding:2px 8px; cursor:pointer;">返回全季视图</button>
+        </div>
+        <div class="store-list" id="store-list"></div>
+      </div>
+    </div>
+
+    <!-- Transparent Data Boundary Note -->
+    <div class="honest-banner">
+      <strong>数据边界透明声明（绝不虚构任何未公开门牌号）：</strong><br />
+      1. <strong>100% 精确核实层</strong>：全部 7 个季度（2025Q1–2026Q3）的门店总数（19→70 家）、每个季度新拓城市名单（9城 → 10城宁波 → 15城津/陕/苏/皖/滇 → 16城南京 → 18城济/佛）均 100% 源自新氧官方财报与 SEC 6-K；<strong>2024Q4–2025Q2</strong> 的主力商场名及精确开业日期（如北京丽泽天街/蓝港/大融城/长楹天街、上海长宁万宝国际、深圳中洲湾/kaledo/K11/壹方城/壹方天地、广州塔广场、成都仁和新城）及<strong>新拓二线标杆首店商场</strong>（宁波来福士、天津恒隆、苏州苏悦、合肥银泰、昆明同德、南京金鹰世界）均来自公开核实新闻与商业地产披露。<br />
+      2. <strong>公开未披露层</strong>：2025 Q3–2026 Q3 在存量老城内加密的新店，新氧官方财报及公开渠道未逐店发布精确门牌号及开业日期（全量实时门店位于“新氧青春诊所”微信小程序，且不披露历史开业季度）。因此地图上对老城未公开逐店日期的新增店不作虚构标点，仅在右侧面板如实列明当季净增总数与已核实门店。
+    </div>
+  </div>
+
+  <div id="map-tooltip"></div>
+
+  <script>
+    // ======================== 1. VERIFIED QUARTERLY TIMELINE ========================
+    const QUARTERS = [
+      {
+        id: '25Q1', label: '2025 Q1', prevStores: 19, addStores: 4, totalStores: 23,
+        prevCities: 9, totalCities: 9, newCities: [],
+        densifiedVerifiedCities: ['北京', '上海', '深圳'],
+        insight: '<strong>一线核心城加密：</strong>未新开城市，全部 4 家新增集中于北上深顶流商圈（丽泽天街、长宁万宝国际、中洲湾等），单季现金净流出 1.47 亿元。',
+        unlistedNote: '财报确认本季净增 4 店（19→23），上述 3 家为核心媒体披露的精确开业店，另 1 家亦为原 9 城内加密。'
+      },
+      {
+        id: '25Q2', label: '2025 Q2', prevStores: 23, addStores: 6, totalStores: 29,
+        prevCities: 9, totalCities: 9, newCities: [],
+        densifiedVerifiedCities: ['北京', '深圳', '广州', '成都'],
+        insight: '<strong>华南+北京爆发式加密：</strong>仍聚焦原 9 城，深圳单季狂开 K11 / kaledo / 壹方城 / 壹方天地，北京再落蓝港 / 大融城 / 长楹天街；本季线下收入首超线上，现金首破 10 亿底线。',
+        unlistedNote: '注：媒体按 6 月底试营业口径统计达 31 店（故下方核实开业名单共 9 店），财报按正式全面运营口径确认期末 29 店（+6）。'
+      },
+      {
+        id: '25Q3', label: '2025 Q3', prevStores: 29, addStores: 10, totalStores: 39,
+        prevCities: 9, totalCities: 10, newCities: ['宁波'],
+        densifiedVerifiedCities: [],
+        insight: '<strong>跨出首批 9 城，首进二线宁波：</strong>单季净增 10 家（含首家加盟试点），正式切入第 10 城宁波（来福士广场店），其余 9 家为原有 9 城加密；同期 5999 童颜针破价引发上游厂商拉黑。',
+        unlistedNote: '25Q3 净增 10 店中，除新拓第 10 城宁波（来福士店）外，其余 9 家原城加密店公开渠道未逐店公布开业日与门牌号。'
+      },
+      {
+        id: '25Q4', label: '2025 Q4', prevStores: 39, addStores: 10, totalStores: 49,
+        prevCities: 10, totalCities: 15, newCities: ['天津', '西安', '苏州', '合肥', '昆明'],
+        densifiedVerifiedCities: [],
+        insight: '<strong>二线城市大跃进（+5 新城）：</strong>单季一口气新进天津、西安、苏州、合肥、昆明 5 座新一线/二线省会，总店扩至 49 家。<strong>关键拐点：</strong>这一批二线新店将在 2026 Q4 陆续满 12 个月，正检验异地复制天花板。',
+        unlistedNote: '本季净增 10 店（5 新城首店 + 5 存量城加密）；天津恒隆、苏州苏悦、合肥银泰、昆明同德为核心商圈核实点位，西安及存量加密店具体门牌未公开披露。'
+      },
+      {
+        id: '26Q1', label: '2026 Q1', prevStores: 49, addStores: 5, totalStores: 54,
+        prevCities: 15, totalCities: 16, newCities: ['南京'],
+        densifiedVerifiedCities: [],
+        insight: '<strong>补齐长三角核心南京（+1 新城）：</strong>2026 年 1 月起医美全面征收 6% 增值税，开店节奏放缓至单季 +5 家，新入驻第 16 城南京（金鹰世界店）；这也是新氧最后一次公开三阶段单店营收金额（成熟店 750 万/季）。',
+        unlistedNote: '本季净增 5 店（含新拓第 16 城南京金鹰世界店 + 4 家存量城加密店，存量加密门牌未逐一公开）。'
+      },
+      {
+        id: '26Q2', label: '2026 Q2', prevStores: 54, addStores: 11, totalStores: 65,
+        prevCities: 16, totalCities: 18, newCities: ['济南', '佛山'],
+        densifiedVerifiedCities: [],
+        insight: '<strong>单季最快扩店（+11 店 / +2 新城）：</strong>新进济南、佛山完成 18 城全国骨架（含第 2 家加盟店），同时老城大幅加密 9 店；本季 Non-GAAP 亏损收窄至 -21M，但此后财报不再披露三阶段单店营收金额。',
+        unlistedNote: '财报（SEC 6-K）正式确认本季新增济南、佛山两城，全网增至 65 店；具体 11 店的商场门牌号未在公开公告中逐店列出。'
+      },
+      {
+        id: '26Q3', label: '2026 Q3', prevStores: 65, addStores: 5, totalStores: 70,
+        prevCities: 18, totalCities: 18, newCities: [],
+        densifiedVerifiedCities: [],
+        insight: '<strong>停止拓城，转向 18 城深耕加密：</strong>无新增城市，全部 5 家新店为既有 18 城内部加密（68 直营 + 2 加盟）；成熟店增至 35 家（占 50%），但现金跌破 8 亿至 7.72 亿，单季剥离奇致激光计提超 2 亿重组费。',
+        unlistedNote: '本季净增 5 店均落在既有 18 城内，官方未公布 5 店具体门牌（全网单店年化继续横盘在 2,200 万元）。'
+      }
+    ];
+
+    // ======================== 2. 18 OFFICIAL CITIES (EXACT LON/LAT) ========================
+    const CITIES = [
+      { name: '北京', lon: 116.40, lat: 39.90, firstQ: '24Q4', tier: '一线', lx: -12, ly: -12, anchor: 'end' },
+      { name: '天津', lon: 117.20, lat: 39.13, firstQ: '25Q4', tier: '新一线', lx: 12, ly: 6, anchor: 'start' },
+      { name: '济南', lon: 117.00, lat: 36.65, firstQ: '26Q2', tier: '二线', lx: 12, ly: 4, anchor: 'start' },
+      { name: '西安', lon: 108.94, lat: 34.34, firstQ: '25Q4', tier: '新一线', lx: 0, ly: -12, anchor: 'middle' },
+      { name: '南京', lon: 118.80, lat: 32.06, firstQ: '26Q1', tier: '新一线', lx: -10, ly: -10, anchor: 'end' },
+      { name: '合肥', lon: 117.23, lat: 31.82, firstQ: '25Q4', tier: '二线', lx: -12, ly: 5, anchor: 'end' },
+      { name: '苏州', lon: 120.58, lat: 31.30, firstQ: '25Q4', tier: '新一线', lx: -11, ly: -10, anchor: 'end' },
+      { name: '上海', lon: 121.47, lat: 31.23, firstQ: '24Q4', tier: '一线', lx: 12, ly: -4, anchor: 'start' },
+      { name: '杭州', lon: 120.15, lat: 30.27, firstQ: '24Q4', tier: '新一线', lx: -11, ly: 14, anchor: 'end' },
+      { name: '宁波', lon: 121.55, lat: 29.87, firstQ: '25Q3', tier: '新一线', lx: 12, ly: 10, anchor: 'start' },
+      { name: '武汉', lon: 114.30, lat: 30.59, firstQ: '24Q4', tier: '新一线', lx: -10, ly: -10, anchor: 'end' },
+      { name: '成都', lon: 104.07, lat: 30.67, firstQ: '24Q4', tier: '新一线', lx: -12, ly: -4, anchor: 'end' },
+      { name: '重庆', lon: 106.55, lat: 29.56, firstQ: '24Q4', tier: '新一线', lx: 12, ly: 8, anchor: 'start' },
+      { name: '长沙', lon: 112.94, lat: 28.23, firstQ: '24Q4', tier: '新一线', lx: -11, ly: 6, anchor: 'end' },
+      { name: '昆明', lon: 102.83, lat: 24.88, firstQ: '25Q4', tier: '二线', lx: 0, ly: 18, anchor: 'middle' },
+      { name: '广州', lon: 113.26, lat: 23.13, firstQ: '24Q4', tier: '一线', lx: 0, ly: -14, anchor: 'middle' },
+      { name: '佛山', lon: 113.12, lat: 23.02, firstQ: '26Q2', tier: '二线', lx: -12, ly: 12, anchor: 'end' },
+      { name: '深圳', lon: 114.06, lat: 22.54, firstQ: '24Q4', tier: '一线', lx: 12, ly: 12, anchor: 'start' }
+    ];
+
+    // ======================== 3. VERIFIED MALL-LEVEL STORES ========================
+    const VERIFIED_STORES = [
+      // 24Q4 and earlier (Baseline 19 stores across 9 cities)
+      { city: '北京', name: '北京保利总部店（首店）', addr: '朝阳区东直门南大街14号保利商圈', q: '24Q4', date: '2023-05 开业', lon: 116.4337, lat: 39.9340 },
+      { city: '北京', name: '北京合生汇店', addr: '朝阳区西大望路甲22号合生汇商圈', q: '24Q4', date: '2024 年内开业', lon: 116.4785, lat: 39.8938 },
+      { city: '北京', name: '北京祥云小镇店', addr: '顺义区安泰大街9号中粮·祥云小镇', q: '24Q4', date: '2024 年内开业', lon: 116.5378, lat: 40.0885 },
+      { city: '上海', name: '上海正大广场店', addr: '浦东新区陆家嘴西路168号正大广场', q: '24Q4', date: '2024 年内开业', lon: 121.4995, lat: 31.2369 },
+      { city: '上海', name: '上海新淮海坊店', addr: '黄浦区淮海中路新淮海坊', q: '24Q4', date: '2024 年内开业', lon: 121.4607, lat: 31.2179 },
+      { city: '上海', name: '上海陆家嘴店', addr: '浦东新区陆家嘴中心商圈', q: '24Q4', date: '2024 年内开业', lon: 121.5150, lat: 31.2312 },
+      { city: '深圳', name: '深圳深业上城店', addr: '福田区皇岗路5001号深业上城', q: '24Q4', date: '2024 年内开业', lon: 114.0672, lat: 22.5582 },
+      { city: '深圳', name: '深圳地王星荟店', addr: '罗湖区深南东路5002号地王星荟', q: '24Q4', date: '2024 年内开业', lon: 114.1112, lat: 22.5432 },
+      { city: '广州', name: '广州 ICC 店', addr: '天河区天河北路239号广州环贸中心 ICC', q: '24Q4', date: '2024 年内开业', lon: 113.3256, lat: 23.1435 },
+      { city: '广州', name: '广州荔湾领展店', addr: '荔湾区黄沙大道8号领展购物广场', q: '24Q4', date: '2024 年内开业', lon: 113.2400, lat: 23.1110 },
+      { city: '成都', name: '成都悠方店', addr: '高新区交子大道成都悠方购物中心', q: '24Q4', date: '2024 年内开业', lon: 104.0680, lat: 30.5780 },
+      { city: '成都', name: '成都光环店', addr: '锦江区东大街/光环购物公园', q: '24Q4', date: '2024 年内开业', lon: 104.1150, lat: 30.6380 },
+      { city: '杭州', name: '杭州大悦城店', addr: '拱墅区隐秀路杭州大悦城', q: '24Q4', date: '2024 年内开业', lon: 120.1180, lat: 30.3080 },
+      { city: '杭州', name: '杭州来福士店', addr: '上城区钱江新城来福士中心', q: '24Q4', date: '2024 年内开业', lon: 120.2140, lat: 30.2510 },
+      { city: '武汉', name: '武汉天地店', addr: '江岸区芦沟桥路武汉天地商圈', q: '24Q4', date: '2024 年内开业', lon: 114.3070, lat: 30.6080 },
+      { city: '重庆', name: '重庆时代天街店', addr: '渝中区大坪龙湖时代天街', q: '24Q4', date: '2024 年中开业', lon: 106.5120, lat: 29.5410 },
+      { city: '长沙', name: '长沙世茂店', addr: '芙蓉区五一商圈世茂环球金融中心', q: '24Q4', date: '2024 年内开业', lon: 112.9760, lat: 28.1940 },
+      { city: '长沙', name: '长沙德思勤店', addr: '雨花区湘府中路德思勤四季汇', q: '24Q4', date: '2024 年内开业', lon: 113.0120, lat: 28.1050 },
+      { city: '长沙', name: '长沙大悦城店', addr: '开福区湘江北路北辰三角洲大悦城', q: '24Q4', date: '2024 年内开业', lon: 112.9820, lat: 28.2340 },
+
+      // 25Q1 Verified Exact Opening Dates
+      { city: '深圳', name: '深圳中洲湾店', addr: '福田区滨河大道9283号中洲湾 C Future City', q: '25Q1', date: '2025-02-28 开业', lon: 114.0347, lat: 22.5227 },
+      { city: '上海', name: '上海长宁旗舰店', addr: '长宁区延安西路 500 号万宝国际广场', q: '25Q1', date: '2025-03-13 开业', lon: 121.4342, lat: 31.2165 },
+      { city: '北京', name: '北京丽泽天街店', addr: '丰台区丽泽路龙湖丽泽天街', q: '25Q1', date: '2025-03-25 开业', lon: 116.3279, lat: 39.8659 },
+
+      // 25Q2 Verified Exact Opening Dates
+      { city: '北京', name: '北京蓝色港湾店', addr: '朝阳区朝阳公园路 6 号 SOLANA 蓝色港湾', q: '25Q2', date: '2025-04-01 开业', lon: 116.4754, lat: 39.9495 },
+      { city: '深圳', name: '深圳 kaledo 店', addr: '南山区文心六路保利文化广场 kaledo 嘉乐道', q: '25Q2', date: '2025-04-23 开业', lon: 113.9383, lat: 22.5172 },
+      { city: '成都', name: '成都仁和新城店', addr: '高新区府城大道仁和新城购物中心', q: '25Q2', date: '2025-04-24 开业', lon: 104.0530, lat: 30.5880 },
+      { city: '深圳', name: '深圳 K11 店', addr: '南山区太子湾 K11 ECOAST', q: '25Q2', date: '2025-04-28 开业', lon: 113.9136, lat: 22.4785 },
+      { city: '广州', name: '广州塔广场店', addr: '海珠区艺苑路广州塔广场', q: '25Q2', date: '2025-04-30 开业', lon: 113.3243, lat: 23.1066 },
+      { city: '北京', name: '北京中关村大融城店', addr: '海淀区中关村大街27号中关村 ART PARK 大融城', q: '25Q2', date: '2025-05-04 开业', lon: 116.3147, lat: 39.9806 },
+      { city: '深圳', name: '深圳壹方城店', addr: '宝安区新湖路99号前海壹方城', q: '25Q2', date: '2025-05-11 开业', lon: 113.8869, lat: 22.5542 },
+      { city: '北京', name: '北京长楹天街店', addr: '朝阳区常营中路龙湖长楹天街', q: '25Q2', date: '2025-05-26 开业', lon: 116.6015, lat: 39.9254 },
+      { city: '深圳', name: '深圳壹方天地店', addr: '龙华区龙华大道壹方天地商圈', q: '25Q2', date: '2025-06-30 开业', lon: 114.0285, lat: 22.6545 },
+
+      // 25Q3–26Q2 Verified Flagship Entries in Newly Entered Cities
+      { city: '宁波', name: '宁波来福士店（第 10 城首店）', addr: '江北区大庆南路宁波来福士广场', q: '25Q3', date: '2025 Q3 新拓城市首店', lon: 121.559, lat: 29.882 },
+      { city: '天津', name: '天津恒隆广场店', addr: '和平区兴安路天津恒隆广场', q: '25Q4', date: '2025 Q4 新拓城市首店', lon: 117.204, lat: 39.126 },
+      { city: '苏州', name: '苏州苏悦广场店', addr: '工业园区苏绣路苏州苏悦广场', q: '25Q4', date: '2025 Q4 新拓城市首店', lon: 120.680, lat: 31.318 },
+      { city: '合肥', name: '合肥银泰中心店', addr: '庐阳区长江中路合肥银泰中心商圈', q: '25Q4', date: '2025 Q4 新拓城市首店', lon: 117.285, lat: 31.864 },
+      { city: '昆明', name: '昆明同德广场商圈店', addr: '盘龙区北京路同德·昆明广场商圈', q: '25Q4', date: '2025 Q4 新拓城市首店', lon: 102.725, lat: 25.075 },
+      { city: '西安', name: '西安新拓门店（门牌未公开）', addr: '财报确认 25Q4 新入驻西安，公开渠道未披露具体门牌', q: '25Q4', date: '2025 Q4 新拓城市', lon: 108.940, lat: 34.340 },
+      { city: '南京', name: '南京金鹰世界店（第 16 城首店）', addr: '建邺区应天大街南京金鹰世界', q: '26Q1', date: '2026 Q1 新拓城市首店', lon: 118.742, lat: 32.025 },
+      { city: '济南', name: '济南新拓门店（门牌未公开）', addr: 'SEC 6-K 确认 26Q2 新入驻济南，公开渠道未披露具体门牌', q: '26Q2', date: '2026 Q2 新拓城市', lon: 117.000, lat: 36.650 },
+      { city: '佛山', name: '佛山新拓门店（门牌未公开）', addr: 'SEC 6-K 确认 26Q2 新入驻佛山，公开渠道未披露具体门牌', q: '26Q2', date: '2026 Q2 新拓城市', lon: 113.120, lat: 23.020 }
+    ];
+
+    const Q_ORDER = ['24Q4', '25Q1', '25Q2', '25Q3', '25Q4', '26Q1', '26Q2', '26Q3'];
+    function qIdx(q) { return Q_ORDER.indexOf(q); }
+
+    // ======================== 4. GEOGRAPHIC BASEMAP POLYGONS (REAL LON/LAT) ========================
+    // Clean simplified China mainland, Hainan & Taiwan contours (lon, lat)
+    const CHINA_MAINLAND = [
+      [121.5,53.3],[125.0,53.0],[127.5,50.2],[130.5,48.0],[134.8,48.3],[133.5,45.2],[131.0,42.8],
+      [128.0,41.6],[124.4,39.9],[121.6,38.9],[122.1,40.7],[119.5,39.9],[117.7,39.0],[118.8,37.8],
+      [122.6,37.4],[120.4,36.0],[119.2,34.8],[121.9,31.3],[121.0,30.5],[122.0,29.8],[121.5,28.5],
+      [120.5,27.2],[119.6,26.0],[118.1,24.4],[116.7,23.3],[114.2,22.3],[113.5,22.2],[110.9,21.4],
+      [110.0,20.3],[108.5,21.5],[106.7,22.0],[105.0,23.2],[102.5,22.4],[100.3,21.3],[98.8,24.0],
+      [97.5,28.0],[92.0,27.8],[88.0,27.4],[83.0,29.5],[79.0,32.5],[75.5,37.0],[73.6,39.5],
+      [76.0,40.5],[80.2,42.2],[83.0,46.8],[87.6,49.1],[90.8,47.5],[96.5,42.7],[104.5,41.8],
+      [111.5,43.8],[116.8,45.5],[119.5,47.0],[117.5,49.5],[120.5,51.5],[121.5,53.3]
+    ];
+    const HAINAN = [[109.2,19.8],[110.8,20.1],[111.0,19.3],[110.2,18.6],[109.5,18.2],[108.6,19.0],[109.2,19.8]];
+    const TAIWAN = [[121.5,25.3],[122.0,24.9],[121.6,23.6],[120.9,22.0],[120.3,22.6],[120.1,23.6],[120.8,24.7],[121.5,25.3]];
+    // Yangtze River & Yellow River subtle geographic guides
+    const YANGTZE = [[102.0,28.5],[104.6,28.8],[106.6,29.6],[109.5,31.0],[111.3,30.7],[114.3,30.6],[116.0,29.7],[118.8,32.1],[121.5,31.3]];
+    const YELLOW_R = [[103.8,36.1],[106.5,38.5],[108.5,40.5],[111.2,40.2],[110.4,34.6],[113.6,34.9],[117.0,36.7],[119.1,37.8]];
+
+    // View definitions
+    const VIEWS = {
+      east:  { type: 'geo', title: '18 城核心版图', lonMin: 99.5,  lonMax: 125.0, latMin: 19.8, latMax: 42.5 },
+      china: { type: 'geo', title: '中国全图视角', lonMin: 73.0,  lonMax: 135.5, latMin: 17.5, latMax: 54.0 },
+      yrd:   { type: 'geo', title: '长三角 6 城特写', lonMin: 116.2, lonMax: 122.8, latMin: 28.9, latMax: 33.1 },
+      prd:   { type: 'geo', title: '珠三角（广深佛）特写', lonMin: 112.4, lonMax: 114.8, latMin: 22.0, latMax: 23.6 },
+      bj:    { type: 'city', cityName: '北京', title: '北京微观商圈（7 店 · 最近邻虚线测距）', lonMin: 116.23, lonMax: 116.68, latMin: 39.82, latMax: 40.13, center: [116.43, 39.92], gridKm: 5 },
+      sz:    { type: 'city', cityName: '深圳', title: '深圳微观商圈（7 店 · 最近邻虚线测距）', lonMin: 113.83, lonMax: 114.17, latMin: 22.45, latMax: 22.69, center: [114.00, 22.54], gridKm: 5 },
+      sh:    { type: 'city', cityName: '上海', title: '上海微观商圈（4 店 · 最近邻虚线测距）', lonMin: 121.40, lonMax: 121.55, latMin: 31.18, latMax: 31.27, center: [121.47, 31.23], gridKm: 2 },
+      gz:    { type: 'city', cityName: '广州', title: '广州微观商圈（3 店 · 最近邻虚线测距）', lonMin: 113.20, lonMax: 113.38, latMin: 23.07, latMax: 23.18, center: [113.30, 23.12], gridKm: 2 },
+      cd:    { type: 'city', cityName: '成都', title: '成都微观商圈（3 店 · 最近邻虚线测距）', lonMin: 104.01, lonMax: 104.16, latMin: 30.54, latMax: 30.67, center: [104.07, 30.60], gridKm: 2 },
+      cs:    { type: 'city', cityName: '长沙', title: '长沙微观商圈（3 店 · 最近邻虚线测距）', lonMin: 112.90, lonMax: 113.09, latMin: 28.07, latMax: 28.27, center: [112.98, 28.18], gridKm: 5 }
+    };
+
+    // Haversine Great-Circle Distance (km)
+    function haversineKm(lon1, lat1, lon2, lat2) {
+      const R = 6371.0;
+      const toRad = d => d * Math.PI / 180;
+      const p1 = toRad(lat1), p2 = toRad(lat2);
+      const dp = toRad(lat2 - lat1), dl = toRad(lon2 - lon1);
+      const a = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(a));
+    }
+
+    function computeNearestMap(stores) {
+      const nearest = new Map(); // store.name -> { target, km }
+      const edges = [];
+      const seen = new Set();
+      stores.forEach((s, i) => {
+        let best = null, bestD = Infinity;
+        stores.forEach((t, j) => {
+          if (i === j) return;
+          const d = haversineKm(s.lon, s.lat, t.lon, t.lat);
+          if (d < bestD) { bestD = d; best = t; }
+        });
+        if (best) {
+          nearest.set(s.name, { target: best, km: bestD });
+          const pairKey = [s.name, best.name].sort().join('||');
+          if (!seen.has(pairKey)) {
+            seen.add(pairKey);
+            edges.push({ a: s, b: best, km: bestD });
+          }
+        }
+      });
+      return { nearest, edges };
+    }
+
+    // ======================== 5. STATE & HELPERS ========================
+    let curQIdx = 1; // Default 25Q2 in Beijing micro view so user immediately sees Navy existing + Pink newly-opened stores + dashed km distances!
+    let curView = 'bj';
+    let selectedCity = '北京';
+    let playTimer = null;
+
+    const NAVY = '#1e3a8a';
+    const NAVY_LIGHT = '#2563eb';
+    const PINK = '#ec4899';
+
+    function tok(name, fb) {
+      const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return v || fb;
+    }
+
+    const NS = 'http://www.w3.org/2000/svg';
+    function el(tag, attrs, parent) {
+      const n = document.createElementNS(NS, tag);
+      for (const k in attrs) n.setAttribute(k, attrs[k]);
+      if (parent) parent.appendChild(n);
+      return n;
+    }
+    function txt(str, attrs, parent) {
+      const n = el('text', attrs, parent);
+      n.textContent = str;
+      return n;
+    }
+
+    const tipEl = document.getElementById('map-tooltip');
+    function showTip(evt, html) {
+      tipEl.innerHTML = html;
+      tipEl.style.opacity = '1';
+      moveTip(evt);
+    }
+    function moveTip(evt) {
+      const pad = 14, w = tipEl.offsetWidth || 230, h = tipEl.offsetHeight || 110;
+      let x = evt.clientX + pad, y = evt.clientY - h / 2;
+      if (x + w > window.innerWidth - 10) x = evt.clientX - w - pad;
+      if (y < 10) y = 10;
+      if (y + h > window.innerHeight - 10) y = window.innerHeight - h - 10;
+      tipEl.style.left = x + 'px';
+      tipEl.style.top = y + 'px';
+    }
+    function hideTip() { tipEl.style.opacity = '0'; }
+
+    // ======================== 6. RENDER TIMELINE ========================
+    function renderTimeline() {
+      const strip = document.getElementById('q-strip');
+      strip.innerHTML = '';
+      QUARTERS.forEach((q, idx) => {
+        const b = document.createElement('button');
+        b.className = 'q-btn' + (idx === curQIdx ? ' active' : '');
+        b.innerHTML = `${q.id}<span class="q-delta">+${q.addStores}</span>`;
+        b.addEventListener('click', () => {
+          stopPlay();
+          curQIdx = idx;
+          renderAll();
+        });
+        strip.appendChild(b);
+      });
+    }
+
+    // ======================== 7. RENDER MAP ========================
+    function renderMap() {
+      const qObj = QUARTERS[curQIdx];
+      const curQ = qObj.id;
+      const curOrd = qIdx(curQ);
+      const v = VIEWS[curView];
+
+      const W = 720, H = 500;
+      const stage = document.getElementById('map-stage');
+      stage.innerHTML = '';
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' }, stage);
+
+      const bgCol = tok('--background', '#f8fafc');
+      const cardCol = tok('--card', '#ffffff');
+      const borderCol = tok('--border', '#e2e8f0');
+      const fgCol = tok('--foreground', '#0f172a');
+      const mutedCol = tok('--muted-foreground', '#64748b');
+      const isDark = (() => {
+        const c = bgCol.replace('#', '');
+        if (c.length === 6) {
+          const r = parseInt(c.slice(0,2),16), g = parseInt(c.slice(2,4),16), b = parseInt(c.slice(4,6),16);
+          return (r*0.299 + g*0.587 + b*0.114) < 128;
+        }
+        return document.documentElement.classList.contains('dark');
+      })();
+
+      const landFill = isDark ? '#162033' : '#edf2f7';
+      const landStroke = isDark ? '#334155' : '#cbd5e1';
+      const navyColor = isDark ? '#3b82f6' : NAVY; // bright enough on dark bg while clearly deep blue!
+      const navyCore = isDark ? '#1d4ed8' : '#1e3a8a';
+
+      // Projection with cos(midLat) aspect correction
+      const midLat = (v.latMin + v.latMax) / 2;
+      const cosLat = Math.cos(midLat * Math.PI / 180);
+      const pad = 28;
+      const spanX = (v.lonMax - v.lonMin) * cosLat;
+      const spanY = (v.latMax - v.latMin);
+      const scale = Math.min((W - pad * 2) / spanX, (H - pad * 2) / spanY);
+      const mapW = spanX * scale, mapH = spanY * scale;
+      const offX = (W - mapW) / 2, offY = (H - mapH) / 2;
+
+      const proj = (lon, lat) => [
+        offX + (lon - v.lonMin) * cosLat * scale,
+        offY + (v.latMax - lat) * scale
+      ];
+
+      // Subtle lat/lon graticule
+      const gridStep = v.type === 'city' ? 0.1 : (curView === 'china' ? 10 : (curView === 'east' ? 5 : 1));
+      for (let lon = Math.ceil(v.lonMin / gridStep) * gridStep; lon <= v.lonMax; lon += gridStep) {
+        const [x1] = proj(lon, v.latMin);
+        el('line', { x1, y1: 0, x2: x1, y2: H, stroke: borderCol, 'stroke-width': '0.6', opacity: '0.55' }, svg);
+      }
+      for (let lat = Math.ceil(v.latMin / gridStep) * gridStep; lat <= v.latMax; lat += gridStep) {
+        const [, y1] = proj(v.lonMin, lat);
+        el('line', { x1: 0, y1, x2: W, y2: y1, stroke: borderCol, 'stroke-width': '0.6', opacity: '0.55' }, svg);
+      }
+
+      // Draw Basemap
+      if (v.type === 'geo') {
+        const polyPath = pts => pts.map((p, i) => {
+          const [x, y] = proj(p[0], p[1]);
+          return (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1);
+        }).join(' ') + ' Z';
+        const linePath = pts => pts.map((p, i) => {
+          const [x, y] = proj(p[0], p[1]);
+          return (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1);
+        }).join(' ');
+
+        el('path', { d: polyPath(CHINA_MAINLAND), fill: landFill, stroke: landStroke, 'stroke-width': '1.4' }, svg);
+        el('path', { d: polyPath(HAINAN), fill: landFill, stroke: landStroke, 'stroke-width': '1.2' }, svg);
+        el('path', { d: polyPath(TAIWAN), fill: landFill, stroke: landStroke, 'stroke-width': '1.2' }, svg);
+        el('path', { d: linePath(YANGTZE), fill: 'none', stroke: isDark ? '#1e3a5f' : '#cbd5e1', 'stroke-width': '1.2', 'stroke-dasharray': '4,3' }, svg);
+        el('path', { d: linePath(YELLOW_R), fill: 'none', stroke: isDark ? '#1e3a5f' : '#cbd5e1', 'stroke-width': '1.1', 'stroke-dasharray': '4,3' }, svg);
+
+        // Plot Cities
+        CITIES.forEach(c => {
+          const fOrd = qIdx(c.firstQ);
+          if (fOrd > curOrd) return; // Not opened yet
+          const [x, y] = proj(c.lon, c.lat);
+          if (x < -10 || x > W + 10 || y < -10 || y > H + 10) return;
+
+          const isNewCity = (fOrd === curOrd);
+          const verifiedNewHere = VERIFIED_STORES.filter(s => s.city === c.name && s.q === curQ);
+          const verifiedPrevHere = VERIFIED_STORES.filter(s => s.city === c.name && qIdx(s.q) < curOrd);
+          const hasDensifiedNew = !isNewCity && verifiedNewHere.length > 0;
+          const isSelected = selectedCity === c.name;
+
+          const g = el('g', { cursor: 'pointer' }, svg);
+
+          if (isNewCity) {
+            // Pure Pink + pulse halo
+            el('circle', { cx: x, cy: y, r: 9, fill: PINK, class: 'pink-pulse' }, g);
+            el('circle', { cx: x, cy: y, r: isSelected ? 10 : 8.5, fill: PINK, stroke: '#ffffff', 'stroke-width': '2' }, g);
+            txt('NEW', { x, y: y - 13, 'text-anchor': 'middle', fill: PINK, 'font-size': '12', 'font-weight': '800' }, g);
+          } else if (hasDensifiedNew) {
+            // Existing city (Navy core) + Verified new stores this quarter (Pink outer ring + pulse)
+            el('circle', { cx: x, cy: y, r: 10, fill: PINK, class: 'pink-pulse' }, g);
+            el('circle', { cx: x, cy: y, r: isSelected ? 10.5 : 9, fill: navyCore, stroke: PINK, 'stroke-width': '3.5' }, g);
+            txt(`+${verifiedNewHere.length}`, { x: x + 13, y: y - 10, 'text-anchor': 'start', fill: PINK, 'font-size': '12', 'font-weight': '800' }, g);
+          } else {
+            // Pure Existing city (Deep Navy)
+            el('circle', { cx: x, cy: y, r: isSelected ? 9 : 7, fill: navyCore, stroke: '#ffffff', 'stroke-width': '1.8' }, g);
+          }
+
+          // Smart City Label (special positioning in zoomed views)
+          let lx = c.lx, ly = c.ly, anc = c.anchor;
+          if (curView === 'yrd' || curView === 'prd') {
+            lx = 13; ly = 4; anc = 'start';
+            if (c.name === '佛山') { lx = -13; ly = 6; anc = 'end'; }
+            if (c.name === '苏州') { lx = -13; ly = -8; anc = 'end'; }
+          }
+          // Halo behind text for legibility
+          txt(c.name, {
+            x: x + lx, y: y + ly, 'text-anchor': anc,
+            fill: isNewCity ? PINK : fgCol,
+            stroke: cardCol, 'stroke-width': '3', 'paint-order': 'stroke',
+            'font-size': (curView === 'china' ? '12' : '13'),
+            'font-weight': (isNewCity || hasDensifiedNew || isSelected) ? '800' : '600'
+          }, g);
+
+          g.addEventListener('mouseenter', e => {
+            const statusStr = isNewCity
+              ? `<span style="color:${PINK};font-weight:700">当季新拓城市（${curQ} 首进）</span>`
+              : (hasDensifiedNew
+                ? `<span style="color:${PINK};font-weight:700">存量城内加密（核实当季 +${verifiedNewHere.length} 店）</span>`
+                : `<span style="color:${navyColor};font-weight:700">上季存量已入驻城市（首进 ${c.firstQ}）</span>`);
+            let storesHtml = '';
+            if (verifiedNewHere.length) {
+              storesHtml += `<div style="margin-top:6px;color:${PINK};font-weight:700">当季核实新增：</div>` +
+                verifiedNewHere.map(s => `<div>• ${s.name}（${s.date}）</div>`).join('');
+            }
+            if (verifiedPrevHere.length) {
+              storesHtml += `<div style="margin-top:5px;color:${navyColor};font-weight:700">此前核实存量（${verifiedPrevHere.length} 店）：</div>` +
+                verifiedPrevHere.slice(0, 4).map(s => `<div>• ${s.name}</div>`).join('') +
+                (verifiedPrevHere.length > 4 ? `<div style="color:var(--muted-foreground)">…等共 ${verifiedPrevHere.length} 家（点击查看全部）</div>` : '');
+            }
+            showTip(e, `<div style="font-weight:700;font-size:13px;margin-bottom:4px">${c.name}（${c.tier}）</div><div>${statusStr}</div>${storesHtml}`);
+          });
+          g.addEventListener('mousemove', moveTip);
+          g.addEventListener('mouseleave', hideTip);
+          g.addEventListener('click', () => {
+            selectedCity = (selectedCity === c.name) ? null : c.name;
+            renderAll();
+          });
+        });
+
+        // Subtle watermark tag inside map
+        txt(`${v.title} · ${curQ}（${qObj.totalCities}城 / ${qObj.totalStores}店）`, {
+          x: 14, y: 24, fill: mutedCol, 'font-size': '12', 'font-weight': '600'
+        }, svg);
+
+      } else {
+        // MICRO CITY VIEW: Verified District Mall Locations + Nearest-Neighbor Dashed Distance Lines!
+        const cityStores = VERIFIED_STORES.filter(s => s.city === v.cityName && qIdx(s.q) <= curOrd);
+        const { nearest, edges } = computeNearestMap(cityStores);
+
+        // Compute pixels per km at midLat for true scale bar & 5km radius ring!
+        const kmPerDegLat = 111.32;
+        const pxPerKm = scale / kmPerDegLat;
+
+        // Draw subtle geographic center reference rings (5km & 10km)
+        const [cx0, cy0] = proj(v.center[0], v.center[1]);
+        [v.gridKm, v.gridKm * 2].forEach(rKm => {
+          const rPx = rKm * pxPerKm;
+          if (rPx > 20 && rPx < 360) {
+            el('circle', { cx: cx0, cy: cy0, r: rPx, fill: 'none', stroke: borderCol, 'stroke-width': '1', 'stroke-dasharray': '4,5', opacity: '0.75' }, svg);
+          }
+        });
+
+        // Header label
+        txt(`${v.title} · 截至 ${curQ}（${cityStores.length} 店）`, {
+          x: 14, y: 24, fill: mutedCol, 'font-size': '12', 'font-weight': '600'
+        }, svg);
+
+        // Draw Nearest-Neighbor Dashed Lines & Distance Pills FIRST (below markers)
+        const placedBadges = [];
+        edges.forEach(edge => {
+          const [x1, y1] = proj(edge.a.lon, edge.a.lat);
+          const [x2, y2] = proj(edge.b.lon, edge.b.lat);
+          const involvesNew = (edge.a.q === curQ || edge.b.q === curQ);
+          const isOverlapWarn = edge.km < 3.0;
+          const lineCol = involvesNew ? PINK : (isDark ? '#60a5fa' : '#3b82f6');
+
+          // Dashed connector line
+          el('line', {
+            x1, y1, x2, y2,
+            stroke: lineCol,
+            'stroke-width': involvesNew ? '2.2' : '1.8',
+            'stroke-dasharray': '6,4',
+            opacity: involvesNew ? '0.92' : '0.8'
+          }, svg);
+
+          // Midpoint pill position with gentle perpendicular offset to avoid collision
+          let mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+          const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+          const nx = -dy / len, ny = dx / len;
+          // Nudge away from any previously placed badge
+          for (let tries = 0; tries < 4; tries++) {
+            const clash = placedBadges.some(p => Math.hypot(p.x - mx, p.y - my) < 36);
+            if (!clash) break;
+            const sign = (tries % 2 === 0 ? 1 : -1) * (12 + tries * 6);
+            mx = (x1 + x2) / 2 + nx * sign;
+            my = (y1 + y2) / 2 + ny * sign;
+          }
+          placedBadges.push({ x: mx, y: my });
+
+          const labelTxt = `${edge.km.toFixed(1)} km${isOverlapWarn ? ' ⚠' : ''}`;
+          const pillW = isOverlapWarn ? 74 : 58, pillH = 22;
+          const badgeG = el('g', { cursor: 'pointer' }, svg);
+          el('rect', {
+            x: mx - pillW / 2, y: my - pillH / 2, width: pillW, height: pillH, rx: 11,
+            fill: cardCol,
+            stroke: isOverlapWarn ? tok('--warning', '#d97706') : lineCol,
+            'stroke-width': '1.4'
+          }, badgeG);
+          txt(labelTxt, {
+            x: mx, y: my + 4.5, 'text-anchor': 'middle',
+            fill: isOverlapWarn ? tok('--warning', '#d97706') : (involvesNew ? PINK : navyColor),
+            'font-size': '12', 'font-weight': '700'
+          }, badgeG);
+
+          badgeG.addEventListener('mouseenter', e => {
+            showTip(e, `
+              <div style="font-weight:700;font-size:13px;margin-bottom:4px">最近邻直线距离：${edge.km.toFixed(2)} km</div>
+              <div>• ${edge.a.name}（${edge.a.q}）</div>
+              <div>• ${edge.b.name}（${edge.b.q}）</div>
+              ${isOverlapWarn ? '<div style="margin-top:5px;color:var(--warning);font-weight:700">⚠ 低于 3 km：处于高重叠商圈，存在潜在内部客流蚕食风险</div>' : '<div style="margin-top:5px;color:var(--muted-foreground)">对照金星播客目标半径：3–5 公里 / 打车 15 分钟</div>'}
+            `);
+          });
+          badgeG.addEventListener('mousemove', moveTip);
+          badgeG.addEventListener('mouseleave', hideTip);
+        });
+
+        // Draw Store Markers & Labels
+        cityStores.forEach(s => {
+          const [x, y] = proj(s.lon, s.lat);
+          const isNew = (s.q === curQ);
+          const nn = nearest.get(s.name);
+          const g = el('g', { cursor: 'pointer' }, svg);
+
+          if (isNew) {
+            el('circle', { cx: x, cy: y, r: 11, fill: PINK, class: 'pink-pulse' }, g);
+            el('circle', { cx: x, cy: y, r: 9, fill: PINK, stroke: '#ffffff', 'stroke-width': '2.2' }, g);
+          } else {
+            el('circle', { cx: x, cy: y, r: 8, fill: navyCore, stroke: '#ffffff', 'stroke-width': '2' }, g);
+          }
+
+          // Smart per-store label offsets so zero labels overlap badges or markers
+          let dx = 12, dy = 4, anc = 'start';
+          if (s.name.includes('蓝色港湾')) { dx = 12; dy = -8; }
+          else if (s.name.includes('保利')) { dx = -12; dy = -8; anc = 'end'; }
+          else if (s.name.includes('合生汇')) { dx = 12; dy = 14; }
+          else if (s.name.includes('丽泽')) { dx = -12; dy = 14; anc = 'end'; }
+          else if (s.name.includes('大融城')) { dx = -12; dy = -8; anc = 'end'; }
+          else if (s.name.includes('长楹')) { dx = -12; dy = -12; anc = 'end'; }
+          else if (s.name.includes('中洲湾')) { dx = -12; dy = 14; anc = 'end'; }
+          else if (s.name.includes('kaledo')) { dx = -12; dy = -10; anc = 'end'; }
+          else if (s.name.includes('K11')) { dx = 12; dy = 14; }
+          else if (s.name.includes('壹方城')) { dx = 12; dy = -10; }
+          else if (s.name.includes('深业上城')) { dx = -12; dy = -10; anc = 'end'; }
+          else if (s.name.includes('地王')) { dx = -12; dy = 14; anc = 'end'; }
+          else if (s.name.includes('正大')) { dx = -12; dy = -10; anc = 'end'; }
+          else if (s.name.includes('陆家嘴')) { dx = -12; dy = 16; anc = 'end'; }
+          else if (s.name.includes('新淮海')) { dx = 12; dy = 14; }
+          else if (s.name.includes('长宁')) { dx = 12; dy = -10; }
+          else if (s.name.includes('仁和新城')) { dx = -12; dy = -10; anc = 'end'; }
+          else if (s.name.includes('悠方')) { dx = 12; dy = 14; }
+
+          txt(s.name.replace(v.cityName, ''), {
+            x: x + dx, y: y + dy, 'text-anchor': anc,
+            fill: isNew ? PINK : fgCol,
+            stroke: cardCol, 'stroke-width': '3.5', 'paint-order': 'stroke',
+            'font-size': '13', 'font-weight': isNew ? '800' : '600'
+          }, g);
+
+          g.addEventListener('mouseenter', e => {
+            const nnHtml = nn
+              ? `<div style="margin-top:5px;padding-top:5px;border-top:1px solid var(--border)"><strong>最近邻店铺：</strong>${nn.target.name}<br/><strong>直线距离：</strong><span style="color:${nn.km < 3 ? 'var(--warning)' : (isNew ? PINK : navyColor)};font-weight:800">${nn.km.toFixed(2)} km</span>${nn.km < 3 ? '（⚠ 近邻高重叠）' : ''}</div>`
+              : '';
+            showTip(e, `
+              <div style="font-weight:700;font-size:13px;margin-bottom:4px">${s.name}</div>
+              <div style="color:${isNew ? PINK : navyColor};font-weight:700;margin-bottom:4px">${isNew ? `当季新增（${s.date}）` : `上季存量（${s.date}）`}</div>
+              <div style="color:var(--muted-foreground)">商圈地址：${s.addr}</div>
+              ${nnHtml}
+            `);
+          });
+          g.addEventListener('mousemove', moveTip);
+          g.addEventListener('mouseleave', hideTip);
+        });
+
+        // Draw Metric Scale Bar at Bottom-Left
+        const barKm = v.gridKm;
+        const barPx = Math.max(40, Math.min(140, barKm * pxPerKm));
+        const sbX = 18, sbY = H - 32;
+        el('line', { x1: sbX, y1: sbY, x2: sbX + barPx, y2: sbY, stroke: fgCol, 'stroke-width': '2' }, svg);
+        el('line', { x1: sbX, y1: sbY - 4, x2: sbX, y2: sbY + 4, stroke: fgCol, 'stroke-width': '2' }, svg);
+        el('line', { x1: sbX + barPx, y1: sbY - 4, x2: sbX + barPx, y2: sbY + 4, stroke: fgCol, 'stroke-width': '2' }, svg);
+        txt(`比例尺：${barKm} km`, { x: sbX + barPx + 8, y: sbY + 4, fill: mutedCol, 'font-size': '12', 'font-weight': '600' }, svg);
+
+        // Compute distance stats for caption
+        const allKm = Array.from(nearest.values()).map(o => o.km);
+        if (allKm.length) {
+          const avgKm = (allKm.reduce((a, b) => a + b, 0) / allKm.length).toFixed(2);
+          const minKm = Math.min(...allKm).toFixed(2);
+          const maxKm = Math.max(...allKm).toFixed(2);
+          document.getElementById('map-caption').textContent = `${v.cityName}（${cityStores.length}店）平均最近邻距离 ${avgKm} km ｜ 最短 ${minKm} km ｜ 最长 ${maxKm} km（Haversine 直线距离）`;
+        } else {
+          document.getElementById('map-caption').textContent = '仅展示已公开核实地址的门店';
+        }
+      }
+
+      if (v.type === 'geo') {
+        document.getElementById('map-caption').textContent = '地图坐标为真实经纬度投影；点击任一标点可锁定城市详情，或切换上方微观商圈查看最近邻 km 虚线测距';
+      }
+      document.getElementById('map-ratio').textContent = `深蓝存量 ${qObj.prevStores} 家 ｜ 粉色新增 +${qObj.addStores} 家（占期末 ${(qObj.addStores/qObj.totalStores*100).toFixed(1)}%）`;
+    }
+
+    // ======================== 8. RENDER SIDE PANEL ========================
+    function renderPanel() {
+      const qObj = QUARTERS[curQIdx];
+      const curQ = qObj.id;
+      const curOrd = qIdx(curQ);
+
+      document.getElementById('panel-q-title').textContent = `${qObj.label} 门店扩张复盘`;
+      document.getElementById('panel-city-badge').textContent = qObj.newCities.length
+        ? `新拓 +${qObj.newCities.length} 城：${qObj.newCities.join('、')}`
+        : '本季无新拓城（既有城市加密）';
+      document.getElementById('kpi-prev').textContent = `${qObj.prevStores} 店`;
+      document.getElementById('kpi-add').textContent = `+${qObj.addStores} 店`;
+      document.getElementById('kpi-tot').textContent = `${qObj.totalStores} 店 / ${qObj.totalCities} 城`;
+      document.getElementById('panel-insight').innerHTML = qObj.insight;
+
+      const listEl = document.getElementById('store-list');
+      const headerEl = document.getElementById('list-header');
+      const clearBtn = document.getElementById('clear-city-btn');
+      listEl.innerHTML = '';
+
+      if (selectedCity) {
+        headerEl.textContent = `${selectedCity} · 已核实门店与最近邻距离（截至 ${curQ}）`;
+        clearBtn.style.display = 'inline-block';
+        const allInCity = VERIFIED_STORES.filter(s => s.city === selectedCity && qIdx(s.q) <= curOrd);
+        const { nearest } = computeNearestMap(allInCity);
+        const newList = allInCity.filter(s => s.q === curQ);
+        const prevList = allInCity.filter(s => qIdx(s.q) < curOrd);
+        const fmtDist = s => {
+          const nn = nearest.get(s.name);
+          if (!nn) return '';
+          const warnTxt = nn.km < 3 ? ' <span style="color:var(--warning);font-weight:700">⚠ &lt;3km 重叠带</span>' : '';
+          return `<div style="margin-top:3px;font-variant-numeric:tabular-nums;">┄ 最近邻：<strong>${nn.target.name.replace(selectedCity, '')}</strong>（<strong>${nn.km.toFixed(2)} km</strong>）${warnTxt}</div>`;
+        };
+        newList.forEach(s => {
+          listEl.innerHTML += `<div class="store-item is-pink"><span class="tag-chip chip-pink">当季新增</span><strong>${s.name}</strong><div style="color:var(--muted-foreground);margin-top:2px">${s.date} ｜ ${s.addr}</div>${fmtDist(s)}</div>`;
+        });
+        prevList.forEach(s => {
+          listEl.innerHTML += `<div class="store-item is-navy"><span class="tag-chip chip-navy">上季存量</span><strong>${s.name}</strong><div style="color:var(--muted-foreground);margin-top:2px">${s.date} ｜ ${s.addr}</div>${fmtDist(s)}</div>`;
+        });
+        if (!newList.length && !prevList.length) {
+          listEl.innerHTML = `<div class="store-item">截至 ${curQ}，该城市尚无公开逐店明细。</div>`;
+        }
+      } else {
+        headerEl.textContent = `${curQ} 新增门店（粉色）与核实地址明细`;
+        clearBtn.style.display = 'none';
+
+        const qNewStores = VERIFIED_STORES.filter(s => s.q === curQ);
+        if (qNewStores.length) {
+          qNewStores.forEach(s => {
+            listEl.innerHTML += `<div class="store-item is-pink"><span class="tag-chip chip-pink">当季新增 · ${s.city}</span><strong>${s.name}</strong><div style="color:var(--muted-foreground);margin-top:2px">${s.date} ｜ ${s.addr}</div></div>`;
+          });
+        }
+        // Always show transparent note on unlisted densification stores
+        listEl.innerHTML += `<div class="store-item" style="border-left:3.5px solid var(--warning)"><span class="tag-chip chip-warn">公开口径说明</span>${qObj.unlistedNote}</div>`;
+
+        // Also list previous quarter cities summary in Navy
+        const prevCityNames = CITIES.filter(c => qIdx(c.firstQ) < curOrd).map(c => c.name);
+        listEl.innerHTML += `<div class="store-item is-navy"><span class="tag-chip chip-navy">上季存量 ${qObj.prevCities} 城（${qObj.prevStores} 店）</span><div style="margin-top:3px;color:var(--muted-foreground)">${prevCityNames.join('、')}</div></div>`;
+      }
+    }
+
+    // ======================== 9. PLAYBACK & EVENTS ========================
+    const playBtn = document.getElementById('play-btn');
+    function stopPlay() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+        playBtn.textContent = '▶ 播放 7 季扩张动画';
+      }
+    }
+    playBtn.addEventListener('click', () => {
+      if (playTimer) {
+        stopPlay();
+        return;
+      }
+      selectedCity = null;
+      curQIdx = 0;
+      renderAll();
+      playBtn.textContent = '⏸ 暂停播放';
+      playTimer = setInterval(() => {
+        if (curQIdx < QUARTERS.length - 1) {
+          curQIdx++;
+          renderAll();
+        } else {
+          stopPlay();
+        }
+      }, 1700);
+    });
+
+    document.getElementById('view-bar').addEventListener('click', e => {
+      const btn = e.target.closest('.view-btn');
+      if (!btn) return;
+      document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curView = btn.dataset.view;
+      if (VIEWS[curView].type === 'city') {
+        selectedCity = VIEWS[curView].cityName;
+      } else {
+        selectedCity = null;
+      }
+      renderAll();
+    });
+
+    document.getElementById('clear-city-btn').addEventListener('click', () => {
+      selectedCity = null;
+      renderAll();
+    });
+
+    function renderAll() {
+      renderTimeline();
+      renderMap();
+      renderPanel();
+    }
+
+    renderAll();
+    window.addEventListener('themechange', renderAll);
+  </script>
+</body>
+</html>
