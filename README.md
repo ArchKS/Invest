@@ -128,12 +128,15 @@
 ## 标的
 
 - [hui_xian_reit_analysis.md](标的/hui_xian_reit_analysis.md)
-- [Retis_汇贤产业信托_20260608.md](标的/Retis_汇贤产业信托_20260608.md)
-- [RETIs_汇贤.md](标的/RETIs_汇贤.md)
 
 ## 医药
 
-- [top20_mnc_patent_cliff_2030.md](医药/top20_mnc_patent_cliff_2030.md)
+- [MNC专利期.md](医药/MNC专利期.md)
+
+## 标的
+
+- [Retis_汇贤产业信托_20260608.md](标的/Retis_汇贤产业信托_20260608.md)
+- [RETIs_汇贤.md](标的/RETIs_汇贤.md)
 
 ## 存在与匮乏
 
@@ -335,7 +338,6 @@
 
 ### 医药/康方
 
-- [MagrolimabVsAk117.md](医药/康方/MagrolimabVsAk117.md)
 - [原始QA_后线交叉用药.md](医药/康方/原始QA_后线交叉用药.md)
 - [smmt.md](医药/康方/smmt.md)
 
