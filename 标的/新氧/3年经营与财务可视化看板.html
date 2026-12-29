@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新氧（NASDAQ: SY）过去 3 年经营与财务可视化看板（2023Q4 – 2026Q3）</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script>
+    // Mandatory Standalone Browser Theme Polyfill (RULE[user_global])
+    (function () {
+      const hasHostTokens = Boolean(
+        getComputedStyle(document.documentElement).getPropertyValue('--foreground').trim()
+      );
+      if (!hasHostTokens) {
+        const style = document.createElement('style');
+        style.id = 'standalone-theme-fallback';
+        style.textContent = `
+          :root {
+            --background: #f8fafc;
+            --content: #ffffff;
+            --card: #ffffff;
+            --sidebar: #f1f5f9;
+            --border: #e2e8f0;
+            --card-border: #e2e8f0;
+            --foreground: #0f172a;
+            --muted-foreground: #64748b;
+            --placeholder: #94a3b8;
+            --code-foreground: #334155;
+            --primary: #2563eb;
+            --primary-foreground: #ffffff;
+            --secondary: #e2e8f0;
+            --secondary-foreground: #1e293b;
+            --accent: #eff6ff;
+            --link: #2563eb;
+            --success: #16a34a;
+            --warning: #d97706;
+            --error: #dc2626;
+            --chart-1: #2563eb;
+            --chart-2: #0d9488;
+            --chart-3: #d97706;
+            --chart-4: #7c3aed;
+            --chart-5: #dc2626;
+            --chart-6: #0284c7;
+          }
+          @media (prefers-color-scheme: dark) {
+            :root {
+              --background: #0b1120;
+              --content: #0f172a;
+              --card: #111827;
+              --sidebar: #1e293b;
+              --border: #263248;
+              --card-border: #263248;
+              --foreground: #f1f5f9;
+              --muted-foreground: #94a3b8;
+              --placeholder: #64748b;
+              --code-foreground: #cbd5e1;
+              --primary: #3b82f6;
+              --primary-foreground: #ffffff;
+              --secondary: #1e293b;
+              --secondary-foreground: #e2e8f0;
+              --accent: #1e3a5f;
+              --link: #60a5fa;
+              --success: #22c55e;
+              --warning: #f59e0b;
+              --error: #ef4444;
+              --chart-1: #3b82f6;
+              --chart-2: #14b8a6;
+              --chart-3: #f59e0b;
+              --chart-4: #a78bfa;
+              --chart-5: #f87171;
+              --chart-6: #38bdf8;
+            }
+          }
+          body {
+            background: var(--background);
+            color: var(--foreground);
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
+            padding: 0;
+          }
+          .page-shell {
+            max-width: 1180px;
+            margin: 20px auto 40px;
+            padding: 0 20px;
+          }
+        `;
+        document.head.appendChild(style);
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        const notify = () => window.dispatchEvent(new Event('themechange'));
+        if (mq.addEventListener) mq.addEventListener('change', notify);
+        else if (mq.addListener) mq.addListener(notify);
+      }
+    })();
+  </script>
+  <style>
+    /* Zero-CDN / Offline Structural Fallback Rules */
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+    }
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 40px;
+    }
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .title-main {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 4px 0;
+      letter-spacing: -0.01em;
+      color: var(--foreground);
+    }
+    .subtitle {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      margin: 0;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted-foreground);
+    }
+    .badge-danger {
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 35%, transparent);
+      background: color-mix(in srgb, var(--error) 10%, var(--card));
+    }
+    .badge-success {
+      color: var(--success);
+      border-color: color-mix(in srgb, var(--success) 35%, transparent);
+      background: color-mix(in srgb, var(--success) 10%, var(--card));
+    }
+    .badge-warning {
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 35%, transparent);
+      background: color-mix(in srgb, var(--warning) 10%, var(--card));
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--card-border, var(--border));
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      font-weight: 500;
+    }
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      color: var(--foreground);
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    .tab-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted-foreground);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      color: var(--foreground);
+      border-color: var(--primary);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 960px) {
+      .charts-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .chart-card {
+      background: var(--card);
+      border: 1px solid var(--card-border, var(--border));
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .chart-card.span-2 {
+      grid-column: span 2;
+    }
+    @media (max-width: 960px) {
+      .chart-card.span-2 { grid-column: span 1; }
+    }
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .chart-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 3px 0;
+      color: var(--foreground);
+    }
+    .chart-note {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      margin: 0;
+    }
+    .sub-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--background);
+    }
+    .sub-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted-foreground);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sub-toggle button.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .legend-line {
+      width: 16px;
+      height: 2.5px;
+      display: inline-block;
+      flex-shrink: 0;
+      border-radius: 2px;
+    }
+    .legend-dash {
+      width: 16px;
+      height: 0;
+      border-top: 2px dashed;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .svg-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .svg-scroll svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 480px;
+    }
+    .svg-scroll.wide svg {
+      min-width: 680px;
+    }
+    .insight-bar {
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--foreground);
+      line-height: 1.55;
+    }
+    .hidden-panel {
+      display: none !important;
+    }
+    /* Floating Tooltip */
+    #chart-tooltip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.1s ease;
+      background: var(--card);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+      font-size: 12px;
+      min-width: 190px;
+      max-width: 280px;
+    }
+    #chart-tooltip .tt-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    #chart-tooltip .tt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 3px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    #chart-tooltip .tt-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted-foreground);
+    }
+    #chart-tooltip .tt-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    #chart-tooltip .tt-val {
+      font-weight: 600;
+      color: var(--foreground);
+    }
+    /* Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    @media (max-width: 780px) {
+      .sim-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 4px;
+      color: var(--foreground);
+    }
+    .slider-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .sim-output {
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sim-big {
+      font-size: 26px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    /* Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    table.data-table th, table.data-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+    table.data-table th:first-child, table.data-table td:first-child {
+      text-align: left;
+      position: sticky;
+      left: 0;
+      background: var(--card);
+      font-weight: 700;
+      z-index: 1;
+      border-right: 1px solid var(--border);
+    }
+    table.data-table thead th {
+      background: var(--background);
+      color: var(--muted-foreground);
+      font-weight: 600;
+    }
+    table.data-table thead th:first-child {
+      background: var(--background);
+    }
+    table.data-table tr:hover td {
+      background: color-mix(in srgb, var(--primary) 6%, var(--card));
+    }
+    .footer-note {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+      line-height: 1.6;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Header -->
+    <div class="header-row">
+      <div>
+        <h1 class="title-main">新氧（NASDAQ: SY）过去 3 年经营与财务可视化看板</h1>
+        <p class="subtitle">覆盖 2023 Q4 基线至 2026 Q3（共 11 个完整季度）｜ 数据源自新氧公开季报 / 年报及严密公式推算 ｜ 悬停图表可查看单季明细</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <span class="badge badge-danger">现金 7.72 亿 · 跌穿 10 亿/8 亿双底线</span>
+        <span class="badge badge-success">26Q3 诊所毛利率 32.0% · 盈利店 75.7%</span>
+      </div>
+    </div>
+
+    <!-- Top KPI Strip -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">期末门店 / 店端盈利占比（26Q3）</span>
+        <span class="kpi-val">70 家 <span style="font-size:14px; font-weight:600; color:var(--success);">75.7%</span></span>
+        <span class="kpi-sub">68 直营 + 2 加盟｜53 盈利 / 54 正 OCF</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">单店年化营收 / 日均人次（6 季横盘）</span>
+        <span class="kpi-val">2,200 万 <span style="font-size:14px; font-weight:600; color:var(--warning);">32.1 人/天</span></span>
+        <span class="kpi-sub">连续 6 季卡在 2,160–2,260 万（播客宣称 5–6 千万）</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">集团 S&amp;M 费率 / 26Q3 诊所毛利率</span>
+        <span class="kpi-val">35.7% <span style="font-size:14px; font-weight:600; color:var(--chart-2);">vs 32.0%</span></span>
+        <span class="kpi-sub">S&amp;M 从 97.9M 涨至 181.7M（播客称获客 &lt;10%）</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">现金及短投储备（26Q3 末）</span>
+        <span class="kpi-val" style="color:var(--error);">7.72 亿 <span style="font-size:14px; font-weight:600;">-4.81 亿</span></span>
+        <span class="kpi-sub">24Q4→26Q3 净增 51 店，每店对应现金净耗 944 万</span>
+      </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="tab-bar" id="tab-bar">
+      <button class="tab-btn active" data-tab="all">全部核心图表（7 图 + 沙盘）</button>
+      <button class="tab-btn" data-tab="stores">门店扩张与单店模型</button>
+      <button class="tab-btn" data-tab="rev">营收翻转与毛利剪刀差</button>
+      <button class="tab-btn" data-tab="mid">重中台三费与临界点</button>
+      <button class="tab-btn" data-tab="cash">现金失血、净利与 Q4 沙盘</button>
+      <button class="tab-btn" data-tab="table">完整季度数据总表</button>
+    </div>
+
+    <!-- Charts Grid -->
+    <div class="charts-grid" id="charts-grid">
+
+      <!-- Chart 1: Store Expansion & Profitability -->
+      <div class="chart-card" data-group="stores">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">1. 门店扩张与盈利 / 正现金流门店爬坡（24Q4 – 26Q3）</h2>
+            <p class="chart-note">门店总数（家）vs 盈利门店数 vs 经营现金流为正门店数</p>
+          </div>
+          <span class="badge badge-success">盈利店占比 75.7%</span>
+        </div>
+        <div class="legend-row">
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-1)"></span>期末总门店数</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-2)"></span>正经营现金流门店</span>
+          <span class="legend-item"><span class="legend-line" style="background:var(--chart-3)"></span>店端盈利门店数</span>
+        </div>
+        <div class="svg-scroll" id="chart-stores"></div>
+        <div class="insight-bar">
+          <strong>观察：</strong>7 个季度从 19 家直营扩至 70 家（含 2 家加盟，占 2.9%），26Q3 已有 53 家实现店端盈利（75.7%）、54 家产生正向现金流；但仍有 17 家未跨过店端盈亏线，且加盟试点远慢于 2025 年高调宣传。
+        </div>
+      </div>
+
+      <!-- Chart 2: Per-Store Revenue Plateau vs Daily Visits -->
+      <div class="chart-card" data-group="stores">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">2. 单店天花板：年化营收 6 季横盘 vs 单店日均人次（25Q1 – 26Q3）</h2>
+            <p class="chart-note">按季度期初期末平均店数平滑推算（左：年化百万元｜右：人/店/天）</p>
+          </div>
+          <span class="badge badge-warning">横盘 ~2,200 万/年</span>
+        </div>
+        <div class="legend-row">
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-1)"></span>单店年化营收（百万元）</span>
+          <span class="legend-item"><span class="legend-line" style="background:var(--chart-5)"></span>单店日均核销人次（右轴）</span>
+          <span class="legend-item"><span class="legend-dash" style="border-color:var(--warning)"></span>播客宣称成熟店下限参考（50M 标示）</span>
+        </div>
+        <div class="svg-scroll" id="chart-unit"></div>
+        <div class="insight-bar">
+          <strong>核心异常：</strong>老店同店虽增 +52%～53%，但全网单店年化已连续 6 季死死卡在 <strong>2,160–2,260 万</strong>，日均仅 <strong>30–32 人/店</strong>（韩国 Muse 旗舰店为 1,000 人/天），说明新开二三线/次优门店拉低均值幅度几乎抵消了老店增长。
+        </div>
+      </div>
+
+      <!-- Chart 3: Verified Visits vs Ticket Deflation -->
+      <div class="chart-card" data-group="stores">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">3. 核销人次爆发 vs 客单价与单项目均价通缩（24Q1 – 26Q3）</h2>
+            <p class="chart-note">左轴：季度核销人次（万人次）｜ 右轴：客单价 &amp; 单项目均价（元）</p>
+          </div>
+          <span class="badge badge-danger">客单价自高点 -13.3%</span>
+        </div>
+        <div class="legend-row">
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-6)"></span>季度核销人次（万人）</span>
+          <span class="legend-item"><span class="legend-line" style="background:var(--chart-5)"></span>客单价（元/人次，右轴）</span>
+          <span class="legend-item"><span class="legend-line" style="background:var(--chart-4)"></span>单项目均价（元，右轴）</span>
+        </div>
+        <div class="svg-scroll" id="chart-asp"></div>
+        <div class="insight-bar">
+          <strong>价量背离：</strong>核销人次从 24Q1 仅 0.46 万冲至 26Q3 近 20 万（+42 倍），但客单价自 25Q2 峰值 <strong>2,142 元</strong> 持续滑落至 26Q3 的 <strong>1,858 元</strong>（单项目均价从 943 元降至 861 元），价格战压力已进入报表。
+        </div>
+      </div>
+
+      <!-- Chart 4: Revenue Mix Transformation -->
+      <div class="chart-card" data-group="rev">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">4. 营收结构彻底翻转：线下飙升 vs 线上平台失血（24Q1 – 26Q3）</h2>
+            <p class="chart-note">堆叠柱状图（百万元人民币）｜ 线下占比 4.8% → 72.9%</p>
+          </div>
+          <span class="badge badge-danger">线上两年跌 -64%</span>
+        </div>
+        <div class="legend-row">
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-1)"></span>线下治疗服务</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-3)"></span>线上信息及预约</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-2)"></span>医疗产品及维护</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--placeholder)"></span>其他业务</span>
+        </div>
+        <div class="svg-scroll" id="chart-revmix"></div>
+        <div class="insight-bar">
+          <strong>结构剧变：</strong>传统高毛利线上业务从 24Q2 峰值 <strong>210.0M</strong> 一路滑坡至 26Q3 仅 <strong>75.3M</strong>（同比 -35.8%）；线下治疗服务则从 15.2M 飙至 370.9M（连续 11 季三位数增长），扛起 72.9% 集团营收。
+        </div>
+      </div>
+
+      <!-- Chart 5: Gross Margin Scissors -->
+      <div class="chart-card" data-group="rev">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">5. 毛利率剪刀差：集团综合下滑 vs 诊所单业务爬坡（24Q1 – 26Q3）</h2>
+            <p class="chart-note">集团综合毛利率（%）vs 线下诊所毛利率（%）｜ 标注 2026 年 6% 增值税生效</p>
+          </div>
+          <span class="badge badge-success">诊所毛利 18.6%→32.0%</span>
+        </div>
+        <div class="legend-row">
+          <span class="legend-item"><span class="legend-line" style="background:var(--chart-1)"></span>集团综合毛利率（%）</span>
+          <span class="legend-item"><span class="legend-line" style="background:var(--chart-2)"></span>诊所业务毛利率（%）</span>
+          <span class="legend-item"><span class="legend-dash" style="border-color:var(--error)"></span>26Q1 6% 增值税新政生效</span>
+        </div>
+        <div class="svg-scroll" id="chart-gm"></div>
+        <div class="insight-bar">
+          <strong>剪刀差真相：</strong>随着高毛利线上萎缩，集团综合毛利率从 64.2% 降至 42–44%（26Q3 含资产减值仅 29.4%，剔除后约 43%）；积极信号是诊所自身毛利率顶着 6% 增值税从 25Q1 的 18.6% 连续爬坡至 <strong>32.0%</strong>。
+        </div>
+      </div>
+
+      <!-- Chart 6: Heavy Mid-Office & OpEx Burden (Dual View Toggle) -->
+      <div class="chart-card" data-group="mid">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title" id="mid-title">6. 重中台与三费拆解：S&amp;M 始终占 30%–36%（24Q1 – 26Q3）</h2>
+            <p class="chart-note" id="mid-note">堆叠柱：S&amp;M / G&amp;A / R&amp;D（百万元）｜ 右轴：S&amp;M 占总营收比 vs 10% 口径线</p>
+          </div>
+          <div class="sub-toggle" id="mid-toggle">
+            <button class="active" data-mode="opex">三费拆解</button>
+            <button data-mode="perstore">单店中台负担</button>
+          </div>
+        </div>
+        <div class="legend-row" id="mid-legend"></div>
+        <div class="svg-scroll" id="chart-mid"></div>
+        <div class="insight-bar" id="mid-insight"></div>
+      </div>
+
+      <!-- Chart 7: Cash Burn & Bottom Line (Full Width) -->
+      <div class="chart-card span-2" data-group="cash">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">7. 现金失血曲线（击穿 10 亿 &amp; 8 亿双底线）与季度归母净亏损（23Q4 – 26Q3）</h2>
+            <p class="chart-note">上/主区：现金及短期投资总额（亿元）对比金星两道底线 ｜ 右/下叠加：GAAP vs Non-GAAP 归母净利（百万元）</p>
+          </div>
+          <div class="sub-toggle" id="cash-toggle">
+            <button class="active" data-mode="cash">现金底线曲线</button>
+            <button data-mode="net">GAAP / Non-GAAP 净利</button>
+          </div>
+        </div>
+        <div class="legend-row" id="cash-legend"></div>
+        <div class="svg-scroll wide" id="chart-cash"></div>
+        <div class="insight-bar" id="cash-insight"></div>
+      </div>
+
+      <!-- Interactive Break-Even Sandbox for 2026 Q4 -->
+      <div class="chart-card span-2" data-group="cash">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">交互式压力测试：2026 Q4 “集团整体盈利”承诺兑现沙盘</h2>
+            <p class="chart-note">拖动滑块模拟 26Q4 线下诊所营收、诊所毛利率与三费控制，实时验证管理层盈利指引的现实难度</p>
+          </div>
+          <span class="badge" id="sim-status-badge">基准测算中</span>
+        </div>
+        <div class="sim-grid">
+          <div class="slider-group">
+            <div class="slider-item">
+              <label>
+                <span>26Q4 线下诊所单季营收（26Q3 实际 370.9M）</span>
+                <strong id="val-rev" style="font-variant-numeric:tabular-nums;">460 M</strong>
+              </label>
+              <input id="sl-rev" type="range" min="350" max="680" step="10" value="460" />
+            </div>
+            <div class="slider-item">
+              <label>
+                <span>26Q4 诊所业务毛利率（26Q3 实际 32.0%）</span>
+                <strong id="val-gm" style="font-variant-numeric:tabular-nums;">33.0%</strong>
+              </label>
+              <input id="sl-gm" type="range" min="24" max="42" step="0.5" value="33" />
+            </div>
+            <div class="slider-item">
+              <label>
+                <span>26Q4 线上+其他业务贡献毛利（剥离奇致后约 60–75M）</span>
+                <strong id="val-other" style="font-variant-numeric:tabular-nums;">65 M</strong>
+              </label>
+              <input id="sl-other" type="range" min="30" max="100" step="5" value="65" />
+            </div>
+            <div class="slider-item">
+              <label>
+                <span>26Q4 集团三费合计 OpEx（26Q2 正常态 266.5M / 26Q3 含重组 357.8M）</span>
+                <strong id="val-opex" style="font-variant-numeric:tabular-nums;">260 M</strong>
+              </label>
+              <input id="sl-opex" type="range" min="200" max="340" step="5" value="260" />
+            </div>
+          </div>
+          <div class="sim-output">
+            <span class="kpi-label">26Q4 推算集团经营利润（不含利息/税费与一次性损益）</span>
+            <div class="sim-big" id="sim-op">-43.2 M</div>
+            <div style="font-size:12px; color:var(--muted-foreground); display:flex; flex-direction:column; gap:4px;" id="sim-breakdown"></div>
+            <div style="margin-top:4px; padding-top:8px; border-top:1px solid var(--border); font-size:12px;" id="sim-verdict"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Data Table Panel -->
+      <div class="chart-card span-2 hidden-panel" data-group="table" id="table-panel">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">新氧 11 个完整季度核心财务与门店运营明细总表（2024 Q1 – 2026 Q3）</h2>
+            <p class="chart-note">单位：财务金额为百万元人民币（RMB M），人次/项目为精准值，客单价为元，现金为百万元</p>
+          </div>
+          <span class="badge">含官方原始数 + 推算指标</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="full-data-table"></table>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-note">
+      <strong>注：</strong>① 24Q1 线上信息及预约营收（~176.1M）为由 FY24 重分类全年 736.6M 扣除 Q2–Q4 倒推；② 25Q1 G&amp;A 与核销人次采用 26Q1 财报同口径重列数（59.3M / 54,400 人次）；③ 26Q3 综合毛利率（29.4%）与 G&amp;A（149.3M）、GAAP 净亏（-288.6M）均受剥离奇致激光及保险经纪产生超 2 亿元一次性重组与减值影响（剔除后综合毛利率约 43%）。④ 单店月均中台费按集团全部 G&amp;A+R&amp;D 分摊至诊所测算，用于衡量纯连锁终局下的总部成本杠杆。
+    </div>
+  </div>
+
+  <!-- Shared Tooltip -->
+  <div id="chart-tooltip"></div>
+
+  <script>
+    // ======================== MASTER DATASET (VERIFIED) ========================
+    const DATA = [
+      { q: '23Q4', days: 92, stores: 1,  avgSt: null, profSt: null, ocfSt: null, totRev: null,  aesRev: null,  infoRev: null,  prodRev: null, othRev: null, gp: null,  gm: null, aesGm: null, sm: null,  ga: null,  rd: null,  ni: 17.5,   ngNi: 35.7,  cash: 1341.6, vis: null,   trt: null,   note: '首店打磨期，老平台仍盈利' },
+      { q: '24Q1', days: 91, stores: null, avgSt: null, profSt: null, ocfSt: null, totRev: 318.3, aesRev: 15.2,  infoRev: 176.1, prodRev: 96.0, othRev: 31.0, gp: 201.0, gm: 63.1, aesGm: null, sm: 113.3, ga: 85.0,  rd: 39.6,  ni: -21.2,  ngNi: null,  cash: 1345.1, vis: 4600,   trt: 8500,   note: '24Q1 线下标品试水，药械与其他按全年均值估算拆分' },
+      { q: '24Q2', days: 91, stores: null, avgSt: null, profSt: null, ocfSt: null, totRev: 407.4, aesRev: 27.4,  infoRev: 210.0, prodRev: 96.3, othRev: 73.7, gp: 261.7, gm: 64.2, aesGm: null, sm: 132.3, ga: 70.8,  rd: 42.5,  ni: 18.9,   ngNi: null,  cash: 1245.1, vis: 14000,  trt: 27600,  note: '线上高点 210M，综合毛利率峰值 64.2%' },
+      { q: '24Q3', days: 92, stores: null, avgSt: null, profSt: null, ocfSt: null, totRev: 371.8, aesRev: 45.4,  infoRev: 178.9, prodRev: 89.3, othRev: 58.2, gp: 229.7, gm: 61.8, aesGm: null, sm: 114.9, ga: 69.9,  rd: 40.2,  ni: 20.3,   ngNi: null,  cash: 1252.6, vis: 23600,  trt: 49100,  note: '24年7–8月启动加速扩店' },
+      { q: '24Q4', days: 92, stores: 19, avgSt: null, profSt: null, ocfSt: 11,   totRev: 369.2, aesRev: 81.3,  infoRev: 171.6, prodRev: 86.4, othRev: 29.9, gp: 216.1, gm: 58.5, aesGm: 19.8, sm: 134.0, ga: 98.4,  rd: 42.7,  ni: -607.6, ngNi: -53.2, cash: 1253.2, vis: 45000,  trt: null,   note: '19家店，含奇致激光 540M 商誉减值' },
+      { q: '25Q1', days: 90, stores: 23, avgSt: 21.0, profSt: null, ocfSt: 18,   totRev: 297.3, aesRev: 98.8,  infoRev: 121.6, prodRev: 55.6, othRev: 21.3, gp: 145.9, gm: 49.1, aesGm: 18.6, sm: 97.9,  ga: 59.3,  rd: 32.1,  ni: -33.1,  ngNi: -31.5, cash: 1106.2, vis: 54400,  trt: 123400, note: '单季现金净流出 147M，重列口径' },
+      { q: '25Q2', days: 91, stores: 29, avgSt: 26.0, profSt: 13,   ocfSt: 19,   totRev: 378.7, aesRev: 144.4, infoRev: 135.2, prodRev: 76.0, othRev: 23.1, gp: 194.1, gm: 51.3, aesGm: 24.2, sm: 131.3, ga: 78.8,  rd: 31.2,  ni: -36.0,  ngNi: -30.5, cash: 998.6,  vis: 67400,  trt: 154500, note: '线下首超线上；现金首破 10 亿底线' },
+      { q: '25Q3', days: 92, stores: 39, avgSt: 34.0, profSt: null, ocfSt: 29,   totRev: 386.7, aesRev: 183.6, infoRev: 117.2, prodRev: 67.0, othRev: 18.9, gp: 182.9, gm: 47.3, aesGm: 23.7, sm: 130.7, ga: 88.6,  rd: 36.3,  ni: -64.3,  ngNi: -61.6, cash: 942.8,  vis: 89800,  trt: 194700, note: '5999 童颜针破价引发上游拉黑断供' },
+      { q: '25Q4', days: 92, stores: 49, avgSt: 44.0, profSt: 25,   ocfSt: 39,   totRev: 460.7, aesRev: 248.1, infoRev: 125.7, prodRev: 69.3, othRev: 17.7, gp: 204.8, gm: 44.5, aesGm: 23.8, sm: 168.7, ga: 101.9, rd: 37.4,  ni: -108.8, ngNi: -93.4, cash: 936.4,  vis: 125000, trt: 289400, note: '49家店（含1加盟），全年净烧 3.17 亿' },
+      { q: '26Q1', days: 90, stores: 54, avgSt: 51.5, profSt: 41,   ocfSt: 48,   totRev: 432.8, aesRev: 282.4, infoRev: 80.3,  prodRev: 57.1, othRev: 13.0, gp: 181.8, gm: 42.0, aesGm: 27.0, sm: 130.8, ga: 84.5,  rd: 24.3,  ni: -49.2,  ngNi: -46.6, cash: 880.0,  vis: 148000, trt: 325800, note: '2026-01-01 实施医美 6% 增值税' },
+      { q: '26Q2', days: 91, stores: 65, avgSt: 59.5, profSt: 47,   ocfSt: 51,   totRev: 505.2, aesRev: 331.4, infoRev: 87.9,  prodRev: 73.9, othRev: 12.0, gp: 222.8, gm: 44.1, aesGm: 28.1, sm: 153.5, ga: 88.6,  rd: 24.4,  ni: -22.7,  ngNi: -21.0, cash: 848.2,  vis: 165000, trt: 362300, note: '无一次性扰动，亏损收窄至 -21M；SSS +52%' },
+      { q: '26Q3', days: 92, stores: 70, avgSt: 67.5, profSt: 53,   ocfSt: 54,   totRev: 509.0, aesRev: 370.9, infoRev: 75.3,  prodRev: 52.6, othRev: 10.2, gp: 149.8, gm: 29.4, aesGm: 32.0, sm: 181.7, ga: 149.3, rd: 26.8,  ni: -288.6, ngNi: -203.1,cash: 772.0,  vis: 199600, trt: 430900, note: '跌破 8 亿底线！剥离奇致激光/保险计提 >2 亿重组费；SSS +53%' }
+    ];
+
+    // Derived helper properties
+    DATA.forEach((d, idx) => {
+      d.annRevSt = (d.aesRev && d.avgSt) ? +(d.aesRev / d.avgSt * 4).toFixed(1) : null;
+      d.qRevSt = (d.aesRev && d.avgSt) ? +(d.aesRev / d.avgSt).toFixed(2) : null;
+      d.visStDay = (d.vis && d.avgSt) ? +(d.vis / d.days / d.avgSt).toFixed(1) : null;
+      d.aspVis = (d.aesRev && d.vis) ? Math.round(d.aesRev * 1e6 / d.vis) : null;
+      d.aspTrt = (d.aesRev && d.trt) ? Math.round(d.aesRev * 1e6 / d.trt) : null;
+      d.smPct = (d.sm && d.totRev) ? +(d.sm / d.totRev * 100).toFixed(1) : null;
+      d.midTotal = (d.ga != null && d.rd != null) ? +(d.ga + d.rd).toFixed(1) : null;
+      d.midPerStM = (d.midTotal && d.avgSt) ? +(d.midTotal / d.avgSt / 3 * 100).toFixed(1) : null; // 万/店/月
+      d.gpPerStM = (d.qRevSt && d.aesGm) ? +(d.qRevSt * (d.aesGm / 100) / 3 * 100).toFixed(1) : null; // 万/店/月
+      d.cashYi = d.cash != null ? +(d.cash / 100).toFixed(2) : null;
+      d.cashChg = idx > 0 ? +(d.cash - DATA[idx - 1].cash).toFixed(1) : null;
+    });
+
+    const Q11 = DATA.slice(1); // 24Q1 - 26Q3
+    const Q8_STORES = DATA.slice(4); // 24Q4 - 26Q3
+    const Q7_UNIT = DATA.slice(5); // 25Q1 - 26Q3
+
+    // Live CSS variable reader
+    function tok(name, fb) {
+      const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return v || fb;
+    }
+
+    // Shared Tooltip Controller
+    const tooltipEl = document.getElementById('chart-tooltip');
+    function showTip(evt, title, tag, rows, footer) {
+      let html = `<div class="tt-title"><span>${title}</span>${tag ? `<span style="color:var(--muted-foreground);font-weight:500">${tag}</span>` : ''}</div>`;
+      rows.forEach(r => {
+        html += `<div class="tt-row"><span class="tt-left"><span class="tt-dot" style="background:${r.color}"></span>${r.label}</span><span class="tt-val">${r.val}</span></div>`;
+      });
+      if (footer) {
+        html += `<div style="margin-top:6px;padding-top:5px;border-top:1px solid var(--border);color:var(--muted-foreground);font-size:11px;line-height:1.4">${footer}</div>`;
+      }
+      tooltipEl.innerHTML = html;
+      tooltipEl.style.opacity = '1';
+      moveTip(evt);
+    }
+    function moveTip(evt) {
+      const pad = 14;
+      const w = tooltipEl.offsetWidth || 220;
+      const h = tooltipEl.offsetHeight || 120;
+      let x = evt.clientX + pad;
+      let y = evt.clientY - h / 2;
+      if (x + w > window.innerWidth - 10) x = evt.clientX - w - pad;
+      if (y < 10) y = 10;
+      if (y + h > window.innerHeight - 10) y = window.innerHeight - h - 10;
+      tooltipEl.style.left = x + 'px';
+      tooltipEl.style.top = y + 'px';
+    }
+    function hideTip() {
+      tooltipEl.style.opacity = '0';
+    }
+
+    // SVG Helpers
+    const NS = 'http://www.w3.org/2000/svg';
+    function el(tag, attrs, parent) {
+      const node = document.createElementNS(NS, tag);
+      for (const k in attrs) node.setAttribute(k, attrs[k]);
+      if (parent) parent.appendChild(node);
+      return node;
+    }
+    function txt(content, attrs, parent) {
+      const node = el('text', attrs, parent);
+      node.textContent = content;
+      return node;
+    }
+
+    function createChartSvg(containerId, W, H) {
+      const wrap = document.getElementById(containerId);
+      wrap.innerHTML = '';
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' }, wrap);
+      return svg;
+    }
+
+    function drawGrid(svg, pad, innerW, innerH, ticks, minV, maxV, fmt, side = 'left') {
+      const borderCol = tok('--border', '#e2e8f0');
+      const mutedCol = tok('--muted-foreground', '#64748b');
+      ticks.forEach(v => {
+        const y = pad.t + innerH - ((v - minV) / (maxV - minV)) * innerH;
+        if (side === 'left') {
+          el('line', {
+            x1: pad.l, y1: y, x2: pad.l + innerW, y2: y,
+            stroke: borderCol, 'stroke-width': v === 0 ? '1.2' : '0.8',
+            'stroke-dasharray': v === 0 ? '' : '3,3', opacity: v === 0 ? '0.9' : '0.7'
+          }, svg);
+          txt(fmt(v), {
+            x: pad.l - 8, y: y + 4, 'text-anchor': 'end',
+            fill: mutedCol, 'font-size': '12'
+          }, svg);
+        } else {
+          txt(fmt(v), {
+            x: pad.l + innerW + 8, y: y + 4, 'text-anchor': 'start',
+            fill: mutedCol, 'font-size': '12'
+          }, svg);
+        }
+      });
+    }
+
+    function addHoverBand(svg, x, y, w, h, onEnter) {
+      const hl = el('rect', {
+        x, y, width: w, height: h, fill: tok('--primary', '#2563eb'), opacity: '0', cursor: 'pointer'
+      }, svg);
+      hl.addEventListener('mouseenter', e => { hl.setAttribute('opacity', '0.07'); onEnter(e); });
+      hl.addEventListener('mousemove', moveTip);
+      hl.addEventListener('mouseleave', () => { hl.setAttribute('opacity', '0'); hideTip(); });
+    }
+
+    // ======================== CHART 1: STORES ========================
+    function renderChart1() {
+      const W = 540, H = 275, pad = { t: 24, r: 22, b: 34, l: 44 };
+      const iW = W - pad.l - pad.r, iH = H - pad.t - pad.b;
+      const svg = createChartSvg('chart-stores', W, H);
+      const c1 = tok('--chart-1', '#2563eb'), c2 = tok('--chart-2', '#0d9488'), c3 = tok('--chart-3', '#d97706'), fg = tok('--foreground', '#0f172a'), muted = tok('--muted-foreground', '#64748b');
+
+      drawGrid(svg, pad, iW, iH, [0, 20, 40, 60, 80], 0, 80, v => v);
+      const n = Q8_STORES.length, step = iW / n;
+      const yScale = v => pad.t + iH - (v / 80) * iH;
+
+      let linePts = [];
+      Q8_STORES.forEach((d, i) => {
+        const cx = pad.l + step * (i + 0.5);
+        const bw = Math.min(20, step * 0.34);
+        // Total stores bar
+        const y1 = yScale(d.stores);
+        el('rect', { x: cx - bw - 1.5, y: y1, width: bw, height: pad.t + iH - y1, rx: 3, fill: c1 }, svg);
+        txt(String(d.stores), { x: cx - bw/2 - 1.5, y: y1 - 5, 'text-anchor': 'middle', fill: fg, 'font-size': '12', 'font-weight': '600' }, svg);
+        // Positive OCF bar
+        if (d.ocfSt != null) {
+          const y2 = yScale(d.ocfSt);
+          el('rect', { x: cx + 1.5, y: y2, width: bw, height: pad.t + iH - y2, rx: 3, fill: c2, opacity: '0.88' }, svg);
+        }
+        if (d.profSt != null) linePts.push({ x: cx, y: yScale(d.profSt), d });
+        txt(d.q, { x: cx, y: H - 10, 'text-anchor': 'middle', fill: muted, 'font-size': '12' }, svg);
+      });
+
+      // Profitable line
+      if (linePts.length > 1) {
+        const pathD = linePts.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
+        el('path', { d: pathD, fill: 'none', stroke: c3, 'stroke-width': '2.5' }, svg);
+        linePts.forEach(p => {
+          el('circle', { cx: p.x, cy: p.y, r: 4.5, fill: tok('--card', '#fff'), stroke: c3, 'stroke-width': '2.5' }, svg);
+          txt(String(p.d.profSt), { x: p.x + 2, y: p.y - 9, 'text-anchor': 'middle', fill: c3, 'font-size': '12', 'font-weight': '700' }, svg);
+        });
+      }
+
+      Q8_STORES.forEach((d, i) => {
+        addHoverBand(svg, pad.l + i * step, pad.t, step, iH, e => {
+          const pct = d.profSt != null ? ` (${(d.profSt / d.stores * 100).toFixed(1)}%)` : '';
+          showTip(e, `${d.q} 门店扩张与盈利`, null, [
+            { label: '期末总门店数', val: `${d.stores} 家`, color: c1 },
+            { label: '正经营现金流店', val: d.ocfSt != null ? `${d.ocfSt} 家` : '未披露', color: c2 },
+            { label: '店端盈利门店', val: d.profSt != null ? `${d.profSt} 家${pct}` : '未单独披露', color: c3 }
+          ], d.note);
+        });
+      });
+    }
+
+    // ======================== CHART 2: PER-STORE PLATEAU ========================
+    function renderChart2() {
+      const W = 540, H = 275, pad = { t: 26, r: 44, b: 34, l: 48 };
+      const iW = W - pad.l - pad.r, iH = H - pad.t - pad.b;
+      const svg = createChartSvg('chart-unit', W, H);
+      const c1 = tok('--chart-1', '#2563eb'), c5 = tok('--chart-5', '#dc2626'), warn = tok('--warning', '#d97706'), fg = tok('--foreground', '#0f172a'), muted = tok('--muted-foreground', '#64748b');
+
+      drawGrid(svg, pad, iW, iH, [0, 15, 30, 45, 60], 0, 60, v => v + 'M', 'left');
+      drawGrid(svg, pad, iW, iH, [15, 25, 35, 45], 15, 45, v => v + '人', 'right');
+
+      const yL = v => pad.t + iH - (v / 60) * iH;
+      const yR = v => pad.t + iH - ((v - 15) / 30) * iH;
+
+      // Reference line: 50M podcast target
+      const y50 = yL(50);
+      el('line', { x1: pad.l, y1: y50, x2: pad.l + iW, y2: y50, stroke: warn, 'stroke-width': '1.6', 'stroke-dasharray': '5,4' }, svg);
+      txt('播客宣称成熟店下限：50M/年', { x: pad.l + 6, y: y50 - 6, fill: warn, 'font-size': '12', 'font-weight': '600' }, svg);
+
+      const n = Q7_UNIT.length, step = iW / n;
+      let pts = [];
+      Q7_UNIT.forEach((d, i) => {
+        const cx = pad.l + step * (i + 0.5);
+        const bw = Math.min(30, step * 0.48);
+        const yBar = yL(d.annRevSt);
+        el('rect', { x: cx - bw / 2, y: yBar, width: bw, height: pad.t + iH - yBar, rx: 4, fill: c1, opacity: '0.85' }, svg);
+        txt(d.annRevSt.toFixed(1), { x: cx, y: yBar + 16, 'text-anchor': 'middle', fill: '#ffffff', 'font-size': '12', 'font-weight': '700' }, svg);
+        pts.push({ x: cx, y: yR(d.visStDay), d });
+        txt(d.q, { x: cx, y: H - 10, 'text-anchor': 'middle', fill: muted, 'font-size': '12' }, svg);
+      });
+
+      const pathD = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
+      el('path', { d: pathD, fill: 'none', stroke: c5, 'stroke-width': '2.6' }, svg);
+      pts.forEach(p => {
+        el('circle', { cx: p.x, cy: p.y, r: 4.5, fill: tok('--card', '#fff'), stroke: c5, 'stroke-width': '2.5' }, svg);
+        txt(p.d.visStDay.toFixed(1), { x: p.x, y: p.y - 9, 'text-anchor': 'middle', fill: c5, 'font-size': '12', 'font-weight': '700' }, svg);
+      });
+
+      Q7_UNIT.forEach((d, i) => {
+        addHoverBand(svg, pad.l + i * step, pad.t, step, iH, e => {
+          showTip(e, `${d.q} 单店产出与坪效`, `均值 ${d.avgSt} 家店`, [
+            { label: '单店季均营收', val: `${d.qRevSt.toFixed(2)} M`, color: c1 },
+            { label: '单店年化营收', val: `${d.annRevSt.toFixed(1)} M`, color: c1 },
+            { label: '单店日均核销人次', val: `${d.visStDay.toFixed(1)} 人/天`, color: c5 }
+          ], '连续 6 季年化横盘在 21.6M–22.6M 区间');
+        });
+      });
+    }
+
+    // ======================== CHART 3: VISITS vs ASP ========================
+    function renderChart3() {
+      const W = 540, H = 275, pad = { t: 24, r: 52, b: 34, l: 44 };
+      const iW = W - pad.l - pad.r, iH = H - pad.t - pad.b;
+      const svg = createChartSvg('chart-asp', W, H);
+      const c6 = tok('--chart-6', '#0284c7'), c5 = tok('--chart-5', '#dc2626'), c4 = tok('--chart-4', '#7c3aed'), muted = tok('--muted-foreground', '#64748b');
+
+      drawGrid(svg, pad, iW, iH, [0, 5, 10, 15, 20], 0, 22, v => v + '万', 'left');
+      drawGrid(svg, pad, iW, iH, [500, 1500, 2500, 3500], 500, 3500, v => '¥' + v, 'right');
+
+      const yL = v => pad.t + iH - (v / 22) * iH;
+      const yR = v => pad.t + iH - ((v - 500) / 3000) * iH;
+      const n = Q11.length, step = iW / n;
+
+      let pAsp = [], pTrt = [];
+      Q11.forEach((d, i) => {
+        const cx = pad.l + step * (i + 0.5);
+        const bw = Math.min(22, step * 0.54);
+        const visW = d.vis / 10000;
+        const yB = yL(visW);
+        el('rect', { x: cx - bw / 2, y: yB, width: bw, height: pad.t + iH - yB, rx: 3, fill: c6, opacity: '0.45' }, svg);
+        if (d.aspVis != null) pAsp.push({ x: cx, y: yR(d.aspVis), d });
+        if (d.aspTrt != null) pTrt.push({ x: cx, y: yR(d.aspTrt), d });
+        if (i % 2 === 0 || i === n - 1) {
+          txt(d.q, { x: cx, y: H - 10, 'text-anchor': 'middle', fill: muted, 'font-size': '12' }, svg);
+        }
+      });
+
+      const dAsp = pAsp.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
+      el('path', { d: dAsp, fill: 'none', stroke: c5, 'stroke-width': '2.4' }, svg);
+      pAsp.forEach((p, idx) => {
+        el('circle', { cx: p.x, cy: p.y, r: 3.5, fill: tok('--card', '#fff'), stroke: c5, 'stroke-width': '2' }, svg);
+        if (p.d.q === '25Q2' || p.d.q === '26Q3') {
+          txt('¥' + p.d.aspVis, { x: p.x - (p.d.q === '26Q3' ? 8 : 0), y: p.y - 9, 'text-anchor': 'middle', fill: c5, 'font-size': '12', 'font-weight': '700' }, svg);
+        }
+      });
+
+      const dTrt = pTrt.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
+      el('path', { d: dTrt, fill: 'none', stroke: c4, 'stroke-width': '2.2', 'stroke-dasharray': '4,3' }, svg);
+      pTrt.forEach(p => {
+        el('circle', { cx: p.x, cy: p.y, r: 3, fill: c4 }, svg);
+      });
+
+      Q11.forEach((d, i) => {
+        addHoverBand(svg, pad.l + i * step, pad.t, step, iH, e => {
+          showTip(e, `${d.q} 核销人次与客单价`, null, [
+            { label: '季度核销人次', val: `${(d.vis / 10000).toFixed(2)} 万人`, color: c6 },
+            { label: '客单价（元/人次）', val: `¥${d.aspVis}`, color: c5 },
+            { label: '单项目均价', val: d.aspTrt ? `¥${d.aspTrt}` : '未披露', color: c4 },
+            { label: '核销项目总数', val: d.trt ? `${(d.trt / 10000).toFixed(2)} 万项` : '未披露', color: muted }
+          ]);
+        });
+      });
+    }
+
+    // ======================== CHART 4: REVENUE MIX ========================
+    function renderChart4() {
+      const W = 540, H = 275, pad = { t: 24, r: 20, b: 34, l: 48 };
+      const iW = W - pad.l - pad.r, iH = H - pad.t - pad.b;
+      const svg = createChartSvg('chart-revmix', W, H);
+      const c1 = tok('--chart-1', '#2563eb'), c3 = tok('--chart-3', '#d97706'), c2 = tok('--chart-2', '#0d9488'), pl = tok('--placeholder', '#94a3b8'), fg = tok('--foreground', '#0f172a'), muted = tok('--muted-foreground', '#64748b');
+
+      drawGrid(svg, pad, iW, iH, [0, 150, 300, 450, 600], 0, 600, v => v + 'M');
+      const yS = v => pad.t + iH - (v / 600) * iH;
+      const n = Q11.length, step = iW / n;
+
+      Q11.forEach((d, i) => {
+        const cx = pad.l + step * (i + 0.5);
+        const bw = Math.min(26, step * 0.58);
+        const segs = [
+          { v: d.aesRev, col: c1 },
+          { v: d.infoRev, col: c3 },
+          { v: d.prodRev, col: c2 },
+          { v: d.othRev, col: pl }
+        ];
+        let cum = 0;
+        segs.forEach(s => {
+          if (!s.v) return;
+          const yTop = yS(cum + s.v), yBot = yS(cum);
+          el('rect', { x: cx - bw / 2, y: yTop, width: bw, height: Math.max(0, yBot - yTop), fill: s.col }, svg);
+          cum += s.v;
+        });
+        if (i % 2 === 0 || i === n - 1) {
+          txt(Math.round(d.totRev) + '', { x: cx, y: yS(d.totRev) - 5, 'text-anchor': 'middle', fill: fg, 'font-size': '12', 'font-weight': '600' }, svg);
+          txt(d.q, { x: cx, y: H - 10, 'text-anchor': 'middle', fill: muted, 'font-size': '12' }, svg);
+        }
+      });
+
+      Q11.forEach((d, i) => {
+        addHoverBand(svg, pad.l + i * step, pad.t, step, iH, e => {
+          const share = (d.aesRev / d.totRev * 100).toFixed(1);
+          const estTag = (d.q === '24Q1' || d.q === '24Q2') ? ' (估算拆分)' : '';
+          showTip(e, `${d.q} 集团营收拆解`, `总计 ${d.totRev}M`, [
+            { label: '线下治疗服务', val: `${d.aesRev}M (${share}%)`, color: c1 },
+            { label: '线上信息及预约', val: `${d.infoRev}M`, color: c3 },
+            { label: '医疗产品及维护', val: `${d.prodRev}M${estTag}`, color: c2 },
+            { label: '其他业务', val: `${d.othRev}M${estTag}`, color: pl }
+          ], d.note);
+        });
+      });
+    }
+
+    // ======================== CHART 5: GROSS MARGIN SCISSORS ========================
+    function renderChart5() {
+      const W = 540, H = 275, pad = { t: 24, r: 24, b: 34, l: 44 };
+      const iW = W - pad.l - pad.r, iH = H - pad.t - pad.b;
+      const svg = createChartSvg('chart-gm', W, H);
+      const c1 = tok('--chart-1', '#2563eb'), c2 = tok('--chart-2', '#0d9488'), err = tok('--error', '#dc2626'), muted = tok('--muted-foreground', '#64748b');
+
+      drawGrid(svg, pad, iW, iH, [10, 25, 40, 55, 70], 10, 70, v => v + '%');
+      const yS = v => pad.t + iH - ((v - 10) / 60) * iH;
+      const n = Q11.length, step = iW / n;
+
+      // Vertical marker for 26Q1 6% VAT effective date
+      const vatIdx = Q11.findIndex(d => d.q === '26Q1');
+      const xVat = pad.l + step * (vatIdx + 0.5);
+      el('line', { x1: xVat, y1: pad.t, x2: xVat, y2: pad.t + iH, stroke: err, 'stroke-width': '1.4', 'stroke-dasharray': '4,3' }, svg);
+      txt('6%增值税', { x: xVat, y: pad.t - 6, 'text-anchor': 'middle', fill: err, 'font-size': '12', 'font-weight': '600' }, svg);
+
+      let pGm = [], pAes = [];
+      Q11.forEach((d, i) => {
+        const cx = pad.l + step * (i + 0.5);
+        pGm.push({ x: cx, y: yS(d.gm), d });
+        if (d.aesGm != null) pAes.push({ x: cx, y: yS(d.aesGm), d });
+        if (i % 2 === 0 || i === n - 1) {
+          txt(d.q, { x: cx, y: H - 10, 'text-anchor': 'middle', fill: muted, 'font-size': '12' }, svg);
+        }
+      });
+
+      const dGm = pGm.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
+      el('path', { d: dGm, fill: 'none', stroke: c1, 'stroke-width': '2.6' }, svg);
+      pGm.forEach(p => {
+        el('circle', { cx: p.x, cy: p.y, r: 4, fill: tok('--card', '#fff'), stroke: c1, 'stroke-width': '2.2' }, svg);
+        if (p.d.q === '24Q2' || p.d.q === '26Q2' || p.d.q === '26Q3') {
+          txt(p.d.gm.toFixed(1) + '%', { x: p.x - (p.d.q === '26Q3' ? 10 : 0), y: p.y + (p.d.q === '26Q3' ? 17 : -9), 'text-anchor': 'middle', fill: c1, 'font-size': '12', 'font-weight': '700' }, svg);
+        }
+      });
+
+      const dAes = pAes.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
+      el('path', { d: dAes, fill: 'none', stroke: c2, 'stroke-width': '2.8' }, svg);
+      pAes.forEach(p => {
+        el('circle', { cx: p.x, cy: p.y, r: 4.5, fill: tok('--card', '#fff'), stroke: c2, 'stroke-width': '2.4' }, svg);
+        if (p.d.q === '25Q1' || p.d.q === '26Q1' || p.d.q === '26Q3') {
+          txt(p.d.aesGm.toFixed(1) + '%', { x: p.x, y: p.y + (p.d.q === '25Q1' ? 16 : -10), 'text-anchor': 'middle', fill: c2, 'font-size': '12', 'font-weight': '700' }, svg);
+        }
+      });
+
+      Q11.forEach((d, i) => {
+        addHoverBand(svg, pad.l + i * step, pad.t, step, iH, e => {
+          showTip(e, `${d.q} 毛利率对比`, null, [
+            { label: '集团综合毛利率', val: `${d.gm.toFixed(1)}% (${d.gp}M)`, color: c1 },
+            { label: '线下诊所毛利率', val: d.aesGm != null ? `${d.aesGm.toFixed(1)}%` : '未单独披露', color: c2 }
+          ], d.q === '26Q3' ? '26Q3 综合毛利含剥离业务一次性减值，剔除后约 43%' : d.note);
+        });
+      });
+    }
+
+    // ======================== CHART 6: HEAVY MID-OFFICE & OPEX ========================
+    let midMode = 'opex';
+    function renderChart6() {
+      const W = 540, H = 275;
+      const svg = createChartSvg('chart-mid', W, H);
+      const c5 = tok('--chart-5', '#dc2626'), c4 = tok('--chart-4', '#7c3aed'), c6 = tok('--chart-6', '#0284c7'), c2 = tok('--chart-2', '#0d9488'), warn = tok('--warning', '#d97706'), fg = tok('--foreground', '#0f172a'), muted = tok('--muted-foreground', '#64748b');
+
+      const legendEl = document.getElementById('mid-legend');
+      const insightEl = document.getElementById('mid-insight');
+      const titleEl = document.getElementById('mid-title');
+      const noteEl = document.getElementById('mid-note');
+
+      if (midMode === 'opex') {
+        titleEl.textContent = '6. 重中台与三费拆解：S&M 始终占 30%–36%（24Q1 – 26Q3）';
+        noteEl.textContent = '堆叠柱：S&M / G&A / R&D（百万元）｜ 右轴：S&M 费率 vs 10% 宣称线';
+        legendEl.innerHTML = `
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-5)"></span>销售与营销 S&amp;M</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-4)"></span>一般与行政 G&amp;A</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-6)"></span>研发费用 R&amp;D</span>
+          <span class="legend-item"><span class="legend-line" style="background:var(--warning)"></span>S&amp;M 占营收比（右轴）</span>
+        `;
+        insightEl.innerHTML = '<strong>反差铁证：</strong>金星多次宣称获客成本 &lt;10%，但 GAAP 账面 S&amp;M 从 25Q1 的 <strong>97.9M</strong> 涨至 26Q3 的 <strong>181.7M（+85.6%）</strong>，费率纹丝不动卡在 <strong>30.2%–36.6%</strong>；研发费虽压至 ~25M/季，但 G&amp;A 随扩店持续膨胀（26Q3 含遣散费跳至 149.3M）。';
+
+        const pad = { t: 24, r: 44, b: 34, l: 48 };
+        const iW = W - pad.l - pad.r, iH = H - pad.t - pad.b;
+        drawGrid(svg, pad, iW, iH, [0, 100, 200, 300, 400], 0, 400, v => v + 'M', 'left');
+        drawGrid(svg, pad, iW, iH, [0, 10, 20, 30, 40], 0, 45, v => v + '%', 'right');
+        const yL = v => pad.t + iH - (v / 400) * iH;
+        const yR = v => pad.t + iH - (v / 45) * iH;
+
+        // 10% podcast claim line
+        const y10 = yR(10);
+        el('line', { x1: pad.l, y1: y10, x2: pad.l + iW, y2: y10, stroke: warn, 'stroke-width': '1.4', 'stroke-dasharray': '4,3', opacity: '0.85' }, svg);
+        txt('播客宣称获客 <10%', { x: pad.l + 6, y: y10 - 5, fill: warn, 'font-size': '12', 'font-weight': '600' }, svg);
+
+        const n = Q11.length, step = iW / n;
+        let pSm = [];
+        Q11.forEach((d, i) => {
+          const cx = pad.l + step * (i + 0.5);
+          const bw = Math.min(24, step * 0.56);
+          const segs = [{ v: d.sm, col: c5 }, { v: d.ga, col: c4 }, { v: d.rd, col: c6 }];
+          let cum = 0;
+          segs.forEach(s => {
+            const yT = yL(cum + s.v), yB = yL(cum);
+            el('rect', { x: cx - bw / 2, y: yT, width: bw, height: yB - yT, fill: s.col, opacity: '0.85' }, svg);
+            cum += s.v;
+          });
+          pSm.push({ x: cx, y: yR(d.smPct), d });
+          if (i % 2 === 0 || i === n - 1) {
+            txt(d.q, { x: cx, y: H - 10, 'text-anchor': 'middle', fill: muted, 'font-size': '12' }, svg);
+          }
+        });
+
+        const dSm = pSm.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
+        el('path', { d: dSm, fill: 'none', stroke: warn, 'stroke-width': '2.5' }, svg);
+        pSm.forEach(p => {
+          el('circle', { cx: p.x, cy: p.y, r: 3.5, fill: tok('--card', '#fff'), stroke: warn, 'stroke-width': '2' }, svg);
+        });
+
+        Q11.forEach((d, i) => {
+          addHoverBand(svg, pad.l + i * step, pad.t, step, iH, e => {
+            const totOpex = (d.sm + d.ga + d.rd).toFixed(1);
+            showTip(e, `${d.q} 三费与中台结构`, `合计 ${totOpex}M`, [
+              { label: '销售与营销 S&M', val: `${d.sm}M (${d.smPct}%)`, color: c5 },
+              { label: '一般与行政 G&A', val: `${d.ga}M`, color: c4 },
+              { label: '研发费用 R&D', val: `${d.rd}M`, color: c6 },
+              { label: '中台合计 (G&A+R&D)', val: `${d.midTotal}M`, color: muted }
+            ], d.q === '26Q3' ? '26Q3 G&A 含一次性业务剥离遣散重组费' : null);
+          });
+        });
+      } else {
+        titleEl.textContent = '6. 单店中台临界点：月均分摊中台费 vs 单店月均毛利（25Q1 – 26Q3）';
+        noteEl.textContent = '单位：万元 / 店 / 月 ｜ 检验单店毛利何时能覆盖沉重总部中台（尚未算 S&M！）';
+        legendEl.innerHTML = `
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-4)"></span>单店月均分摊中台费（G&amp;A+R&amp;D）</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-2)"></span>单店月均诊所毛利</span>
+        `;
+        insightEl.innerHTML = '<strong>临界点真相：</strong>规模扩张确实将单店月均中台负担从 <strong>145.1 万</strong> 摊薄至 26Q2 的 <strong>63.3 万</strong>（26Q3 剔除重组约 ~57 万）；但单店月均毛利目前仅 <strong>58.6 万</strong>，<strong>刚勉强打平中台（G&amp;A+R&amp;D），尚未覆盖高额 S&amp;M！</strong>';
+
+        const pad = { t: 24, r: 22, b: 34, l: 54 };
+        const iW = W - pad.l - pad.r, iH = H - pad.t - pad.b;
+        drawGrid(svg, pad, iW, iH, [0, 40, 80, 120, 160], 0, 160, v => v + '万', 'left');
+        const yS = v => pad.t + iH - (v / 160) * iH;
+        const n = Q7_UNIT.length, step = iW / n;
+
+        Q7_UNIT.forEach((d, i) => {
+          const cx = pad.l + step * (i + 0.5);
+          const bw = Math.min(22, step * 0.36);
+          const y1 = yS(d.midPerStM), y2 = yS(d.gpPerStM);
+          el('rect', { x: cx - bw - 1.5, y: y1, width: bw, height: pad.t + iH - y1, rx: 3, fill: c4, opacity: '0.88' }, svg);
+          el('rect', { x: cx + 1.5, y: y2, width: bw, height: pad.t + iH - y2, rx: 3, fill: c2, opacity: '0.9' }, svg);
+          txt(Math.round(d.midPerStM) + '', { x: cx - bw/2 - 1.5, y: y1 - 5, 'text-anchor': 'middle', fill: c4, 'font-size': '12', 'font-weight': '600' }, svg);
+          txt(Math.round(d.gpPerStM) + '', { x: cx + bw/2 + 1.5, y: y2 - 5, 'text-anchor': 'middle', fill: c2, 'font-size': '12', 'font-weight': '600' }, svg);
+          txt(d.q, { x: cx, y: H - 10, 'text-anchor': 'middle', fill: muted, 'font-size': '12' }, svg);
+
+          addHoverBand(svg, pad.l + i * step, pad.t, step, iH, e => {
+            const gap = (d.gpPerStM - d.midPerStM).toFixed(1);
+            showTip(e, `${d.q} 单店月均中台账本`, `均值 ${d.avgSt} 店`, [
+              { label: '月均分摊中台(G&A+R&D)', val: `${d.midPerStM} 万/月`, color: c4 },
+              { label: '单店月均毛利', val: `${d.gpPerStM} 万/月`, color: c2 },
+              { label: '仅扣中台余缺（未算S&M）', val: `${gap > 0 ? '+' : ''}${gap} 万/月`, color: gap >= 0 ? c2 : c5 }
+            ], d.q === '26Q3' ? '26Q3 含重组遣散费，正常态中台分摊约 57 万/店/月' : null);
+          });
+        });
+      }
+    }
+
+    // ======================== CHART 7: CASH RUNWAY & NET INCOME ========================
+    let cashMode = 'cash';
+    function renderChart7() {
+      const W = 980, H = 290;
+      const svg = createChartSvg('chart-cash', W, H);
+      const c1 = tok('--chart-1', '#2563eb'), c2 = tok('--chart-2', '#0d9488'), c5 = tok('--chart-5', '#dc2626'), warn = tok('--warning', '#d97706'), fg = tok('--foreground', '#0f172a'), muted = tok('--muted-foreground', '#64748b');
+
+      const legendEl = document.getElementById('cash-legend');
+      const insightEl = document.getElementById('cash-insight');
+
+      if (cashMode === 'cash') {
+        legendEl.innerHTML = `
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-1)"></span>现金及短投合计（安全区 ≥10 亿）</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--warning)"></span>跌穿 10 亿底线区（8–10 亿）</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--error)"></span>跌穿 8 亿底线区（&lt;8 亿）</span>
+          <span class="legend-item"><span class="legend-dash" style="border-color:var(--warning)"></span>2025-06 自设 10 亿底线</span>
+          <span class="legend-item"><span class="legend-dash" style="border-color:var(--error)"></span>2026-11 下调后 8 亿底线</span>
+        `;
+        insightEl.innerHTML = '<strong>现金消耗倒计时：</strong>自 24Q4 加速直营扩店以来，连续 7 个季度现金净流出，累计烧掉 <strong>4.81 亿元</strong>（12.53 亿 → 7.72 亿），接连击穿金星自设的 <strong>10 亿底线</strong>（25Q2 失守）与下调后的 <strong>8 亿底线</strong>（26Q3 失守）。按 2026 年前三季平均每季净消耗 ~5,500 万测算，若 Q4 无法实现自由现金流转正，4–6 季度内将直逼 5 亿警戒线。';
+
+        const pad = { t: 28, r: 30, b: 36, l: 56 };
+        const iW = W - pad.l - pad.r, iH = H - pad.t - pad.b;
+        drawGrid(svg, pad, iW, iH, [6, 8, 10, 12, 14], 5, 14.5, v => v + '亿', 'left');
+        const yS = v => pad.t + iH - ((v - 5) / 9.5) * iH;
+
+        // 10亿 & 8亿 floor lines
+        const y10 = yS(10), y8 = yS(8);
+        el('line', { x1: pad.l, y1: y10, x2: pad.l + iW, y2: y10, stroke: warn, 'stroke-width': '1.8', 'stroke-dasharray': '6,4' }, svg);
+        txt('2025-06 金星底线：绝不低于 10 亿', { x: pad.l + iW - 6, y: y10 - 6, 'text-anchor': 'end', fill: warn, 'font-size': '12', 'font-weight': '700' }, svg);
+
+        el('line', { x1: pad.l, y1: y8, x2: pad.l + iW, y2: y8, stroke: c5, 'stroke-width': '1.8', 'stroke-dasharray': '6,4' }, svg);
+        txt('2026-11 下调底线：不能少于 8 亿', { x: pad.l + iW - 6, y: y8 - 6, 'text-anchor': 'end', fill: c5, 'font-size': '12', 'font-weight': '700' }, svg);
+
+        const n = DATA.length, step = iW / n;
+        DATA.forEach((d, i) => {
+          const cx = pad.l + step * (i + 0.5);
+          const bw = Math.min(44, step * 0.54);
+          const yB = yS(d.cashYi);
+          const col = d.cashYi < 8 ? c5 : (d.cashYi < 10 ? warn : c1);
+          el('rect', { x: cx - bw / 2, y: yB, width: bw, height: pad.t + iH - yB, rx: 4, fill: col, opacity: '0.88' }, svg);
+          txt(d.cashYi.toFixed(2), { x: cx, y: yB - 6, 'text-anchor': 'middle', fill: col, 'font-size': '12', 'font-weight': '700' }, svg);
+          txt(d.q, { x: cx, y: H - 12, 'text-anchor': 'middle', fill: muted, 'font-size': '12' }, svg);
+
+          addHoverBand(svg, pad.l + i * step, pad.t, step, iH, e => {
+            showTip(e, `${d.q} 账面现金储备`, d.stores != null ? `${d.stores} 家店` : '', [
+              { label: '现金及短投总额', val: `${d.cash.toFixed(1)} M (${d.cashYi}亿)`, color: col },
+              { label: '单季现金净变动', val: d.cashChg != null ? `${d.cashChg > 0 ? '+' : ''}${d.cashChg} M` : '基线', color: (d.cashChg || 0) >= 0 ? c2 : c5 }
+            ], d.note);
+          });
+        });
+      } else {
+        legendEl.innerHTML = `
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-5)"></span>GAAP 归母净利 / 亏损（百万元）</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-3)"></span>Non-GAAP 归母净利 / 亏损（百万元）</span>
+        `;
+        insightEl.innerHTML = '<strong>盈利底色：</strong>24Q4（-607.6M，含 5.4 亿商誉减值）与 26Q3（-288.6M，含 >2 亿剥离奇致激光及保险重组）出现两次巨额“大洗澡”。看无一次性扰动的正常经营趋势：Non-GAAP 亏损从 25Q4 的 <strong>-93.4M</strong> 连续收窄至 26Q1（<strong>-46.6M</strong>）和 26Q2（<strong>-21.0M</strong>），这是 Q4 冲击盈利的唯一支撑。';
+
+        const pad = { t: 28, r: 28, b: 36, l: 58 };
+        const iW = W - pad.l - pad.r, iH = H - pad.t - pad.b;
+        // Clamp visual range to [-320, 60] with broken-bar callout for 24Q4 (-607.6) so all other quarters remain super readable!
+        const minV = -320, maxV = 60;
+        drawGrid(svg, pad, iW, iH, [-300, -200, -100, 0, 50], minV, maxV, v => v + 'M', 'left');
+        const yS = v => pad.t + iH - ((Math.max(minV, Math.min(maxV, v)) - minV) / (maxV - minV)) * iH;
+        const y0 = yS(0);
+        const n = DATA.length, step = iW / n;
+
+        DATA.forEach((d, i) => {
+          const cx = pad.l + step * (i + 0.5);
+          const bw = Math.min(20, step * 0.34);
+          // GAAP bar
+          const vG = d.ni;
+          const yG = yS(vG);
+          const colG = vG >= 0 ? c2 : c5;
+          el('rect', {
+            x: cx - bw - 1.5, y: Math.min(y0, yG), width: bw,
+            height: Math.max(2, Math.abs(yG - y0)), rx: 3, fill: colG, opacity: '0.88'
+          }, svg);
+          if (vG < minV) {
+            txt('-608*', { x: cx - bw/2 - 1.5, y: pad.t + iH - 6, 'text-anchor': 'middle', fill: '#ffffff', 'font-size': '12', 'font-weight': '700' }, svg);
+          } else {
+            txt(Math.round(vG) + '', { x: cx - bw/2 - 1.5, y: vG >= 0 ? yG - 5 : yG + 14, 'text-anchor': 'middle', fill: colG, 'font-size': '12', 'font-weight': '600' }, svg);
+          }
+          // Non-GAAP bar
+          if (d.ngNi != null) {
+            const vN = d.ngNi;
+            const yN = yS(vN);
+            const colN = vN >= 0 ? c1 : warn;
+            el('rect', {
+              x: cx + 1.5, y: Math.min(y0, yN), width: bw,
+              height: Math.max(2, Math.abs(yN - y0)), rx: 3, fill: colN, opacity: '0.88'
+            }, svg);
+          }
+          txt(d.q, { x: cx, y: H - 12, 'text-anchor': 'middle', fill: muted, 'font-size': '12' }, svg);
+
+          addHoverBand(svg, pad.l + i * step, pad.t, step, iH, e => {
+            showTip(e, `${d.q} 归母净利 / 亏损`, null, [
+              { label: 'GAAP 归母净利', val: `${d.ni > 0 ? '+' : ''}${d.ni.toFixed(1)} M`, color: d.ni >= 0 ? c2 : c5 },
+              { label: 'Non-GAAP 归母净利', val: d.ngNi != null ? `${d.ngNi > 0 ? '+' : ''}${d.ngNi.toFixed(1)} M` : '未披露', color: warn }
+            ], d.note);
+          });
+        });
+      }
+    }
+
+    // ======================== 2026 Q4 BREAK-EVEN SIMULATOR ========================
+    function updateSim() {
+      const rev = parseFloat(document.getElementById('sl-rev').value);
+      const gm = parseFloat(document.getElementById('sl-gm').value);
+      const other = parseFloat(document.getElementById('sl-other').value);
+      const opex = parseFloat(document.getElementById('sl-opex').value);
+
+      document.getElementById('val-rev').textContent = rev + ' M';
+      document.getElementById('val-gm').textContent = gm.toFixed(1) + '%';
+      document.getElementById('val-other').textContent = other + ' M';
+      document.getElementById('val-opex').textContent = opex + ' M';
+
+      const aesGp = rev * (gm / 100);
+      const totGp = aesGp + other;
+      const opInc = totGp - opex;
+      const reqRev = Math.max(0, (opex - other) / (gm / 100));
+      const qoqNeed = ((rev / 370.9 - 1) * 100).toFixed(1);
+
+      const bigEl = document.getElementById('sim-op');
+      const badgeEl = document.getElementById('sim-status-badge');
+      bigEl.textContent = (opInc >= 0 ? '+' : '') + opInc.toFixed(1) + ' M';
+      bigEl.style.color = opInc >= 0 ? 'var(--success)' : 'var(--error)';
+      badgeEl.textContent = opInc >= 0 ? '盈利达标' : '仍处亏损';
+      badgeEl.className = 'badge ' + (opInc >= 0 ? 'badge-success' : 'badge-danger');
+
+      document.getElementById('sim-breakdown').innerHTML = `
+        <div>• 诊所毛利：<strong>${aesGp.toFixed(1)} M</strong>（诊所营收环比 26Q3 需 ${qoqNeed >= 0 ? '+' : ''}${qoqNeed}%）</div>
+        <div>• 集团总毛利：<strong>${totGp.toFixed(1)} M</strong> vs 三费 OpEx <strong>${opex.toFixed(1)} M</strong></div>
+        <div>• 当前毛利率与费用下，<strong>打平需诊所营收 ≥ ${reqRev.toFixed(0)} M</strong>（环比 +${((reqRev/370.9 - 1)*100).toFixed(0)}%）</div>
+      `;
+      document.getElementById('sim-verdict').innerHTML = opInc >= 0
+        ? '<span style="color:var(--success);font-weight:600">结论：该组合可实现 Q4 经营转正。</span>需重点检验高增速下 S&amp;M 能否真正被压住。'
+        : '<span style="color:var(--error);font-weight:600">结论：仍无法覆盖总部三费。</span>若要强行兑现 Q4 盈利，需么营收冲破 ' + reqRev.toFixed(0) + 'M，要么大幅裁减 S&amp;M/G&amp;A。';
+    }
+
+    // ======================== FULL DATA TABLE ========================
+    function renderTable() {
+      const tbl = document.getElementById('full-data-table');
+      const headers = ['季度', '期末店数', '盈利店', '总营收(M)', '线下治疗(M)', '线上平台(M)', '单店年化(M)', '核销人次', '日均人次', '客单价(¥)', '综合毛利%', '诊所毛利%', 'S&M(M/%)', '中台G&A+R&D', 'GAAP净利', '期末现金(M)'];
+      let html = '<thead><tr>' + headers.map(h => `<th>${h}</th>`).join('') + '</tr></thead><tbody>';
+      Q11.forEach(d => {
+        html += `<tr>
+          <td>${d.q}</td>
+          <td>${d.stores ?? '—'}</td>
+          <td>${d.profSt ?? '—'}</td>
+          <td>${d.totRev.toFixed(1)}</td>
+          <td style="font-weight:600;color:var(--chart-1)">${d.aesRev.toFixed(1)}</td>
+          <td>${d.infoRev.toFixed(1)}</td>
+          <td>${d.annRevSt != null ? d.annRevSt.toFixed(1) : '—'}</td>
+          <td>${d.vis.toLocaleString()}</td>
+          <td>${d.visStDay != null ? d.visStDay.toFixed(1) : '—'}</td>
+          <td>${d.aspVis}</td>
+          <td>${d.gm.toFixed(1)}%</td>
+          <td style="font-weight:600;color:var(--chart-2)">${d.aesGm != null ? d.aesGm.toFixed(1) + '%' : '—'}</td>
+          <td>${d.sm.toFixed(1)} (${d.smPct}%)</td>
+          <td>${d.midTotal.toFixed(1)}</td>
+          <td style="color:${d.ni >= 0 ? 'var(--success)' : 'var(--error)'};font-weight:600">${d.ni > 0 ? '+' : ''}${d.ni.toFixed(1)}</td>
+          <td style="color:${d.cash < 800 ? 'var(--error)' : (d.cash < 1000 ? 'var(--warning)' : 'var(--foreground)')};font-weight:700">${d.cash.toFixed(1)}</td>
+        </tr>`;
+      });
+      html += '</tbody>';
+      tbl.innerHTML = html;
+    }
+
+    // ======================== INTERACTIONS & THEME SYNC ========================
+    function renderAll() {
+      renderChart1();
+      renderChart2();
+      renderChart3();
+      renderChart4();
+      renderChart5();
+      renderChart6();
+      renderChart7();
+      updateSim();
+      renderTable();
+    }
+
+    // Main category tabs
+    document.getElementById('tab-bar').addEventListener('click', e => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const tab = btn.dataset.tab;
+      document.querySelectorAll('#charts-grid > .chart-card').forEach(card => {
+        if (tab === 'all') {
+          card.classList.toggle('hidden-panel', card.dataset.group === 'table');
+        } else {
+          card.classList.toggle('hidden-panel', card.dataset.group !== tab);
+        }
+      });
+    });
+
+    // Sub-toggles
+    document.getElementById('mid-toggle').addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      midMode = btn.dataset.mode;
+      document.querySelectorAll('#mid-toggle button').forEach(b => b.classList.toggle('active', b === btn));
+      renderChart6();
+    });
+    document.getElementById('cash-toggle').addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      cashMode = btn.dataset.mode;
+      document.querySelectorAll('#cash-toggle button').forEach(b => b.classList.toggle('active', b === btn));
+      renderChart7();
+    });
+
+    // Sliders
+    ['sl-rev', 'sl-gm', 'sl-other', 'sl-opex'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateSim);
+    });
+
+    // Initial render + live AGY / OS themechange sync
+    renderAll();
+    window.addEventListener('themechange', renderAll);
+  </script>
+</body>
+</html>

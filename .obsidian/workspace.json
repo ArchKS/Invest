@@ -1,0 +1,213 @@
+{
+  "main": {
+    "id": "6baa581c6570a1db",
+    "type": "split",
+    "children": [
+      {
+        "id": "8d1ef43e1de80049",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "11ea84858e49329c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "标的/拼多多/上市以来决策.md",
+                "mode": "preview",
+                "source": true
+              },
+              "icon": "lucide-file",
+              "title": "上市以来决策"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "f2f8ddceea5ba64e",
+    "type": "split",
+    "children": [
+      {
+        "id": "30a29e255aa757e5",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "083a990cb2ce7d25",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "9757983e59589f90",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "a02792cdd7698567",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "d59babbdfed3b6ce",
+    "type": "split",
+    "children": [
+      {
+        "id": "30dd468fc3063cb7",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "fc803e85071f5e7e",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "标的/拼多多/上市以来决策.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "反向链接"
+            }
+          },
+          {
+            "id": "c044217b95985609",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "标的/拼多多/上市以来决策.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "出链"
+            }
+          },
+          {
+            "id": "75029e61eaadf921",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "d7dd76a29f1ec13e",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "1c9eb6d7074e869f",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "标的/拼多多/上市以来决策.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "11ea84858e49329c",
+  "lastOpenFiles": [
+    "医药/康方/后线交叉用药.md",
+    "医药/康方/康方-依沃西：HARMONi-3及后线用药.md",
+    "医药/康方/入组进度Info_Harmoni3_Harmoni6.md",
+    "医药/康方/康方生物.md",
+    "医药/康方/过往临床推断HARMONi3.md",
+    "医药/康方/康方生物技术团队.md",
+    "医药/康方/康方生物AK104卡度尼利深度分析.md",
+    "医药/康方/快乐鼠鼠.md",
+    "医药/康方/smmt.md",
+    "医药/康方/MagrolimabVsAk117.md",
+    "医药/康方/摘录.md",
+    "医药/康方/药理机制.md",
+    "医药/康方/鼠博康方Ai汇总.pdf",
+    "标的/拼多多/上市以来决策.md",
+    "标的/拼多多/电商_拼多多.md",
+    "标的/拼多多/image-20260515144930605.png",
+    "assets/agent-embeds/pdd_ipo_to_2026_timeline.html",
+    "assets/agent-embeds",
+    "assets"
+  ]
+}

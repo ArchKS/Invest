@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>拼多多、阿里、京东、亚马逊近五年 Take Rate 对比</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Zero-CDN self-contained layout primitives (no static :root colors) */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: transparent;
+      color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+    }
+    .widget-root { padding: 6px 0 4px 0; min-width: 0; }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .tab-strip {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      white-space: nowrap;
+      max-width: 100%;
+      padding: 2px;
+      border-radius: 8px;
+      background: var(--secondary);
+    }
+    .tab-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted-foreground);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--foreground); }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--foreground);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+    .legend-line { width: 14px; height: 2.5px; border-radius: 2px; flex-shrink: 0; }
+    .chart-shell {
+      position: relative;
+      width: 100%;
+      margin-top: 10px;
+      overflow-x: auto;
+    }
+    .chart-svg { display: block; width: 100%; min-width: 480px; height: auto; }
+    .tooltip {
+      position: absolute;
+      pointer-events: none;
+      z-index: 20;
+      min-width: 185px;
+      max-width: 260px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      font-size: 12px;
+      line-height: 1.45;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+    .tooltip.visible { opacity: 1; }
+    .tooltip-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .tooltip-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--card-border);
+    }
+    @media (max-width: 600px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kpi-item {
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: var(--secondary);
+      min-width: 0;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kpi-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--foreground);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      font-variant-numeric: tabular-nums;
+    }
+    .footnote {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="widget-root">
+    <div class="top-bar">
+      <div class="tab-strip" role="tablist" aria-label="四大电商 Take Rate 对比视图">
+        <button class="tab-btn active" data-view="china" role="tab" aria-selected="true">中国三强 5 年走势</button>
+        <button class="tab-btn" data-view="global" role="tab" aria-selected="false">中美四巨头全景</button>
+        <button class="tab-btn" data-view="split2025" role="tab" aria-selected="false">2025 广告 vs 佣金结构</button>
+      </div>
+      <div id="legend" class="legend-row"></div>
+    </div>
+
+    <div class="chart-shell" id="chartShell">
+      <svg id="chartSvg" class="chart-svg" viewBox="0 0 680 232" role="img" aria-label="四大电商平台 Take Rate 对比图"></svg>
+      <div id="tooltip" class="tooltip"></div>
+    </div>
+
+    <div id="kpiGrid" class="kpi-grid"></div>
+    <div id="footnote" class="footnote"></div>
+  </div>
+
+  <script>
+    /* 1. Mandatory Standalone Browser Theme Polyfill */
+    (function ensureStandaloneTheme() {
+      const hasHostTokens = Boolean(
+        getComputedStyle(document.documentElement).getPropertyValue('--foreground').trim()
+      );
+      if (!hasHostTokens) {
+        const style = document.createElement('style');
+        style.id = 'standalone-theme-fallback';
+        style.textContent = `
+          :root {
+            --background: #ffffff;
+            --content: #ffffff;
+            --card: #f8fafc;
+            --sidebar: #f1f5f9;
+            --border: #e2e8f0;
+            --card-border: #e2e8f0;
+            --foreground: #0f172a;
+            --muted-foreground: #64748b;
+            --placeholder: #94a3b8;
+            --code-foreground: #0f172a;
+            --primary: #2563eb;
+            --primary-foreground: #ffffff;
+            --secondary: #f1f5f9;
+            --secondary-foreground: #0f172a;
+            --accent: #eff6ff;
+            --link: #2563eb;
+            --success: #16a34a;
+            --warning: #d97706;
+            --error: #dc2626;
+            --chart-1: #2563eb;
+            --chart-2: #f97316;
+            --chart-3: #10b981;
+            --chart-4: #8b5cf6;
+            --chart-5: #ec4899;
+            --chart-6: #06b6d4;
+          }
+          @media (prefers-color-scheme: dark) {
+            :root {
+              --background: #0b1120;
+              --content: #0f172a;
+              --card: #1e293b;
+              --sidebar: #111827;
+              --border: #334155;
+              --card-border: #334155;
+              --foreground: #f8fafc;
+              --muted-foreground: #94a3b8;
+              --placeholder: #64748b;
+              --code-foreground: #f1f5f9;
+              --primary: #60a5fa;
+              --primary-foreground: #0b1120;
+              --secondary: #1e293b;
+              --secondary-foreground: #f8fafc;
+              --accent: #1e3a5f;
+              --link: #60a5fa;
+              --success: #4ade80;
+              --warning: #fbbf24;
+              --error: #f87171;
+              --chart-1: #60a5fa;
+              --chart-2: #fb923c;
+              --chart-3: #34d399;
+              --chart-4: #a78bfa;
+              --chart-5: #f472b6;
+              --chart-6: #22d3ee;
+            }
+          }
+          body {
+            background: var(--background) !important;
+            color: var(--foreground);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            font-size: 14px;
+            max-width: 960px;
+            margin: 24px auto;
+            padding: 0 20px;
+          }
+        `;
+        document.head.appendChild(style);
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        const onSchemeChange = () => window.dispatchEvent(new Event('themechange'));
+        if (mq.addEventListener) mq.addEventListener('change', onSchemeChange);
+        else if (mq.addListener) mq.addListener(onSchemeChange);
+      }
+    })();
+
+    /* 2. Audited 5-Year Dataset (CY2021–CY2025; Alibaba aligned FY2022–FY2026) */
+    const YEARS = ['2021', '2022', '2023', '2024', '2025'];
+    const SERIES = {
+      pdd:   [3.55, 4.18, 4.83, 4.98, 4.85], // Domestic pure 3P (ex-2021 1P merchandise)
+      baba:  [3.94, 3.77, 3.73, 3.84, 4.00], // TTG CMR / GMV (FY22–FY26)
+      jd3p:  [3.84, 4.04, 3.82, 3.69, 3.89], // JD 3P comparable (3P commission + est 3P ad)
+      jdAll: [2.19, 2.34, 2.29, 2.22, 2.38], // JD Marketplace & Marketing / Total GMV (1P+3P)
+      amznPure: [17.8, 18.4, 19.2, 19.5, 20.1], // Referral ~12.5% + Retail Ads (ex-FBA)
+      amznAll:  [34.0, 34.6, 36.8, 37.0, 37.5]  // Referral + FBA (~16.2–17.4%) + Retail Ads
+    };
+
+    const SPLIT_2025 = [
+      { name: '亚马逊 (含FBA全口径)', ad: 7.6, comm: 12.5, fba: 17.4, total: 37.5, note: '美区纯FBA卖家综合体感达45%–50%' },
+      { name: '亚马逊 (纯平台不含FBA)', ad: 7.6, comm: 12.5, fba: 0.0, total: 20.1, note: '不含Prime Video广告；全口径广告8.3%' },
+      { name: '拼多多 (国内主站)', ad: 3.98, comm: 0.87, fba: 0.0, total: 4.85, note: '广告占比82%，国内货币化率最高' },
+      { name: '阿里淘天 (FY26)', ad: 2.60, comm: 1.40, fba: 0.0, total: 4.00, note: '0.6%基础软件服务费+全站推驱动回升' },
+      { name: '京东 (3P可比口径)', ad: 2.05, comm: 1.84, fba: 0.0, total: 3.89, note: '全站总GMV口径2.38%；京东物流单列' }
+    ];
+
+    const META = {
+      china: {
+        legend: [
+          { type: 'line', colorVar: '--chart-2', fb: '#f97316', label: '拼多多国内主站' },
+          { type: 'line', colorVar: '--chart-1', fb: '#2563eb', label: '阿里淘天 (FY22–26)' },
+          { type: 'line', colorVar: '--chart-3', fb: '#10b981', label: '京东 3P 可比口径' },
+          { type: 'line', colorVar: '--chart-4', fb: '#8b5cf6', label: '京东全站口径 (虚线)' }
+        ],
+        kpis: [
+          { label: '2025 拼多多国内', val: '4.85%', sub: '广告 3.98% + 佣金 0.87%' },
+          { label: 'FY26 阿里淘天', val: '4.00%', sub: '广告 2.60% + 佣金 1.40%' },
+          { label: '2025 京东 3P 口径', val: '3.89%', sub: '广告 ~2.05% + 佣金 ~1.84%' },
+          { label: '2025 京东全站口径', val: '2.38%', sub: '含1P自营分母 (1,071亿/4.5万亿)' }
+        ],
+        footnote: '注：阿里财年截至次年3月（2021–2025 分别对应 FY2022–FY2026）；拼多多2021已剔除自营商品销售（含自营为3.85%）。'
+      },
+      global: {
+        legend: [
+          { type: 'line', colorVar: '--chart-5', fb: '#ec4899', label: '亚马逊 (含FBA全口径)' },
+          { type: 'line', colorVar: '--chart-1', fb: '#2563eb', label: '亚马逊 (纯平台不含FBA)' },
+          { type: 'line', colorVar: '--chart-2', fb: '#f97316', label: '拼多多国内主站' },
+          { type: 'line', colorVar: '--chart-3', fb: '#10b981', label: '阿里淘天' }
+        ],
+        kpis: [
+          { label: '2025 亚马逊(含FBA)', val: '37.5%', sub: '佣金12.5%+FBA17.4%+广告7.6%' },
+          { label: '2025 亚马逊(纯平台)', val: '20.1%', sub: '中国三强(4%–5%)的 4–5 倍' },
+          { label: '2025 亚马逊广告营收', val: '686 亿美元', sub: '5年翻倍+ (21年312亿美元)' },
+          { label: '2025 拼多多国内', val: '4.85%', sub: '国内3P最高，但仍仅亚马逊1/4' }
+        ],
+        footnote: '注：亚马逊按全球3P加权口径测算（2025 3P GMV约5,750亿美元、总GMV约8,300亿美元）；美区纯FBA卖家综合费率更高达45%–50%。'
+      },
+      split2025: {
+        legend: [
+          { type: 'dot', colorVar: '--chart-1', fb: '#2563eb', label: '广告 Take Rate (%)' },
+          { type: 'dot', colorVar: '--chart-2', fb: '#f97316', label: '佣金 / 交易服务费率 (%)' },
+          { type: 'dot', colorVar: '--chart-4', fb: '#8b5cf6', label: 'FBA 仓储履约费率 (%)' }
+        ],
+        kpis: [
+          { label: '广告占比最高', val: '拼多多 (82%)', sub: '全站推广驱动极致投流效率' },
+          { label: '佣金弹性最大(24–25)', val: '阿里淘天', sub: '0.6%软件服务费推高佣金至1.4%' },
+          { label: '京东 2025 反转', val: '+18.9% YoY', sub: '平台及广告收入首破千亿(1,071亿)' },
+          { label: '绝对壁垒之王', val: '亚马逊', sub: '佣金+广告+FBA三支柱闭环' }
+        ],
+        footnote: '注：2025 亚马逊广告已剔除约55亿美元 Prime Video 广告以保持电商可比（全口径广告为8.27%）；京东物流收入单列未计入。'
+      }
+    };
+
+    let currentView = 'china';
+
+    function cssVar(name, fb) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fb;
+    }
+    function el(tag, attrs = {}) {
+      const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+      return node;
+    }
+    function showTooltip(evt, html) {
+      const tip = document.getElementById('tooltip');
+      const shell = document.getElementById('chartShell');
+      tip.innerHTML = html;
+      tip.classList.add('visible');
+      const rect = shell.getBoundingClientRect();
+      let x = evt.clientX - rect.left + 12;
+      let y = evt.clientY - rect.top - 12;
+      const maxX = Math.max(8, shell.clientWidth - tip.offsetWidth - 8);
+      if (x > maxX) x = Math.max(8, evt.clientX - rect.left - tip.offsetWidth - 12);
+      if (y < 4) y = 4;
+      if (y + tip.offsetHeight > shell.clientHeight - 4) y = Math.max(4, shell.clientHeight - tip.offsetHeight - 4);
+      tip.style.left = x + 'px';
+      tip.style.top = y + 'px';
+    }
+    function hideTooltip() { document.getElementById('tooltip').classList.remove('visible'); }
+
+    function renderChrome(view) {
+      const m = META[view];
+      document.getElementById('legend').innerHTML = m.legend.map(it => {
+        const c = cssVar(it.colorVar, it.fb);
+        const sw = it.type === 'dot'
+          ? `<span class="legend-dot" style="background:${c}"></span>`
+          : `<span class="legend-line" style="background:${c}"></span>`;
+        return `<span class="legend-item">${sw}<span>${it.label}</span></span>`;
+      }).join('');
+      document.getElementById('kpiGrid').innerHTML = m.kpis.map(k => `
+        <div class="kpi-item">
+          <div class="kpi-label">${k.label}</div>
+          <div class="kpi-val">${k.val}</div>
+          <div class="kpi-sub">${k.sub}</div>
+        </div>
+      `).join('');
+      document.getElementById('footnote').textContent = m.footnote;
+    }
+
+    function drawLineChart(svg, cfg) {
+      const W = 680, H = 232;
+      const pad = { top: 18, right: 32, bottom: 28, left: 50 };
+      const cw = W - pad.left - pad.right;
+      const ch = H - pad.top - pad.bottom;
+
+      const cBorder = cssVar('--card-border', '#e2e8f0');
+      const cMuted = cssVar('--muted-foreground', '#64748b');
+      const cCard = cssVar('--card', '#ffffff');
+
+      const steps = 4;
+      for (let i = 0; i <= steps; i++) {
+        const r = i / steps;
+        const y = pad.top + ch * (1 - r);
+        svg.appendChild(el('line', {
+          x1: pad.left, y1: y, x2: W - pad.right, y2: y,
+          stroke: cBorder, 'stroke-width': i === 0 ? 1.2 : 0.8,
+          'stroke-dasharray': i === 0 ? '' : '3,3'
+        }));
+        const val = cfg.yMin + (cfg.yMax - cfg.yMin) * r;
+        const t = el('text', { x: pad.left - 8, y: y + 4, 'text-anchor': 'end', fill: cMuted, 'font-size': 12 });
+        t.textContent = cfg.fmtAxis(val);
+        svg.appendChild(t);
+      }
+
+      const slot = cw / YEARS.length;
+      YEARS.forEach((yr, i) => {
+        const cx = pad.left + slot * (i + 0.5);
+        const t = el('text', { x: cx, y: H - 7, 'text-anchor': 'middle', fill: cMuted, 'font-size': 12 });
+        t.textContent = yr;
+        svg.appendChild(t);
+      });
+
+      cfg.lines.forEach(line => {
+        const col = cssVar(line.colorVar, line.fb);
+        const pts = line.values.map((v, i) => ({
+          cx: pad.left + slot * (i + 0.5),
+          cy: pad.top + ch * (1 - (v - cfg.yMin) / (cfg.yMax - cfg.yMin)),
+          v, i
+        }));
+        const dStr = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.cx.toFixed(1)},${p.cy.toFixed(1)}`).join(' ');
+        svg.appendChild(el('path', {
+          d: dStr, fill: 'none', stroke: col, 'stroke-width': 2.5,
+          'stroke-dasharray': line.dashed ? '5,4' : '',
+          'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+        }));
+        pts.forEach(p => {
+          svg.appendChild(el('circle', {
+            cx: p.cx, cy: p.cy, r: 3.8, fill: cCard, stroke: col, 'stroke-width': 2.2
+          }));
+          if (line.labelIdx && line.labelIdx.includes(p.i)) {
+            const dy = (line.labelOffset && line.labelOffset[p.i] !== undefined) ? line.labelOffset[p.i] : -9;
+            const lbl = el('text', {
+              x: p.cx, y: p.cy + dy, 'text-anchor': 'middle',
+              fill: col, 'font-size': 12, 'font-weight': 600
+            });
+            lbl.textContent = cfg.fmtVal(p.v);
+            svg.appendChild(lbl);
+          }
+        });
+      });
+
+      YEARS.forEach((yr, i) => {
+        const band = el('rect', {
+          x: pad.left + slot * i, y: pad.top, width: slot, height: ch,
+          fill: 'transparent', style: 'cursor:pointer'
+        });
+        band.addEventListener('mousemove', e => showTooltip(e, cfg.tooltipHtml(yr, i)));
+        band.addEventListener('mouseleave', hideTooltip);
+        svg.appendChild(band);
+      });
+    }
+
+    function drawHorizontalSplit(svg) {
+      const W = 680, H = 232;
+      const pad = { top: 14, right: 64, bottom: 26, left: 158 };
+      const cw = W - pad.left - pad.right;
+      const ch = H - pad.top - pad.bottom;
+      const maxVal = 40;
+
+      const cBorder = cssVar('--card-border', '#e2e8f0');
+      const cMuted = cssVar('--muted-foreground', '#64748b');
+      const cFg = cssVar('--foreground', '#0f172a');
+      const cAd = cssVar('--chart-1', '#2563eb');
+      const cComm = cssVar('--chart-2', '#f97316');
+      const cFba = cssVar('--chart-4', '#8b5cf6');
+
+      for (let v = 0; v <= maxVal; v += 10) {
+        const x = pad.left + (v / maxVal) * cw;
+        svg.appendChild(el('line', {
+          x1: x, y1: pad.top, x2: x, y2: H - pad.bottom,
+          stroke: cBorder, 'stroke-width': v === 0 ? 1.2 : 0.8,
+          'stroke-dasharray': v === 0 ? '' : '3,3'
+        }));
+        const t = el('text', { x, y: H - 7, 'text-anchor': 'middle', fill: cMuted, 'font-size': 12 });
+        t.textContent = v + '%';
+        svg.appendChild(t);
+      }
+
+      const rowH = ch / SPLIT_2025.length;
+      const barH = 22;
+
+      SPLIT_2025.forEach((d, idx) => {
+        const cy = pad.top + rowH * (idx + 0.5);
+        const y = cy - barH / 2;
+
+        const nameT = el('text', {
+          x: pad.left - 10, y: cy + 4, 'text-anchor': 'end',
+          fill: cFg, 'font-size': 12, 'font-weight': 500
+        });
+        nameT.textContent = d.name;
+        svg.appendChild(nameT);
+
+        const wAd = (d.ad / maxVal) * cw;
+        const wComm = (d.comm / maxVal) * cw;
+        const wFba = (d.fba / maxVal) * cw;
+
+        let curX = pad.left;
+        svg.appendChild(el('rect', { x: curX, y, width: Math.max(2, wAd), height: barH, fill: cAd, rx: 2 }));
+        curX += wAd;
+        svg.appendChild(el('rect', { x: curX, y, width: Math.max(2, wComm), height: barH, fill: cComm, rx: d.fba > 0 ? 0 : 2 }));
+        curX += wComm;
+        if (wFba > 0) {
+          svg.appendChild(el('rect', { x: curX, y, width: wFba, height: barH, fill: cFba, rx: 2 }));
+          curX += wFba;
+        }
+
+        const valT = el('text', {
+          x: curX + 8, y: cy + 4, 'text-anchor': 'start',
+          fill: cFg, 'font-size': 12, 'font-weight': 600
+        });
+        valT.textContent = d.total.toFixed(d.total >= 10 ? 1 : 2) + '%';
+        svg.appendChild(valT);
+
+        const band = el('rect', {
+          x: 0, y: pad.top + rowH * idx, width: W, height: rowH,
+          fill: 'transparent', style: 'cursor:pointer'
+        });
+        band.addEventListener('mousemove', e => showTooltip(e, `
+          <div class="tooltip-title">${d.name}</div>
+          <div class="tooltip-row"><span>总 Take Rate</span><strong>${d.total.toFixed(2)}%</strong></div>
+          <div class="tooltip-row"><span>├ 广告费率</span><span>${d.ad.toFixed(2)}%</span></div>
+          <div class="tooltip-row"><span>${d.fba > 0 ? '├' : '└'} 佣金/交易费率</span><span>${d.comm.toFixed(2)}%</span></div>
+          ${d.fba > 0 ? `<div class="tooltip-row"><span>└ FBA 履约费率</span><span>${d.fba.toFixed(2)}%</span></div>` : ''}
+          <div style="margin-top:4px;color:var(--muted-foreground)">${d.note}</div>
+        `));
+        band.addEventListener('mouseleave', hideTooltip);
+        svg.appendChild(band);
+      });
+    }
+
+    function render() {
+      const svg = document.getElementById('chartSvg');
+      svg.innerHTML = '';
+      renderChrome(currentView);
+
+      if (currentView === 'china') {
+        drawLineChart(svg, {
+          yMin: 1.5, yMax: 5.5,
+          fmtAxis: v => v.toFixed(1) + '%',
+          fmtVal: v => v.toFixed(2) + '%',
+          lines: [
+            { colorVar: '--chart-2', fb: '#f97316', values: SERIES.pdd, labelIdx: [0, 3, 4], labelOffset: { 0: 16, 3: -9, 4: -9 } },
+            { colorVar: '--chart-1', fb: '#2563eb', values: SERIES.baba, labelIdx: [0, 2, 4], labelOffset: { 0: -9, 2: 16, 4: -9 } },
+            { colorVar: '--chart-3', fb: '#10b981', values: SERIES.jd3p, labelIdx: [3, 4], labelOffset: { 3: 16, 4: 16 } },
+            { colorVar: '--chart-4', fb: '#8b5cf6', values: SERIES.jdAll, dashed: true, labelIdx: [0, 4], labelOffset: { 0: -9, 4: -9 } }
+          ],
+          tooltipHtml: (yr, i) => `
+            <div class="tooltip-title">${yr} 年中国三强 Take Rate</div>
+            <div class="tooltip-row"><span>拼多多国内</span><strong>${SERIES.pdd[i].toFixed(2)}%</strong></div>
+            <div class="tooltip-row"><span>阿里淘天 (FY${Number(yr.slice(2))+1})</span><strong>${SERIES.baba[i].toFixed(2)}%</strong></div>
+            <div class="tooltip-row"><span>京东 3P 可比</span><strong>${SERIES.jd3p[i].toFixed(2)}%</strong></div>
+            <div class="tooltip-row"><span>京东全站口径</span><span>${SERIES.jdAll[i].toFixed(2)}%</span></div>
+          `
+        });
+      } else if (currentView === 'global') {
+        drawLineChart(svg, {
+          yMin: 0, yMax: 42,
+          fmtAxis: v => Math.round(v) + '%',
+          fmtVal: v => v.toFixed(1) + '%',
+          lines: [
+            { colorVar: '--chart-5', fb: '#ec4899', values: SERIES.amznAll, labelIdx: [0, 4], labelOffset: { 0: -9, 4: -9 } },
+            { colorVar: '--chart-1', fb: '#2563eb', values: SERIES.amznPure, labelIdx: [0, 4], labelOffset: { 0: -9, 4: -9 } },
+            { colorVar: '--chart-2', fb: '#f97316', values: SERIES.pdd, labelIdx: [4], labelOffset: { 4: -9 } },
+            { colorVar: '--chart-3', fb: '#10b981', values: SERIES.baba, labelIdx: [] }
+          ],
+          tooltipHtml: (yr, i) => `
+            <div class="tooltip-title">${yr} 年中美四巨头对比</div>
+            <div class="tooltip-row"><span>亚马逊 (含FBA)</span><strong>${SERIES.amznAll[i].toFixed(1)}%</strong></div>
+            <div class="tooltip-row"><span>亚马逊 (纯平台)</span><strong>${SERIES.amznPure[i].toFixed(1)}%</strong></div>
+            <div class="tooltip-row"><span>拼多多国内</span><span>${SERIES.pdd[i].toFixed(2)}%</span></div>
+            <div class="tooltip-row"><span>阿里淘天</span><span>${SERIES.baba[i].toFixed(2)}%</span></div>
+            <div class="tooltip-row"><span>京东 3P 可比</span><span>${SERIES.jd3p[i].toFixed(2)}%</span></div>
+          `
+        });
+      } else {
+        drawHorizontalSplit(svg);
+      }
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        currentView = btn.dataset.view;
+        hideTooltip();
+        render();
+      });
+    });
+
+    window.addEventListener('themechange', render);
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>拼多多上市 8.5 年（2018–2026）经营动作与管理层决策复盘</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Zero-CDN self-contained layout primitives (no static :root colors) */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: transparent;
+      color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+    }
+    .widget-root { padding: 6px 0 4px 0; min-width: 0; }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .phase-strip {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      white-space: nowrap;
+      max-width: 100%;
+      padding: 2px;
+      border-radius: 8px;
+      background: var(--secondary);
+    }
+    .phase-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted-foreground);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .phase-btn:hover { color: var(--foreground); }
+    .phase-btn.active {
+      background: var(--card);
+      color: var(--foreground);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+    .legend-line { width: 14px; height: 2.5px; border-radius: 2px; flex-shrink: 0; }
+    .chart-shell {
+      position: relative;
+      width: 100%;
+      margin-top: 8px;
+      overflow-x: auto;
+    }
+    .chart-svg { display: block; width: 100%; min-width: 500px; height: auto; }
+    .tooltip {
+      position: absolute;
+      pointer-events: none;
+      z-index: 20;
+      min-width: 180px;
+      max-width: 245px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      font-size: 12px;
+      line-height: 1.45;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+    .tooltip.visible { opacity: 1; }
+    .tooltip-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .tooltip-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .phase-detail {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--card-border);
+    }
+    @media (max-width: 580px) {
+      .phase-detail { grid-template-columns: 1fr; }
+    }
+    .detail-card {
+      padding: 7px 9px;
+      border-radius: 6px;
+      background: var(--secondary);
+      min-width: 0;
+    }
+    .detail-kicker {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      font-weight: 500;
+    }
+    .detail-main {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--foreground);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+    .detail-sub {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="widget-root">
+    <div class="top-bar">
+      <div class="phase-strip" role="tablist" aria-label="拼多多五阶段演进">
+        <button class="phase-btn active" data-phase="0" role="tab" aria-selected="true">① 18–19 破局上行</button>
+        <button class="phase-btn" data-phase="1" role="tab" aria-selected="false">② 20–21 交棒扎根</button>
+        <button class="phase-btn" data-phase="2" role="tab" aria-selected="false">③ 22–23 出海登顶</button>
+        <button class="phase-btn" data-phase="3" role="tab" aria-selected="false">④ 2024 盛极转折</button>
+        <button class="phase-btn" data-phase="4" role="tab" aria-selected="false">⑤ 25–26 生态再造</button>
+      </div>
+      <div id="legend" class="legend-row"></div>
+    </div>
+
+    <div class="chart-shell" id="chartShell">
+      <svg id="chartSvg" class="chart-svg" viewBox="0 0 680 212" role="img" aria-label="拼多多2018至2026Q3营收与现金储备演进图"></svg>
+      <div id="tooltip" class="tooltip"></div>
+    </div>
+
+    <div id="phaseDetail" class="phase-detail"></div>
+  </div>
+
+  <script>
+    /* 1. Mandatory Standalone Browser Theme Polyfill */
+    (function ensureStandaloneTheme() {
+      const hasHostTokens = Boolean(
+        getComputedStyle(document.documentElement).getPropertyValue('--foreground').trim()
+      );
+      if (!hasHostTokens) {
+        const style = document.createElement('style');
+        style.id = 'standalone-theme-fallback';
+        style.textContent = `
+          :root {
+            --background: #ffffff;
+            --content: #ffffff;
+            --card: #f8fafc;
+            --sidebar: #f1f5f9;
+            --border: #e2e8f0;
+            --card-border: #e2e8f0;
+            --foreground: #0f172a;
+            --muted-foreground: #64748b;
+            --placeholder: #94a3b8;
+            --code-foreground: #0f172a;
+            --primary: #2563eb;
+            --primary-foreground: #ffffff;
+            --secondary: #f1f5f9;
+            --secondary-foreground: #0f172a;
+            --accent: #eff6ff;
+            --link: #2563eb;
+            --success: #16a34a;
+            --warning: #d97706;
+            --error: #dc2626;
+            --chart-1: #2563eb;
+            --chart-2: #f97316;
+            --chart-3: #10b981;
+            --chart-4: #8b5cf6;
+            --chart-5: #ec4899;
+            --chart-6: #06b6d4;
+          }
+          @media (prefers-color-scheme: dark) {
+            :root {
+              --background: #0b1120;
+              --content: #0f172a;
+              --card: #1e293b;
+              --sidebar: #111827;
+              --border: #334155;
+              --card-border: #334155;
+              --foreground: #f8fafc;
+              --muted-foreground: #94a3b8;
+              --placeholder: #64748b;
+              --code-foreground: #f1f5f9;
+              --primary: #60a5fa;
+              --primary-foreground: #0b1120;
+              --secondary: #1e293b;
+              --secondary-foreground: #f8fafc;
+              --accent: #1e3a5f;
+              --link: #60a5fa;
+              --success: #4ade80;
+              --warning: #fbbf24;
+              --error: #f87171;
+              --chart-1: #60a5fa;
+              --chart-2: #fb923c;
+              --chart-3: #34d399;
+              --chart-4: #a78bfa;
+              --chart-5: #f472b6;
+              --chart-6: #22d3ee;
+            }
+          }
+          body {
+            background: var(--background) !important;
+            color: var(--foreground);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            font-size: 14px;
+            max-width: 960px;
+            margin: 24px auto;
+            padding: 0 20px;
+          }
+        `;
+        document.head.appendChild(style);
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        const onSchemeChange = () => window.dispatchEvent(new Event('themechange'));
+        if (mq.addEventListener) mq.addEventListener('change', onSchemeChange);
+        else if (mq.addListener) mq.addListener(onSchemeChange);
+      }
+    })();
+
+    /* 2. Audited 2018–2026Q3 Financial & Strategic Timeline Dataset */
+    const TIMELINE = [
+      { yr: '2018', rev: 131.2, ni: -102.2, cash: 305, phase: 0, evt: '7月纳斯达克上市；12月新品牌计划' },
+      { yr: '2019', rev: 301.4, ni: -69.7,  cash: 411, phase: 0, evt: '6月“百亿补贴”上线；GMV破万亿' },
+      { yr: '2020', rev: 594.9, ni: -71.8,  cash: 870, phase: 1, evt: '黄峥卸任CEO；8月多多买菜上线；买家超阿里' },
+      { yr: '2021', rev: 939.5, ni: 77.7,   cash: 942, phase: 1, evt: '黄峥辞董事长；推仅退款+百亿农研；首次年盈利' },
+      { yr: '2022', rev: 1305.6, ni: 315.4, cash: 1429, phase: 2, evt: 'Q2全站推广上线；9月Temu登陆北美' },
+      { yr: '2023', rev: 2476.4, ni: 600.3, cash: 2285, phase: 2, evt: '赵佳臻任联席CEO；11月市值首超阿里' },
+      { yr: '2024', rev: 3938.4, ni: 1124.3, cash: 3316, phase: 3, evt: 'Temu半托管；Q2电话会泼冷水；百亿减免启动' },
+      { yr: '2025', rev: 4318.5, ni: 978.4, cash: 4223, phase: 4, evt: '千亿扶持+取消仅退款；美国取消免税；双联席董事长' },
+      { yr: '26Q3*', rev: 4509,  ni: null,  cash: 4554, phase: 4, evt: '26Q3现金达4,554亿；交易服务-12%、广告+12%' }
+    ];
+
+    const PHASES = [
+      {
+        idxRange: [0, 1],
+        leader: '黄峥（董事长兼 CEO）',
+        leaderSub: '以攻代守破除“山寨”标签，打通一二线城市心智',
+        ops: '新品牌计划 + 百亿补贴',
+        opsSub: '618标品真金白银补贴，GMV由4,716亿跃至10,066亿',
+        finance: '亏钱换规模（净亏 172 亿）',
+        financeSub: '活跃买家由 4.19 亿增至 5.85 亿，站稳电商第三极'
+      },
+      {
+        idxRange: [2, 3],
+        leader: '黄峥急流勇退 → 陈磊接棒',
+        leaderSub: '捐股+放弃1:10超级投票权+锁股3年，极致去中心化',
+        ops: '多多买菜 + 仅退款 + 百亿农研',
+        opsSub: '用户达8.69亿登顶第一；利润优先砸农业去敏化',
+        finance: '2021 首次全年盈利（+77.7亿）',
+        financeSub: '营销费率骤降，账面现金积累至 942 亿元'
+      },
+      {
+        idxRange: [4, 5],
+        leader: '陈磊 + 赵佳臻（联席 CEO 双核）',
+        leaderSub: '陈磊抓海外/合规，赵佳臻管主站/供应链；更名PDD',
+        ops: '全站推广 + Temu 全托管出海',
+        opsSub: '主站变现率反超阿里；Temu用1年冲破165亿美元GMV',
+        finance: '业绩核爆 · 市值首超阿里',
+        financeSub: '2023净利飙至600亿，现金翻倍至2,285亿元'
+      },
+      {
+        idxRange: [6, 6],
+        leader: '主动刺破预期（24Q2 电话会）',
+        leaderSub: '预警利润率下行、坚持不分红不回购，股价单日-28.5%',
+        ops: 'Temu 半托管 + 国内百亿减免',
+        opsSub: '3月推海外仓半托管；H2退服务费+免偏远地区转运费',
+        finance: '净利首破千亿（1,124 亿元）',
+        financeSub: '营收3,938亿，交易服务占比49.7%，现金达3,316亿'
+      },
+      {
+        idxRange: [7, 8],
+        leader: '双联席董事长（陈磊 & 赵佳臻）',
+        leaderSub: '2025.12治理升级；提出3年“All in中国供应链再造”',
+        ops: '千亿扶持 + 取消仅退款 + 抗关税',
+        opsSub: '美取消小包免税+欧FSR突查；买菜份额破60%成赢家',
+        finance: '现金 4,554 亿 · 主动降速重构',
+        financeSub: '26Q3交易服务-12%(半托管缩表)、广告+12%显韧性'
+      }
+    ];
+
+    let activePhase = 0;
+
+    function cssVar(name, fb) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fb;
+    }
+    function el(tag, attrs = {}) {
+      const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+      return node;
+    }
+    function showTooltip(evt, html) {
+      const tip = document.getElementById('tooltip');
+      const shell = document.getElementById('chartShell');
+      tip.innerHTML = html;
+      tip.classList.add('visible');
+      const rect = shell.getBoundingClientRect();
+      let x = evt.clientX - rect.left + 12;
+      let y = evt.clientY - rect.top - 12;
+      const maxX = Math.max(8, shell.clientWidth - tip.offsetWidth - 8);
+      if (x > maxX) x = Math.max(8, evt.clientX - rect.left - tip.offsetWidth - 12);
+      if (y < 4) y = 4;
+      if (y + tip.offsetHeight > shell.clientHeight - 4) y = Math.max(4, shell.clientHeight - tip.offsetHeight - 4);
+      tip.style.left = x + 'px';
+      tip.style.top = y + 'px';
+    }
+    function hideTooltip() { document.getElementById('tooltip').classList.remove('visible'); }
+
+    function render() {
+      const svg = document.getElementById('chartSvg');
+      svg.innerHTML = '';
+
+      const cBar = cssVar('--chart-1', '#2563eb');
+      const cCash = cssVar('--chart-3', '#10b981');
+      const cBorder = cssVar('--card-border', '#e2e8f0');
+      const cMuted = cssVar('--muted-foreground', '#64748b');
+      const cFg = cssVar('--foreground', '#0f172a');
+      const cAccent = cssVar('--accent', '#eff6ff');
+      const cCard = cssVar('--card', '#ffffff');
+
+      document.getElementById('legend').innerHTML = `
+        <span class="legend-item"><span class="legend-dot" style="background:${cBar}"></span><span>年营收 (亿元, 26Q3*为TTM)</span></span>
+        <span class="legend-item"><span class="legend-line" style="background:${cCash}"></span><span>期末现金及短投 (亿元)</span></span>
+      `;
+
+      const W = 680, H = 212;
+      const pad = { top: 18, right: 20, bottom: 26, left: 48 };
+      const cw = W - pad.left - pad.right;
+      const ch = H - pad.top - pad.bottom;
+      const yMax = 5000;
+      const slot = cw / TIMELINE.length;
+      const barW = Math.min(34, slot * 0.5);
+
+      // Highlight active phase band
+      const pInfo = PHASES[activePhase];
+      const bx1 = pad.left + slot * pInfo.idxRange[0] + 2;
+      const bx2 = pad.left + slot * (pInfo.idxRange[1] + 1) - 2;
+      svg.appendChild(el('rect', {
+        x: bx1, y: pad.top - 4, width: Math.max(0, bx2 - bx1), height: ch + 6,
+        fill: cAccent, rx: 6, opacity: 0.75
+      }));
+
+      // Gridlines
+      for (let i = 0; i <= 4; i++) {
+        const r = i / 4;
+        const y = pad.top + ch * (1 - r);
+        svg.appendChild(el('line', {
+          x1: pad.left, y1: y, x2: W - pad.right, y2: y,
+          stroke: cBorder, 'stroke-width': i === 0 ? 1.2 : 0.8,
+          'stroke-dasharray': i === 0 ? '' : '3,3'
+        }));
+        const t = el('text', { x: pad.left - 8, y: y + 4, 'text-anchor': 'end', fill: cMuted, 'font-size': 12 });
+        t.textContent = Math.round(yMax * r);
+        svg.appendChild(t);
+      }
+
+      const cashPts = [];
+      TIMELINE.forEach((d, idx) => {
+        const cx = pad.left + slot * (idx + 0.5);
+        const inPhase = d.phase === activePhase;
+        const h = (d.rev / yMax) * ch;
+        const y = pad.top + ch - h;
+        svg.appendChild(el('rect', {
+          x: cx - barW / 2, y, width: barW, height: Math.max(2, h),
+          fill: cBar, opacity: inPhase ? 1 : 0.35, rx: 3
+        }));
+
+        const xl = el('text', {
+          x: cx, y: H - 6, 'text-anchor': 'middle',
+          fill: inPhase ? cFg : cMuted, 'font-size': 12,
+          'font-weight': inPhase ? 600 : 400
+        });
+        xl.textContent = d.yr;
+        svg.appendChild(xl);
+
+        cashPts.push({ cx, cy: pad.top + ch * (1 - d.cash / yMax), d, inPhase });
+      });
+
+      const pathD = cashPts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.cx.toFixed(1)},${p.cy.toFixed(1)}`).join(' ');
+      svg.appendChild(el('path', {
+        d: pathD, fill: 'none', stroke: cCash, 'stroke-width': 2.5,
+        'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+      }));
+
+      cashPts.forEach((p, idx) => {
+        svg.appendChild(el('circle', {
+          cx: p.cx, cy: p.cy, r: p.inPhase ? 4.5 : 3.2,
+          fill: cCard, stroke: cCash, 'stroke-width': p.inPhase ? 2.4 : 1.8
+        }));
+        if (idx === 0 || idx === 5 || idx === 8) {
+          const lbl = el('text', {
+            x: p.cx + (idx === 8 ? -6 : 0), y: p.cy - 9,
+            'text-anchor': idx === 8 ? 'end' : 'middle',
+            fill: cCash, 'font-size': 12, 'font-weight': 600
+          });
+          lbl.textContent = p.d.cash + '亿';
+          svg.appendChild(lbl);
+        }
+
+        const band = el('rect', {
+          x: pad.left + slot * idx, y: pad.top, width: slot, height: ch,
+          fill: 'transparent', style: 'cursor:pointer'
+        });
+        band.addEventListener('click', () => {
+          activePhase = p.d.phase;
+          syncPhaseButtons();
+          render();
+        });
+        band.addEventListener('mousemove', e => showTooltip(e, `
+          <div class="tooltip-title">${p.d.yr === '26Q3*' ? '2026 Q3（TTM口径）' : 'FY ' + p.d.yr}</div>
+          <div class="tooltip-row"><span>营收规模</span><strong>${p.d.rev.toFixed(0)} 亿元</strong></div>
+          <div class="tooltip-row"><span>净利润</span><span>${p.d.ni === null ? '三季报韧性盈利' : (p.d.ni > 0 ? '+' : '') + p.d.ni.toFixed(1) + ' 亿元'}</span></div>
+          <div class="tooltip-row"><span>现金及短投</span><strong>${p.d.cash.toLocaleString()} 亿元</strong></div>
+          <div style="margin-top:4px;color:var(--muted-foreground)">${p.d.evt}</div>
+        `));
+        band.addEventListener('mouseleave', hideTooltip);
+        svg.appendChild(band);
+      });
+
+      document.getElementById('phaseDetail').innerHTML = `
+        <div class="detail-card">
+          <div class="detail-kicker">管理层与治理</div>
+          <div class="detail-main">${pInfo.leader}</div>
+          <div class="detail-sub">${pInfo.leaderSub}</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-kicker">关键经营动作</div>
+          <div class="detail-main">${pInfo.ops}</div>
+          <div class="detail-sub">${pInfo.opsSub}</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-kicker">战略与财务结果</div>
+          <div class="detail-main">${pInfo.finance}</div>
+          <div class="detail-sub">${pInfo.financeSub}</div>
+        </div>
+      `;
+    }
+
+    function syncPhaseButtons() {
+      document.querySelectorAll('.phase-btn').forEach(b => {
+        const on = Number(b.dataset.phase) === activePhase;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+
+    document.querySelectorAll('.phase-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activePhase = Number(btn.dataset.phase);
+        syncPhaseButtons();
+        hideTooltip();
+        render();
+      });
+    });
+
+    window.addEventListener('themechange', render);
+    render();
+  </script>
+</body>
+</html>

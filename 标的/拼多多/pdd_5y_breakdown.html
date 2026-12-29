@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDD Holdings 2021–2025 营收结构与 Take Rate 交互拆解</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Zero-CDN self-contained layout & component primitives (no static :root colors) */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: transparent;
+      color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+    }
+    .widget-root {
+      padding: 6px 0 4px 0;
+      min-width: 0;
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .tab-strip {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      white-space: nowrap;
+      max-width: 100%;
+      padding: 2px;
+      border-radius: 8px;
+      background: var(--secondary);
+    }
+    .tab-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted-foreground);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .tab-btn:hover {
+      color: var(--foreground);
+    }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--foreground);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .legend-line {
+      width: 14px;
+      height: 2.5px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .chart-shell {
+      position: relative;
+      width: 100%;
+      margin-top: 10px;
+      overflow-x: auto;
+    }
+    .chart-svg {
+      display: block;
+      width: 100%;
+      min-width: 480px;
+      height: auto;
+    }
+    .tooltip {
+      position: absolute;
+      pointer-events: none;
+      z-index: 20;
+      min-width: 175px;
+      max-width: 245px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      font-size: 12px;
+      line-height: 1.45;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+    .tooltip.visible { opacity: 1; }
+    .tooltip-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .tooltip-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--card-border);
+    }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kpi-item {
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: var(--secondary);
+      min-width: 0;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kpi-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--foreground);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      font-variant-numeric: tabular-nums;
+    }
+    .footnote {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="widget-root">
+    <div class="top-bar">
+      <div class="tab-strip" role="tablist" aria-label="PDD 拆解视图">
+        <button class="tab-btn active" data-view="gaap" role="tab" aria-selected="true">财报营收结构</button>
+        <button class="tab-btn" data-view="geo" role="tab" aria-selected="false">国内 vs Temu</button>
+        <button class="tab-btn" data-view="takerate" role="tab" aria-selected="false">Take Rate 拆解</button>
+        <button class="tab-btn" data-view="q2026" role="tab" aria-selected="false">2026Q1–Q3 拐点</button>
+      </div>
+      <div id="legend" class="legend-row"></div>
+    </div>
+
+    <div class="chart-shell" id="chartShell">
+      <svg id="chartSvg" class="chart-svg" viewBox="0 0 680 232" role="img" aria-label="PDD 5年数据图表"></svg>
+      <div id="tooltip" class="tooltip"></div>
+    </div>
+
+    <div id="kpiGrid" class="kpi-grid"></div>
+    <div id="footnote" class="footnote"></div>
+  </div>
+
+  <script>
+    /* 1. Mandatory Standalone Browser Theme Polyfill (before initial draw) */
+    (function ensureStandaloneTheme() {
+      const hasHostTokens = Boolean(
+        getComputedStyle(document.documentElement).getPropertyValue('--foreground').trim()
+      );
+      if (!hasHostTokens) {
+        const style = document.createElement('style');
+        style.id = 'standalone-theme-fallback';
+        style.textContent = `
+          :root {
+            --background: #ffffff;
+            --content: #ffffff;
+            --card: #f8fafc;
+            --sidebar: #f1f5f9;
+            --border: #e2e8f0;
+            --card-border: #e2e8f0;
+            --foreground: #0f172a;
+            --muted-foreground: #64748b;
+            --placeholder: #94a3b8;
+            --code-foreground: #0f172a;
+            --primary: #2563eb;
+            --primary-foreground: #ffffff;
+            --secondary: #f1f5f9;
+            --secondary-foreground: #0f172a;
+            --accent: #eff6ff;
+            --link: #2563eb;
+            --success: #16a34a;
+            --warning: #d97706;
+            --error: #dc2626;
+            --chart-1: #2563eb;
+            --chart-2: #f97316;
+            --chart-3: #10b981;
+            --chart-4: #8b5cf6;
+            --chart-5: #ec4899;
+            --chart-6: #06b6d4;
+          }
+          @media (prefers-color-scheme: dark) {
+            :root {
+              --background: #0b1120;
+              --content: #0f172a;
+              --card: #1e293b;
+              --sidebar: #111827;
+              --border: #334155;
+              --card-border: #334155;
+              --foreground: #f8fafc;
+              --muted-foreground: #94a3b8;
+              --placeholder: #64748b;
+              --code-foreground: #f1f5f9;
+              --primary: #60a5fa;
+              --primary-foreground: #0b1120;
+              --secondary: #1e293b;
+              --secondary-foreground: #f8fafc;
+              --accent: #1e3a5f;
+              --link: #60a5fa;
+              --success: #4ade80;
+              --warning: #fbbf24;
+              --error: #f87171;
+              --chart-1: #60a5fa;
+              --chart-2: #fb923c;
+              --chart-3: #34d399;
+              --chart-4: #a78bfa;
+              --chart-5: #f472b6;
+              --chart-6: #22d3ee;
+            }
+          }
+          body {
+            background: var(--background) !important;
+            color: var(--foreground);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            font-size: 14px;
+            max-width: 960px;
+            margin: 24px auto;
+            padding: 0 20px;
+          }
+        `;
+        document.head.appendChild(style);
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        const onSchemeChange = () => window.dispatchEvent(new Event('themechange'));
+        if (mq.addEventListener) mq.addEventListener('change', onSchemeChange);
+        else if (mq.addListener) mq.addListener(onSchemeChange);
+      }
+    })();
+
+    /* 2. Verified Dataset (FY2021–FY2025 SEC 20-F + Reconciled Brokerage Midpoints + 2026 Q1–Q3) */
+    const DATA = {
+      gaap: [
+        { year: '2021', oms: 798.1, tx: 141.4, total: 939.5, gm: 66.2, note: '在线营销含重分类前自营商品72.5亿' },
+        { year: '2022', oms: 1029.3, tx: 276.3, total: 1305.6, gm: 75.9, note: '自营商品退出，毛利率达历史峰值' },
+        { year: '2023', oms: 1535.4, tx: 941.0, total: 2476.4, gm: 63.0, note: 'Temu 放量，营业成本增603亿' },
+        { year: '2024', oms: 1979.3, tx: 1959.0, total: 3938.4, gm: 60.9, note: '交易服务翻倍，占比逼近50%' },
+        { year: '2025', oms: 2177.8, tx: 2140.6, total: 4318.5, gm: 56.3, note: '千亿扶持+半托管转型，增速降至9.7%' }
+      ],
+      geo: [
+        { year: '2021', dom: 939.5, temu: 0.0, total: 939.5, temuShare: 0.0, range: '0%' },
+        { year: '2022', dom: 1297.6, temu: 8.0, total: 1305.6, temuShare: 0.6, range: '<1%' },
+        { year: '2023', dom: 1956.4, temu: 520.0, total: 2476.4, temuShare: 21.0, range: '18%–23%' },
+        { year: '2024', dom: 2438.4, temu: 1500.0, total: 3938.4, temuShare: 38.1, range: '36%–43%' },
+        { year: '2025', dom: 2618.5, temu: 1700.0, total: 4318.5, temuShare: 39.4, range: '38%–45%' }
+      ],
+      takerate: [
+        { year: '2021', domAd: 2.97, domTx: 0.58, domAll: 3.55, blended: 3.85, temuTr: null },
+        { year: '2022', domAd: 3.31, domTx: 0.87, domAll: 4.18, blended: 4.21, temuTr: 38.1 },
+        { year: '2023', domAd: 3.79, domTx: 1.04, domAll: 4.83, blended: 5.94, temuTr: 44.4 },
+        { year: '2024', domAd: 4.00, domTx: 0.98, domAll: 4.98, blended: 7.45, temuTr: 38.7 },
+        { year: '2025', domAd: 3.98, domTx: 0.87, domAll: 4.85, blended: 7.25, temuTr: 30.6 }
+      ],
+      q2026: [
+        { q: '25Q3', oms: 533, tx: 549, total: 1082, omsYoY: '+8%', txYoY: '+10%' },
+        { q: '26Q1', oms: 499, tx: 563, total: 1062, omsYoY: '+2.5%', txYoY: '+20%' },
+        { q: '26Q2', oms: 576, tx: 547, total: 1124, omsYoY: '+3.4%', txYoY: '+13%' },
+        { q: '26Q3', oms: 598, tx: 485, total: 1083, omsYoY: '+12%', txYoY: '-12%' }
+      ]
+    };
+
+    const VIEWS_META = {
+      gaap: {
+        legend: [
+          { type: 'dot', colorVar: '--chart-1', fb: '#2563eb', label: '在线营销服务及其他 (亿元)' },
+          { type: 'dot', colorVar: '--chart-2', fb: '#f97316', label: '交易服务收入 (亿元)' },
+          { type: 'line', colorVar: '--chart-3', fb: '#10b981', label: '毛利率 (右轴 %)' }
+        ],
+        kpis: [
+          { label: '5年总营收 CAGR (21–25)', val: '+46.4%', sub: '939.5亿 → 4,318.5亿' },
+          { label: '交易服务占比跃升', val: '15.1% → 49.6%', sub: '2024–25与广告五五开' },
+          { label: '综合毛利率演变', val: '75.9% → 56.3%', sub: 'Temu履约+千亿扶持拖累' }
+        ],
+        footnote: '口径：PDD Holdings SEC Form 20-F（单位：亿元人民币）。2021–2022在线营销含重分类并入的自营商品销售。'
+      },
+      geo: {
+        legend: [
+          { type: 'dot', colorVar: '--chart-1', fb: '#2563eb', label: '国内业务（主站+买菜，亿元）' },
+          { type: 'dot', colorVar: '--chart-2', fb: '#f97316', label: '海外 Temu 估算（亿元）' },
+          { type: 'line', colorVar: '--chart-4', fb: '#8b5cf6', label: 'Temu 营收占比 (右轴 %)' }
+        ],
+        kpis: [
+          { label: '2025 国内营收估算', val: '~2,619 亿元', sub: '占比 ~60.6% (券商57–62%)' },
+          { label: '2025 Temu 营收估算', val: '~1,700 亿元', sub: '占比 ~39.4% (券商38–45%)' },
+          { label: '2025 Temu GMV 估算', val: '~$750–800亿', sub: '半托管转型压低会计表观增速' }
+        ],
+        footnote: '口径：官方未单独披露地区分部；图示为综合 HSBC/高盛/大摩/瑞银测算并经营业成本勾稽的中值模型。'
+      },
+      takerate: {
+        legend: [
+          { type: 'line', colorVar: '--chart-1', fb: '#2563eb', label: '国内主站总 Take Rate (左轴 %)' },
+          { type: 'line', colorVar: '--chart-3', fb: '#10b981', label: '国内广告 Take Rate (左轴 %)' },
+          { type: 'line', colorVar: '--chart-2', fb: '#f97316', label: 'Temu 会计 Take Rate (右轴 %)' }
+        ],
+        kpis: [
+          { label: '国内主站 Take Rate 峰值', val: '~4.98% (2024)', sub: '2025回落至~4.85% (减免佣金)' },
+          { label: 'Temu 会计 Take Rate', val: '44.4% → 30.6%', sub: '全托管(~42%)切向半托管(~14%)' },
+          { label: '合并表观 Take Rate', val: '3.85% → 7.25%', sub: '受Temu净额差价口径拉高' }
+        ],
+        footnote: '口径：国内2021剔除自营商品销售为3.55%（含自营3.85%）；Temu按ASC 606净额确认收入/支付GMV。'
+      },
+      q2026: {
+        legend: [
+          { type: 'dot', colorVar: '--chart-1', fb: '#2563eb', label: '在线营销服务 (亿元)' },
+          { type: 'dot', colorVar: '--chart-2', fb: '#f97316', label: '交易服务 (亿元)' },
+          { type: 'line', colorVar: '--chart-4', fb: '#8b5cf6', label: '交易服务占比 (右轴 %)' }
+        ],
+        kpis: [
+          { label: '26Q3 在线营销服务', val: '598 亿元 (+12%)', sub: '国内基本盘逆势提速' },
+          { label: '26Q3 交易服务收入', val: '485 亿元 (-12%)', sub: '小包免税取消+半托管缩表' },
+          { label: '9M26 收入结构回归', val: '51.2% / 48.8%', sub: '26Q3 广告占比回升至 55.2%' }
+        ],
+        footnote: '口径：PDD 2026 Q1–Q3 官方财报（26Q3于2026年11月发布），对比25Q3基准揭示最新结构拐点。'
+      }
+    };
+
+    let currentView = 'gaap';
+
+    function cssVar(name, fallback) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return val || fallback;
+    }
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+      return el;
+    }
+
+    function showTooltip(evt, html) {
+      const tip = document.getElementById('tooltip');
+      const shell = document.getElementById('chartShell');
+      tip.innerHTML = html;
+      tip.classList.add('visible');
+      const rect = shell.getBoundingClientRect();
+      let x = evt.clientX - rect.left + 12;
+      let y = evt.clientY - rect.top - 12;
+      const maxX = Math.max(8, shell.clientWidth - tip.offsetWidth - 8);
+      if (x > maxX) x = Math.max(8, evt.clientX - rect.left - tip.offsetWidth - 12);
+      if (y < 4) y = 4;
+      if (y + tip.offsetHeight > shell.clientHeight - 4) {
+        y = Math.max(4, shell.clientHeight - tip.offsetHeight - 4);
+      }
+      tip.style.left = x + 'px';
+      tip.style.top = y + 'px';
+    }
+
+    function hideTooltip() {
+      document.getElementById('tooltip').classList.remove('visible');
+    }
+
+    function renderLegendAndKpis(view) {
+      const meta = VIEWS_META[view];
+      const legendEl = document.getElementById('legend');
+      legendEl.innerHTML = meta.legend.map(item => {
+        const col = cssVar(item.colorVar, item.fb);
+        const swatch = item.type === 'dot'
+          ? `<span class="legend-dot" style="background:${col}"></span>`
+          : `<span class="legend-line" style="background:${col}"></span>`;
+        return `<span class="legend-item">${swatch}<span>${item.label}</span></span>`;
+      }).join('');
+
+      const kpiEl = document.getElementById('kpiGrid');
+      kpiEl.innerHTML = meta.kpis.map(k => `
+        <div class="kpi-item">
+          <div class="kpi-label">${k.label}</div>
+          <div class="kpi-val">${k.val}</div>
+          <div class="kpi-sub">${k.sub}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('footnote').textContent = meta.footnote;
+    }
+
+    function drawStackedWithLine(svg, rows, cfg) {
+      const W = 680, H = 232;
+      const pad = { top: 20, right: 54, bottom: 30, left: 52 };
+      const cw = W - pad.left - pad.right;
+      const ch = H - pad.top - pad.bottom;
+
+      const cBorder = cssVar('--card-border', '#e2e8f0');
+      const cMuted = cssVar('--muted-foreground', '#64748b');
+      const cFg = cssVar('--foreground', '#0f172a');
+      const c1 = cssVar(cfg.c1Var, '#2563eb');
+      const c2 = cssVar(cfg.c2Var, '#f97316');
+      const cLine = cssVar(cfg.lineVar, '#10b981');
+
+      // Horizontal gridlines & left/right axis ticks
+      const steps = 4;
+      for (let i = 0; i <= steps; i++) {
+        const ratio = i / steps;
+        const y = pad.top + ch * (1 - ratio);
+        svg.appendChild(createSvgEl('line', {
+          x1: pad.left, y1: y, x2: W - pad.right, y2: y,
+          stroke: cBorder, 'stroke-width': i === 0 ? 1.2 : 0.8,
+          'stroke-dasharray': i === 0 ? '' : '3,3'
+        }));
+        const leftVal = Math.round(cfg.yMax * ratio);
+        const tL = createSvgEl('text', {
+          x: pad.left - 8, y: y + 4, 'text-anchor': 'end',
+          fill: cMuted, 'font-size': 12
+        });
+        tL.textContent = leftVal;
+        svg.appendChild(tL);
+
+        const rightVal = Math.round(cfg.rMin + (cfg.rMax - cfg.rMin) * ratio);
+        const tR = createSvgEl('text', {
+          x: W - pad.right + 8, y: y + 4, 'text-anchor': 'start',
+          fill: cLine, 'font-size': 12
+        });
+        tR.textContent = rightVal + '%';
+        svg.appendChild(tR);
+      }
+
+      const slot = cw / rows.length;
+      const barW = Math.min(54, slot * 0.46);
+      const pts = [];
+
+      rows.forEach((d, idx) => {
+        const cx = pad.left + slot * (idx + 0.5);
+        const x = cx - barW / 2;
+        const v1 = d[cfg.k1];
+        const v2 = d[cfg.k2];
+        const h1 = (v1 / cfg.yMax) * ch;
+        const h2 = (v2 / cfg.yMax) * ch;
+        const y1 = pad.top + ch - h1;
+        const y2 = y1 - h2;
+
+        // Bottom stack
+        svg.appendChild(createSvgEl('rect', {
+          x, y: y1, width: barW, height: Math.max(0, h1),
+          fill: c1, rx: h2 < 1 ? 3 : 0
+        }));
+        // Top stack
+        if (h2 > 0.5) {
+          svg.appendChild(createSvgEl('rect', {
+            x, y: y2, width: barW, height: Math.max(0, h2),
+            fill: c2, rx: 3
+          }));
+        }
+
+        // Total label above bar
+        const totLabel = createSvgEl('text', {
+          x: cx, y: Math.max(13, y2 - 6), 'text-anchor': 'middle',
+          fill: cFg, 'font-size': 12, 'font-weight': 600
+        });
+        totLabel.textContent = cfg.fmtTotal(d);
+        svg.appendChild(totLabel);
+
+        // X-axis label
+        const xLabel = createSvgEl('text', {
+          x: cx, y: H - 8, 'text-anchor': 'middle',
+          fill: cMuted, 'font-size': 12
+        });
+        xLabel.textContent = d[cfg.xKey];
+        svg.appendChild(xLabel);
+
+        // Line point
+        const rv = cfg.getRightVal(d);
+        const ry = pad.top + ch * (1 - (rv - cfg.rMin) / (cfg.rMax - cfg.rMin));
+        pts.push({ cx, ry, rv, d });
+      });
+
+      // Polyline
+      const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.cx.toFixed(1)},${p.ry.toFixed(1)}`).join(' ');
+      svg.appendChild(createSvgEl('path', {
+        d: pathD, fill: 'none', stroke: cLine, 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+      }));
+
+      // Points & invisible hover bands
+      pts.forEach((p, idx) => {
+        svg.appendChild(createSvgEl('circle', {
+          cx: p.cx, cy: p.ry, r: 4, fill: cssVar('--card', '#ffffff'),
+          stroke: cLine, 'stroke-width': 2.2
+        }));
+
+        const band = createSvgEl('rect', {
+          x: pad.left + slot * idx, y: pad.top, width: slot, height: ch,
+          fill: 'transparent', style: 'cursor:pointer'
+        });
+        band.addEventListener('mousemove', e => showTooltip(e, cfg.tooltipHtml(p.d, p.rv)));
+        band.addEventListener('mouseleave', hideTooltip);
+        svg.appendChild(band);
+      });
+    }
+
+    function drawTakeRateChart(svg, rows) {
+      const W = 680, H = 232;
+      const pad = { top: 20, right: 54, bottom: 30, left: 52 };
+      const cw = W - pad.left - pad.right;
+      const ch = H - pad.top - pad.bottom;
+
+      const cBorder = cssVar('--card-border', '#e2e8f0');
+      const cMuted = cssVar('--muted-foreground', '#64748b');
+      const cDomAll = cssVar('--chart-1', '#2563eb');
+      const cDomAd = cssVar('--chart-3', '#10b981');
+      const cTemu = cssVar('--chart-2', '#f97316');
+      const cCard = cssVar('--card', '#ffffff');
+
+      const lMax = 6.0, rMax = 50.0;
+      const steps = 4;
+      for (let i = 0; i <= steps; i++) {
+        const ratio = i / steps;
+        const y = pad.top + ch * (1 - ratio);
+        svg.appendChild(createSvgEl('line', {
+          x1: pad.left, y1: y, x2: W - pad.right, y2: y,
+          stroke: cBorder, 'stroke-width': i === 0 ? 1.2 : 0.8,
+          'stroke-dasharray': i === 0 ? '' : '3,3'
+        }));
+        const tL = createSvgEl('text', {
+          x: pad.left - 8, y: y + 4, 'text-anchor': 'end', fill: cDomAll, 'font-size': 12
+        });
+        tL.textContent = (lMax * ratio).toFixed(1) + '%';
+        svg.appendChild(tL);
+
+        const tR = createSvgEl('text', {
+          x: W - pad.right + 8, y: y + 4, 'text-anchor': 'start', fill: cTemu, 'font-size': 12
+        });
+        tR.textContent = Math.round(rMax * ratio) + '%';
+        svg.appendChild(tR);
+      }
+
+      const slot = cw / rows.length;
+      const ptsAll = [], ptsAd = [], ptsTemu = [];
+
+      rows.forEach((d, idx) => {
+        const cx = pad.left + slot * (idx + 0.5);
+        const yAll = pad.top + ch * (1 - d.domAll / lMax);
+        const yAd = pad.top + ch * (1 - d.domAd / lMax);
+        ptsAll.push({ cx, y: yAll, v: d.domAll, d });
+        ptsAd.push({ cx, y: yAd, v: d.domAd, d });
+        if (d.temuTr !== null) {
+          const yT = pad.top + ch * (1 - d.temuTr / rMax);
+          ptsTemu.push({ cx, y: yT, v: d.temuTr, d });
+        }
+
+        const xLabel = createSvgEl('text', {
+          x: cx, y: H - 8, 'text-anchor': 'middle', fill: cMuted, 'font-size': 12
+        });
+        xLabel.textContent = d.year;
+        svg.appendChild(xLabel);
+      });
+
+      const drawPath = (pts, col, dashed) => {
+        const dStr = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.cx.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+        svg.appendChild(createSvgEl('path', {
+          d: dStr, fill: 'none', stroke: col, 'stroke-width': 2.5,
+          'stroke-dasharray': dashed ? '5,4' : '',
+          'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+        }));
+      };
+
+      drawPath(ptsAll, cDomAll, false);
+      drawPath(ptsAd, cDomAd, true);
+      drawPath(ptsTemu, cTemu, false);
+
+      ptsAll.forEach(p => {
+        svg.appendChild(createSvgEl('circle', { cx: p.cx, cy: p.y, r: 4, fill: cCard, stroke: cDomAll, 'stroke-width': 2.2 }));
+        const putBelow = p.d.year === '2022' || p.d.year === '2023';
+        const lbl = createSvgEl('text', {
+          x: p.cx, y: putBelow ? p.y + 16 : p.y - 9,
+          'text-anchor': 'middle', fill: cDomAll, 'font-size': 12, 'font-weight': 600
+        });
+        lbl.textContent = p.v.toFixed(2) + '%';
+        svg.appendChild(lbl);
+      });
+      ptsAd.forEach(p => {
+        svg.appendChild(createSvgEl('circle', { cx: p.cx, cy: p.y, r: 3.5, fill: cCard, stroke: cDomAd, 'stroke-width': 2 }));
+      });
+      ptsTemu.forEach(p => {
+        svg.appendChild(createSvgEl('circle', { cx: p.cx, cy: p.y, r: 4, fill: cCard, stroke: cTemu, 'stroke-width': 2.2 }));
+        const putBelow = p.d.year === '2024' || p.d.year === '2025';
+        const lbl = createSvgEl('text', {
+          x: p.cx, y: putBelow ? p.y + 16 : p.y - 9,
+          'text-anchor': 'middle', fill: cTemu, 'font-size': 12, 'font-weight': 600
+        });
+        lbl.textContent = p.v.toFixed(1) + '%';
+        svg.appendChild(lbl);
+      });
+
+      rows.forEach((d, idx) => {
+        const band = createSvgEl('rect', {
+          x: pad.left + slot * idx, y: pad.top, width: slot, height: ch,
+          fill: 'transparent', style: 'cursor:pointer'
+        });
+        band.addEventListener('mousemove', e => {
+          showTooltip(e, `
+            <div class="tooltip-title">FY ${d.year} Take Rate 拆解</div>
+            <div class="tooltip-row"><span>国内主站合计</span><strong>${d.domAll.toFixed(2)}%</strong></div>
+            <div class="tooltip-row"><span>├ 广告 Take Rate</span><span>${d.domAd.toFixed(2)}%</span></div>
+            <div class="tooltip-row"><span>└ 交易佣金率</span><span>${d.domTx.toFixed(2)}%</span></div>
+            <div class="tooltip-row"><span>Temu 会计费率</span><strong>${d.temuTr === null ? '—' : d.temuTr.toFixed(1) + '%'}</strong></div>
+            <div class="tooltip-row"><span>集团混合表观</span><span>${d.blended.toFixed(2)}%</span></div>
+          `);
+        });
+        band.addEventListener('mouseleave', hideTooltip);
+        svg.appendChild(band);
+      });
+    }
+
+    function render() {
+      const svg = document.getElementById('chartSvg');
+      svg.innerHTML = '';
+      renderLegendAndKpis(currentView);
+
+      if (currentView === 'gaap') {
+        drawStackedWithLine(svg, DATA.gaap, {
+          xKey: 'year', k1: 'oms', k2: 'tx', yMax: 5000, rMin: 40, rMax: 80,
+          c1Var: '--chart-1', c2Var: '--chart-2', lineVar: '--chart-3',
+          fmtTotal: d => Math.round(d.total).toLocaleString(),
+          getRightVal: d => d.gm,
+          tooltipHtml: d => `
+            <div class="tooltip-title">FY ${d.year} 官方财报（亿元）</div>
+            <div class="tooltip-row"><span>总营收</span><strong>${d.total.toFixed(1)}</strong></div>
+            <div class="tooltip-row"><span>在线营销及其他</span><span>${d.oms.toFixed(1)} (${(d.oms/d.total*100).toFixed(1)}%)</span></div>
+            <div class="tooltip-row"><span>交易服务</span><span>${d.tx.toFixed(1)} (${(d.tx/d.total*100).toFixed(1)}%)</span></div>
+            <div class="tooltip-row"><span>综合毛利率</span><strong>${d.gm.toFixed(1)}%</strong></div>
+            <div style="margin-top:4px;color:var(--muted-foreground)">${d.note}</div>
+          `
+        });
+      } else if (currentView === 'geo') {
+        drawStackedWithLine(svg, DATA.geo, {
+          xKey: 'year', k1: 'dom', k2: 'temu', yMax: 5000, rMin: 0, rMax: 50,
+          c1Var: '--chart-1', c2Var: '--chart-2', lineVar: '--chart-4',
+          fmtTotal: d => Math.round(d.total).toLocaleString(),
+          getRightVal: d => d.temuShare,
+          tooltipHtml: d => `
+            <div class="tooltip-title">FY ${d.year} 国内 vs Temu（亿元）</div>
+            <div class="tooltip-row"><span>国内业务(估算)</span><strong>${d.dom.toFixed(0)} (${(100-d.temuShare).toFixed(1)}%)</strong></div>
+            <div class="tooltip-row"><span>海外Temu(估算)</span><strong>${d.temu.toFixed(0)} (${d.temuShare.toFixed(1)}%)</strong></div>
+            <div class="tooltip-row"><span>外资券商占比区间</span><span>${d.range}</span></div>
+          `
+        });
+      } else if (currentView === 'takerate') {
+        drawTakeRateChart(svg, DATA.takerate);
+      } else if (currentView === 'q2026') {
+        drawStackedWithLine(svg, DATA.q2026, {
+          xKey: 'q', k1: 'oms', k2: 'tx', yMax: 1300, rMin: 35, rMax: 60,
+          c1Var: '--chart-1', c2Var: '--chart-2', lineVar: '--chart-4',
+          fmtTotal: d => d.total.toLocaleString(),
+          getRightVal: d => Number((d.tx / d.total * 100).toFixed(1)),
+          tooltipHtml: (d, rv) => `
+            <div class="tooltip-title">${d.q} 单季结构（亿元）</div>
+            <div class="tooltip-row"><span>总营收</span><strong>${d.total} 亿</strong></div>
+            <div class="tooltip-row"><span>在线营销 (${d.omsYoY})</span><span>${d.oms} 亿</span></div>
+            <div class="tooltip-row"><span>交易服务 (${d.txYoY})</span><span>${d.tx} 亿</span></div>
+            <div class="tooltip-row"><span>交易服务占比</span><strong>${rv.toFixed(1)}%</strong></div>
+          `
+        });
+      }
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        currentView = btn.dataset.view;
+        hideTooltip();
+        render();
+      });
+    });
+
+    window.addEventListener('themechange', render);
+    render();
+  </script>
+</body>
+</html>

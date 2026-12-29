@@ -1,0 +1,9 @@
+{
+  "id": "agent-embed",
+  "name": "Agent Embed",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Natively renders Antigravity <agent-embed src=\"...\"> interactive HTML widgets in Obsidian Reading View and Live Preview with live theme sync, auto-height, and one-click vault import.",
+  "author": "Antigravity User",
+  "isDesktopOnly": false
+}
